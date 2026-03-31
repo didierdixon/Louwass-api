@@ -106,6 +106,58 @@ endpoints:
     custom: []
     httpMethods:
       - GET
+    uri: api/v1/sponsoring/formules
+    metadata:
+      custom: []
+      groupName: Général
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"success":true,"message":"Formules de sponsoring disponibles","data":{"starter":{"label":"Starter","duree_jours":7,"prix":5000,"description":"Annonce mise en avant pendant 7 jours","avantages":["Badge \"Sponsoris\u00e9\" sur l''annonce","Affichage en t\u00eate de liste","Visibilit\u00e9 x3"]},"pro":{"label":"Pro","duree_jours":15,"prix":9000,"description":"Annonce mise en avant pendant 15 jours","avantages":["Badge \"Sponsoris\u00e9\" sur l''annonce","Affichage en t\u00eate de liste","Visibilit\u00e9 x5","Notification aux locataires matchants"]},"premium":{"label":"Premium","duree_jours":30,"prix":15000,"description":"Annonce mise en avant pendant 30 jours","avantages":["Badge \"Sponsoris\u00e9\" sur l''annonce","Affichage en t\u00eate de liste","Visibilit\u00e9 x10","Notification aux locataires matchants","Mise en avant sur la page d''accueil","Statistiques d\u00e9taill\u00e9es"]}}}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-xss-protection: '1; mode=block'
+          x-content-type-options: nosniff
+          x-frame-options: DENY
+          referrer-policy: strict-origin-when-cross-origin
+          content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
+          x-ratelimit-limit: '60'
+          x-ratelimit-remaining: '58'
+          access-control-allow-origin: 'http://localhost:3000'
+          access-control-allow-credentials: 'true'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
     uri: 'api/v1/annonces/{id}/photos'
     metadata:
       custom: []
@@ -157,7 +209,7 @@ endpoints:
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '58'
+          x-ratelimit-remaining: '57'
           access-control-allow-origin: 'http://localhost:3000'
           access-control-allow-credentials: 'true'
         description: null
@@ -209,7 +261,7 @@ endpoints:
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '56'
+          x-ratelimit-remaining: '55'
           access-control-allow-origin: 'http://localhost:3000'
           access-control-allow-credentials: 'true'
         description: null
@@ -273,7 +325,7 @@ endpoints:
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '55'
+          x-ratelimit-remaining: '54'
           access-control-allow-origin: 'http://localhost:3000'
           access-control-allow-credentials: 'true'
         description: null
@@ -325,7 +377,7 @@ endpoints:
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '54'
+          x-ratelimit-remaining: '53'
           access-control-allow-origin: 'http://localhost:3000'
           access-control-allow-credentials: 'true'
         description: null
@@ -377,7 +429,7 @@ endpoints:
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '53'
+          x-ratelimit-remaining: '52'
           access-control-allow-origin: 'http://localhost:3000'
           access-control-allow-credentials: 'true'
         description: null
@@ -429,7 +481,7 @@ endpoints:
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '52'
+          x-ratelimit-remaining: '51'
           access-control-allow-origin: 'http://localhost:3000'
           access-control-allow-credentials: 'true'
         description: null
@@ -493,7 +545,7 @@ endpoints:
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '51'
+          x-ratelimit-remaining: '50'
           access-control-allow-origin: 'http://localhost:3000'
           access-control-allow-credentials: 'true'
         description: null
@@ -545,7 +597,7 @@ endpoints:
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '50'
+          x-ratelimit-remaining: '49'
           access-control-allow-origin: 'http://localhost:3000'
           access-control-allow-credentials: 'true'
         description: null
@@ -609,7 +661,7 @@ endpoints:
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '49'
+          x-ratelimit-remaining: '48'
           access-control-allow-origin: 'http://localhost:3000'
           access-control-allow-credentials: 'true'
         description: null
@@ -673,7 +725,7 @@ endpoints:
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '48'
+          x-ratelimit-remaining: '47'
           access-control-allow-origin: 'http://localhost:3000'
           access-control-allow-credentials: 'true'
         description: null
@@ -737,7 +789,7 @@ endpoints:
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '47'
+          x-ratelimit-remaining: '46'
           access-control-allow-origin: 'http://localhost:3000'
           access-control-allow-credentials: 'true'
         description: null
@@ -804,7 +856,7 @@ endpoints:
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '46'
+          x-ratelimit-remaining: '45'
           access-control-allow-origin: 'http://localhost:3000'
           access-control-allow-credentials: 'true'
         description: null
@@ -856,7 +908,7 @@ endpoints:
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '45'
+          x-ratelimit-remaining: '44'
           access-control-allow-origin: 'http://localhost:3000'
           access-control-allow-credentials: 'true'
         description: null
@@ -920,7 +972,7 @@ endpoints:
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '44'
+          x-ratelimit-remaining: '43'
           access-control-allow-origin: 'http://localhost:3000'
           access-control-allow-credentials: 'true'
         description: null
@@ -972,7 +1024,7 @@ endpoints:
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '43'
+          x-ratelimit-remaining: '42'
           access-control-allow-origin: 'http://localhost:3000'
           access-control-allow-credentials: 'true'
         description: null
@@ -1036,7 +1088,7 @@ endpoints:
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '42'
+          x-ratelimit-remaining: '41'
           access-control-allow-origin: 'http://localhost:3000'
           access-control-allow-credentials: 'true'
         description: null
@@ -1088,7 +1140,7 @@ endpoints:
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '41'
+          x-ratelimit-remaining: '40'
           access-control-allow-origin: 'http://localhost:3000'
           access-control-allow-credentials: 'true'
         description: null
@@ -1152,7 +1204,7 @@ endpoints:
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '40'
+          x-ratelimit-remaining: '39'
           access-control-allow-origin: 'http://localhost:3000'
           access-control-allow-credentials: 'true'
         description: null
@@ -1239,7 +1291,7 @@ endpoints:
         name: type
         description: ''
         required: false
-        example: terrain
+        example: bureau
         type: string
         enumValues:
           - chambre
@@ -1268,7 +1320,7 @@ endpoints:
       lng: -179
       rayon: 7
       transaction: vente
-      type: terrain
+      type: bureau
       prix_max: 12
     fileParameters: []
     responses:
@@ -1285,7 +1337,7 @@ endpoints:
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '39'
+          x-ratelimit-remaining: '38'
           access-control-allow-origin: 'http://localhost:3000'
           access-control-allow-credentials: 'true'
         description: null
@@ -1373,7 +1425,7 @@ endpoints:
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '38'
+          x-ratelimit-remaining: '37'
           access-control-allow-origin: 'http://localhost:3000'
           access-control-allow-credentials: 'true'
         description: null
@@ -1427,7 +1479,7 @@ endpoints:
         name: type
         description: ''
         required: false
-        example: chambre
+        example: maison
         type: string
         enumValues:
           - chambre
@@ -1508,7 +1560,7 @@ endpoints:
         deprecated: false
     cleanBodyParameters:
       transaction: location
-      type: chambre
+      type: maison
       prix_min: 4326.41688
       prix_max: 4326.41688
       lat_min: 4326.41688
@@ -1530,7 +1582,7 @@ endpoints:
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '37'
+          x-ratelimit-remaining: '36'
           access-control-allow-origin: 'http://localhost:3000'
           access-control-allow-credentials: 'true'
         description: null
@@ -1606,7 +1658,7 @@ endpoints:
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '36'
+          x-ratelimit-remaining: '35'
           access-control-allow-origin: 'http://localhost:3000'
           access-control-allow-credentials: 'true'
         description: null
@@ -2094,7 +2146,7 @@ endpoints:
         name: date_souhaitee
         description: 'Must be a valid date. Must be a date after <code>today</code>.'
         required: true
-        example: '2052-04-22'
+        example: '2052-04-23'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2105,7 +2157,7 @@ endpoints:
         name: heure_souhaitee
         description: 'Must be a valid date in the format <code>H:i</code>.'
         required: true
-        example: '12:48'
+        example: '12:47'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2124,8 +2176,8 @@ endpoints:
         deprecated: false
     cleanBodyParameters:
       annonce_id: architecto
-      date_souhaitee: '2052-04-22'
-      heure_souhaitee: '12:48'
+      date_souhaitee: '2052-04-23'
+      heure_souhaitee: '12:47'
       message: 'n'
     fileParameters: []
     responses: []
@@ -3139,7 +3191,7 @@ endpoints:
         name: type
         description: ''
         required: false
-        example: document
+        example: texte
         type: string
         enumValues:
           - texte
@@ -3151,7 +3203,7 @@ endpoints:
     cleanBodyParameters:
       annonce_id: architecto
       contenu: 'n'
-      type: document
+      type: texte
     fileParameters:
       fichier: null
     responses: []
@@ -3319,7 +3371,7 @@ endpoints:
         name: type
         description: ''
         required: false
-        example: chambre
+        example: terrain
         type: string
         enumValues:
           - chambre
@@ -3393,7 +3445,7 @@ endpoints:
       nom: b
       ville: architecto
       quartier: architecto
-      type: chambre
+      type: terrain
       transaction: location
       prix_min: 39
       prix_max: 84
@@ -3795,7 +3847,7 @@ endpoints:
         name: visite_confirmee
         description: ''
         required: false
-        example: true
+        example: false
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -3806,7 +3858,7 @@ endpoints:
         name: nouveau_message
         description: ''
         required: false
-        example: true
+        example: false
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -3817,7 +3869,7 @@ endpoints:
         name: nouvelle_annonce
         description: ''
         required: false
-        example: true
+        example: false
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -3836,9 +3888,9 @@ endpoints:
         deprecated: false
     cleanBodyParameters:
       nouvelle_visite: true
-      visite_confirmee: true
-      nouveau_message: true
-      nouvelle_annonce: true
+      visite_confirmee: false
+      nouveau_message: false
+      nouvelle_annonce: false
       annonce_validee: false
     fileParameters: []
     responses: []
@@ -4176,7 +4228,7 @@ endpoints:
         name: abonnement
         description: ''
         required: true
-        example: pro
+        example: starter
         type: string
         enumValues:
           - starter
@@ -4186,7 +4238,7 @@ endpoints:
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      abonnement: pro
+      abonnement: starter
     fileParameters: []
     responses: []
     responseFields: []
@@ -4226,7 +4278,7 @@ endpoints:
         name: type_cible
         description: ''
         required: true
-        example: agence
+        example: utilisateur
         type: string
         enumValues:
           - annonce
@@ -4251,7 +4303,7 @@ endpoints:
         name: motif
         description: ''
         required: true
-        example: autre
+        example: contenu_inapproprie
         type: string
         enumValues:
           - arnaque
@@ -4276,9 +4328,9 @@ endpoints:
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      type_cible: agence
+      type_cible: utilisateur
       cible_id: 16
-      motif: autre
+      motif: contenu_inapproprie
       description: 'Et animi quos velit et fugiat.'
     fileParameters: []
     responses: []
@@ -4890,6 +4942,188 @@ endpoints:
   -
     custom: []
     httpMethods:
+      - POST
+    uri: api/v1/sponsoring/initier
+    metadata:
+      custom: []
+      groupName: Général
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      annonce_id:
+        custom: []
+        name: annonce_id
+        description: 'The <code>id</code> of an existing record in the annonces table.'
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      formule:
+        custom: []
+        name: formule
+        description: ''
+        required: true
+        example: premium
+        type: string
+        enumValues:
+          - starter
+          - pro
+          - premium
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      methode_paiement:
+        custom: []
+        name: methode_paiement
+        description: ''
+        required: true
+        example: wave
+        type: string
+        enumValues:
+          - orange_money
+          - wave
+          - free_money
+          - carte
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      annonce_id: architecto
+      formule: premium
+      methode_paiement: wave
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: 'api/v1/sponsoring/{id}/confirmer'
+    metadata:
+      custom: []
+      groupName: Général
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The ID of the sponsoring.'
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: architecto
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      reference_paiement:
+        custom: []
+        name: reference_paiement
+        description: ''
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      reference_paiement: architecto
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/sponsoring/mes-sponsorisations
+    metadata:
+      custom: []
+      groupName: Général
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: 'http://localhost:3000'
+          access-control-allow-credentials: 'true'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
       - GET
     uri: api/v1/admin/annonces
     metadata:
@@ -5438,7 +5672,7 @@ endpoints:
         name: role
         description: ''
         required: true
-        example: locataire
+        example: admin
         type: string
         enumValues:
           - locataire
@@ -5449,7 +5683,7 @@ endpoints:
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      role: locataire
+      role: admin
     fileParameters: []
     responses: []
     responseFields: []
@@ -5793,7 +6027,7 @@ endpoints:
         name: statut
         description: ''
         required: true
-        example: en_cours
+        example: traite
         type: string
         enumValues:
           - en_cours
@@ -5828,7 +6062,7 @@ endpoints:
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      statut: en_cours
+      statut: traite
       note_admin: b
       action: bannir_user
     fileParameters: []
@@ -6263,7 +6497,7 @@ endpoints:
         name: publie_le
         description: 'Must be a valid date.'
         required: false
-        example: '2026-03-30T12:48:41'
+        example: '2026-03-31T12:48:00'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -6277,7 +6511,7 @@ endpoints:
       meta_description: g
       mots_cles: architecto
       statut: publie
-      publie_le: '2026-03-30T12:48:41'
+      publie_le: '2026-03-31T12:48:00'
     fileParameters:
       image_couverture: null
     responses: []
@@ -6418,7 +6652,7 @@ endpoints:
         name: statut
         description: ''
         required: false
-        example: archive
+        example: publie
         type: string
         enumValues:
           - brouillon
@@ -6432,7 +6666,7 @@ endpoints:
         name: publie_le
         description: 'Must be a valid date.'
         required: false
-        example: '2026-03-30T12:48:41'
+        example: '2026-03-31T12:48:00'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -6445,8 +6679,8 @@ endpoints:
       meta_titre: 'n'
       meta_description: g
       mots_cles: architecto
-      statut: archive
-      publie_le: '2026-03-30T12:48:41'
+      statut: publie
+      publie_le: '2026-03-31T12:48:00'
     fileParameters:
       image_couverture: null
     responses: []
@@ -6888,7 +7122,7 @@ endpoints:
         name: type
         description: ''
         required: true
-        example: confidentialite
+        example: a_propos
         type: string
         enumValues:
           - cgu
@@ -6933,7 +7167,7 @@ endpoints:
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      type: confidentialite
+      type: a_propos
       titre: b
       contenu: architecto
       version: ngzmiy
@@ -7173,7 +7407,7 @@ endpoints:
         name: statut
         description: ''
         required: true
-        example: traite
+        example: en_cours
         type: string
         enumValues:
           - en_cours
@@ -7193,7 +7427,7 @@ endpoints:
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      statut: traite
+      statut: en_cours
       reponse_admin: b
     fileParameters: []
     responses: []
@@ -7229,6 +7463,653 @@ endpoints:
         custom: []
         name: id
         description: 'The ID of the contact.'
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: architecto
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/admin/export/users
+    metadata:
+      custom: []
+      groupName: Général
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      role:
+        custom: []
+        name: role
+        description: ''
+        required: false
+        example: locataire
+        type: string
+        enumValues:
+          - locataire
+          - proprietaire
+          - agence
+          - admin
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      actif:
+        custom: []
+        name: actif
+        description: ''
+        required: false
+        example: false
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      depuis:
+        custom: []
+        name: depuis
+        description: 'Must be a valid date.'
+        required: false
+        example: '2026-03-31T12:48:01'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      role: locataire
+      actif: false
+      depuis: '2026-03-31T12:48:01'
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: 'http://localhost:3000'
+          access-control-allow-credentials: 'true'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/admin/export/annonces
+    metadata:
+      custom: []
+      groupName: Général
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      statut:
+        custom: []
+        name: statut
+        description: ''
+        required: false
+        example: suspendu
+        type: string
+        enumValues:
+          - actif
+          - en_attente
+          - loue
+          - vendu
+          - suspendu
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      transaction:
+        custom: []
+        name: transaction
+        description: ''
+        required: false
+        example: location
+        type: string
+        enumValues:
+          - location
+          - vente
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      type:
+        custom: []
+        name: type
+        description: ''
+        required: false
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      depuis:
+        custom: []
+        name: depuis
+        description: 'Must be a valid date.'
+        required: false
+        example: '2026-03-31T12:48:01'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      statut: suspendu
+      transaction: location
+      type: architecto
+      depuis: '2026-03-31T12:48:01'
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: 'http://localhost:3000'
+          access-control-allow-credentials: 'true'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/admin/export/visites
+    metadata:
+      custom: []
+      groupName: Général
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      statut:
+        custom: []
+        name: statut
+        description: ''
+        required: false
+        example: annulee
+        type: string
+        enumValues:
+          - en_attente
+          - confirmee
+          - annulee
+          - terminee
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      depuis:
+        custom: []
+        name: depuis
+        description: 'Must be a valid date.'
+        required: false
+        example: '2026-03-31T12:48:01'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      statut: annulee
+      depuis: '2026-03-31T12:48:01'
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: 'http://localhost:3000'
+          access-control-allow-credentials: 'true'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/admin/export/kyc
+    metadata:
+      custom: []
+      groupName: Général
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      statut:
+        custom: []
+        name: statut
+        description: ''
+        required: false
+        example: rejete
+        type: string
+        enumValues:
+          - en_attente
+          - en_cours
+          - approuve
+          - rejete
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      depuis:
+        custom: []
+        name: depuis
+        description: 'Must be a valid date.'
+        required: false
+        example: '2026-03-31T12:48:01'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      statut: rejete
+      depuis: '2026-03-31T12:48:01'
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: 'http://localhost:3000'
+          access-control-allow-credentials: 'true'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/admin/export/contacts
+    metadata:
+      custom: []
+      groupName: Général
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      statut:
+        custom: []
+        name: statut
+        description: ''
+        required: false
+        example: traite
+        type: string
+        enumValues:
+          - nouveau
+          - en_cours
+          - traite
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      depuis:
+        custom: []
+        name: depuis
+        description: 'Must be a valid date.'
+        required: false
+        example: '2026-03-31T12:48:01'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      statut: traite
+      depuis: '2026-03-31T12:48:01'
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: 'http://localhost:3000'
+          access-control-allow-credentials: 'true'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/admin/export/stats
+    metadata:
+      custom: []
+      groupName: Général
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: 'http://localhost:3000'
+          access-control-allow-credentials: 'true'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/admin/sponsoring
+    metadata:
+      custom: []
+      groupName: Général
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: 'http://localhost:3000'
+          access-control-allow-credentials: 'true'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/admin/sponsoring/stats
+    metadata:
+      custom: []
+      groupName: Général
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: 'http://localhost:3000'
+          access-control-allow-credentials: 'true'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PATCH
+    uri: 'api/v1/admin/sponsoring/{id}/offrir'
+    metadata:
+      custom: []
+      groupName: Général
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The ID of the sponsoring.'
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: architecto
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      formule:
+        custom: []
+        name: formule
+        description: ''
+        required: true
+        example: pro
+        type: string
+        enumValues:
+          - starter
+          - pro
+          - premium
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      formule: pro
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PATCH
+    uri: 'api/v1/admin/sponsoring/{id}/annuler'
+    metadata:
+      custom: []
+      groupName: Général
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The ID of the sponsoring.'
         required: true
         example: architecto
         type: string

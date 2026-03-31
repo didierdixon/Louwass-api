@@ -266,7 +266,7 @@ endpoints:
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
           x-ratelimit-limit: '60'
-          x-ratelimit-remaining: '57'
+          x-ratelimit-remaining: '56'
           access-control-allow-origin: 'http://localhost:3000'
           access-control-allow-credentials: 'true'
         description: null
@@ -485,7 +485,7 @@ endpoints:
         name: piscine
         description: ''
         required: false
-        example: false
+        example: true
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -518,7 +518,7 @@ endpoints:
         name: wifi
         description: ''
         required: false
-        example: false
+        example: true
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -529,7 +529,7 @@ endpoints:
         name: terrasse
         description: ''
         required: false
-        example: false
+        example: true
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -551,7 +551,7 @@ endpoints:
         name: cuisine_equipee
         description: ''
         required: false
-        example: true
+        example: false
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -640,13 +640,13 @@ endpoints:
       surface: 300
       meuble: true
       parking: true
-      piscine: false
+      piscine: true
       climatisation: false
       gardien: false
-      wifi: false
-      terrasse: false
+      wifi: true
+      terrasse: true
       ascenseur: true
-      cuisine_equipee: true
+      cuisine_equipee: false
       balcon: false
       telephone_contact: architecto
       whatsapp_contact: architecto

@@ -175,6 +175,9 @@
                                                     <li class="tocify-item level-2" data-unique="general-POSTapi-v1-contact">
                                 <a href="#general-POSTapi-v1-contact">POST api/v1/contact</a>
                             </li>
+                                                                                <li class="tocify-item level-2" data-unique="general-GETapi-v1-sponsoring-formules">
+                                <a href="#general-GETapi-v1-sponsoring-formules">GET api/v1/sponsoring/formules</a>
+                            </li>
                                                                                 <li class="tocify-item level-2" data-unique="general-GETapi-v1-annonces--id--photos">
                                 <a href="#general-GETapi-v1-annonces--id--photos">GET api/v1/annonces/{id}/photos</a>
                             </li>
@@ -409,6 +412,15 @@
                                                                                 <li class="tocify-item level-2" data-unique="general-GETapi-v1-dashboard-proprio-stats-evolution">
                                 <a href="#general-GETapi-v1-dashboard-proprio-stats-evolution">GET api/v1/dashboard/proprio/stats/evolution</a>
                             </li>
+                                                                                <li class="tocify-item level-2" data-unique="general-POSTapi-v1-sponsoring-initier">
+                                <a href="#general-POSTapi-v1-sponsoring-initier">POST api/v1/sponsoring/initier</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="general-POSTapi-v1-sponsoring--id--confirmer">
+                                <a href="#general-POSTapi-v1-sponsoring--id--confirmer">POST api/v1/sponsoring/{id}/confirmer</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="general-GETapi-v1-sponsoring-mes-sponsorisations">
+                                <a href="#general-GETapi-v1-sponsoring-mes-sponsorisations">GET api/v1/sponsoring/mes-sponsorisations</a>
+                            </li>
                                                                                 <li class="tocify-item level-2" data-unique="general-GETapi-v1-admin-annonces">
                                 <a href="#general-GETapi-v1-admin-annonces">GET api/v1/admin/annonces</a>
                             </li>
@@ -514,6 +526,36 @@
                                                                                 <li class="tocify-item level-2" data-unique="general-DELETEapi-v1-admin-contacts--id-">
                                 <a href="#general-DELETEapi-v1-admin-contacts--id-">DELETE api/v1/admin/contacts/{id}</a>
                             </li>
+                                                                                <li class="tocify-item level-2" data-unique="general-GETapi-v1-admin-export-users">
+                                <a href="#general-GETapi-v1-admin-export-users">GET api/v1/admin/export/users</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="general-GETapi-v1-admin-export-annonces">
+                                <a href="#general-GETapi-v1-admin-export-annonces">GET api/v1/admin/export/annonces</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="general-GETapi-v1-admin-export-visites">
+                                <a href="#general-GETapi-v1-admin-export-visites">GET api/v1/admin/export/visites</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="general-GETapi-v1-admin-export-kyc">
+                                <a href="#general-GETapi-v1-admin-export-kyc">GET api/v1/admin/export/kyc</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="general-GETapi-v1-admin-export-contacts">
+                                <a href="#general-GETapi-v1-admin-export-contacts">GET api/v1/admin/export/contacts</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="general-GETapi-v1-admin-export-stats">
+                                <a href="#general-GETapi-v1-admin-export-stats">GET api/v1/admin/export/stats</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="general-GETapi-v1-admin-sponsoring">
+                                <a href="#general-GETapi-v1-admin-sponsoring">GET api/v1/admin/sponsoring</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="general-GETapi-v1-admin-sponsoring-stats">
+                                <a href="#general-GETapi-v1-admin-sponsoring-stats">GET api/v1/admin/sponsoring/stats</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="general-PATCHapi-v1-admin-sponsoring--id--offrir">
+                                <a href="#general-PATCHapi-v1-admin-sponsoring--id--offrir">PATCH api/v1/admin/sponsoring/{id}/offrir</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="general-PATCHapi-v1-admin-sponsoring--id--annuler">
+                                <a href="#general-PATCHapi-v1-admin-sponsoring--id--annuler">PATCH api/v1/admin/sponsoring/{id}/annuler</a>
+                            </li>
                                                                         </ul>
                             </ul>
             </div>
@@ -525,7 +567,7 @@
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Mis à jour le 30 March 2026</li>
+        <li>Mis à jour le 31 March 2026</li>
     </ul>
 </div>
 
@@ -1863,7 +1905,7 @@ x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 57
+x-ratelimit-remaining: 56
 access-control-allow-origin: http://localhost:3000
 access-control-allow-credentials: true
  </code></pre></details>         <pre>
@@ -2006,19 +2048,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --form "surface=300"\
     --form "meuble=1"\
     --form "parking=1"\
-    --form "piscine="\
+    --form "piscine=1"\
     --form "climatisation="\
     --form "gardien="\
-    --form "wifi="\
-    --form "terrasse="\
+    --form "wifi=1"\
+    --form "terrasse=1"\
     --form "ascenseur=1"\
-    --form "cuisine_equipee=1"\
+    --form "cuisine_equipee="\
     --form "balcon="\
     --form "telephone_contact=architecto"\
     --form "whatsapp_contact=architecto"\
     --form "email_contact=zbailey@example.net"\
     --form "nom_proprietaire=architecto"\
-    --form "photos[]=@C:\Users\HP\AppData\Local\Temp\php56D4.tmp" </code></pre></div>
+    --form "photos[]=@C:\Users\HP\AppData\Local\Temp\phpD1E.tmp" </code></pre></div>
 
 
 <div class="javascript-example">
@@ -2048,13 +2090,13 @@ body.append('salles_de_bain', '8');
 body.append('surface', '300');
 body.append('meuble', '1');
 body.append('parking', '1');
-body.append('piscine', '');
+body.append('piscine', '1');
 body.append('climatisation', '');
 body.append('gardien', '');
-body.append('wifi', '');
-body.append('terrasse', '');
+body.append('wifi', '1');
+body.append('terrasse', '1');
 body.append('ascenseur', '1');
-body.append('cuisine_equipee', '1');
+body.append('cuisine_equipee', '');
 body.append('balcon', '');
 body.append('telephone_contact', 'architecto');
 body.append('whatsapp_contact', 'architecto');
@@ -2143,7 +2185,7 @@ $response = $client-&gt;post(
             ],
             [
                 'name' =&gt; 'piscine',
-                'contents' =&gt; ''
+                'contents' =&gt; '1'
             ],
             [
                 'name' =&gt; 'climatisation',
@@ -2155,11 +2197,11 @@ $response = $client-&gt;post(
             ],
             [
                 'name' =&gt; 'wifi',
-                'contents' =&gt; ''
+                'contents' =&gt; '1'
             ],
             [
                 'name' =&gt; 'terrasse',
-                'contents' =&gt; ''
+                'contents' =&gt; '1'
             ],
             [
                 'name' =&gt; 'ascenseur',
@@ -2167,7 +2209,7 @@ $response = $client-&gt;post(
             ],
             [
                 'name' =&gt; 'cuisine_equipee',
-                'contents' =&gt; '1'
+                'contents' =&gt; ''
             ],
             [
                 'name' =&gt; 'balcon',
@@ -2191,7 +2233,7 @@ $response = $client-&gt;post(
             ],
             [
                 'name' =&gt; 'photos[]',
-                'contents' =&gt; fopen('C:\Users\HP\AppData\Local\Temp\php56D4.tmp', 'r')
+                'contents' =&gt; fopen('C:\Users\HP\AppData\Local\Temp\phpD1E.tmp', 'r')
             ],
         ],
     ]
@@ -2539,7 +2581,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>false</code></p>
+<p>Example: <code>true</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>climatisation</code></b>&nbsp;&nbsp;
@@ -2605,7 +2647,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>false</code></p>
+<p>Example: <code>true</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>terrasse</code></b>&nbsp;&nbsp;
@@ -2627,7 +2669,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>false</code></p>
+<p>Example: <code>true</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>ascenseur</code></b>&nbsp;&nbsp;
@@ -2671,7 +2713,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>true</code></p>
+<p>Example: <code>false</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>balcon</code></b>&nbsp;&nbsp;
@@ -3525,9 +3567,9 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --form "numero_document=1234567890"\
     --form "date_naissance=1990-05-15"\
     --form "date_expiration=2028-05-14"\
-    --form "document_recto=@C:\Users\HP\AppData\Local\Temp\php61D8.tmp" \
-    --form "document_verso=@C:\Users\HP\AppData\Local\Temp\php61D9.tmp" \
-    --form "selfie=@C:\Users\HP\AppData\Local\Temp\php61EA.tmp" </code></pre></div>
+    --form "document_recto=@C:\Users\HP\AppData\Local\Temp\php16FB.tmp" \
+    --form "document_verso=@C:\Users\HP\AppData\Local\Temp\php16FC.tmp" \
+    --form "selfie=@C:\Users\HP\AppData\Local\Temp\php16FD.tmp" </code></pre></div>
 
 
 <div class="javascript-example">
@@ -3597,15 +3639,15 @@ $response = $client-&gt;post(
             ],
             [
                 'name' =&gt; 'document_recto',
-                'contents' =&gt; fopen('C:\Users\HP\AppData\Local\Temp\php61D8.tmp', 'r')
+                'contents' =&gt; fopen('C:\Users\HP\AppData\Local\Temp\php16FB.tmp', 'r')
             ],
             [
                 'name' =&gt; 'document_verso',
-                'contents' =&gt; fopen('C:\Users\HP\AppData\Local\Temp\php61D9.tmp', 'r')
+                'contents' =&gt; fopen('C:\Users\HP\AppData\Local\Temp\php16FC.tmp', 'r')
             ],
             [
                 'name' =&gt; 'selfie',
-                'contents' =&gt; fopen('C:\Users\HP\AppData\Local\Temp\php61EA.tmp', 'r')
+                'contents' =&gt; fopen('C:\Users\HP\AppData\Local\Temp\php16FD.tmp', 'r')
             ],
         ],
     ]
@@ -3743,7 +3785,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value=""
                data-component="body">
     <br>
-<p>Photo recto du document. Example: <code>C:\Users\HP\AppData\Local\Temp\php61D8.tmp</code></p>
+<p>Photo recto du document. Example: <code>C:\Users\HP\AppData\Local\Temp\php16FB.tmp</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>document_verso</code></b>&nbsp;&nbsp;
@@ -3755,7 +3797,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value=""
                data-component="body">
     <br>
-<p>Photo verso (CNI uniquement). Example: <code>C:\Users\HP\AppData\Local\Temp\php61D9.tmp</code></p>
+<p>Photo verso (CNI uniquement). Example: <code>C:\Users\HP\AppData\Local\Temp\php16FC.tmp</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>selfie</code></b>&nbsp;&nbsp;
@@ -3767,7 +3809,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value=""
                data-component="body">
     <br>
-<p>Selfie avec le document. Example: <code>C:\Users\HP\AppData\Local\Temp\php61EA.tmp</code></p>
+<p>Selfie avec le document. Example: <code>C:\Users\HP\AppData\Local\Temp\php16FD.tmp</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>nom_document</code></b>&nbsp;&nbsp;
@@ -5379,6 +5421,213 @@ Must be one of:
         </div>
         </form>
 
+                    <h2 id="general-GETapi-v1-sponsoring-formules">GET api/v1/sponsoring/formules</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-GETapi-v1-sponsoring-formules">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://localhost:8000/api/v1/sponsoring/formules" \
+    --header "Authorization: Bearer {TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/sponsoring/formules"
+);
+
+const headers = {
+    "Authorization": "Bearer {TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+
+<div class="php-example">
+    <pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$url = 'http://localhost:8000/api/v1/sponsoring/formules';
+$response = $client-&gt;get(
+    $url,
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {TOKEN}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-v1-sponsoring-formules">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+x-xss-protection: 1; mode=block
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: strict-origin-when-cross-origin
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
+x-ratelimit-limit: 60
+x-ratelimit-remaining: 58
+access-control-allow-origin: http://localhost:3000
+access-control-allow-credentials: true
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: true,
+    &quot;message&quot;: &quot;Formules de sponsoring disponibles&quot;,
+    &quot;data&quot;: {
+        &quot;starter&quot;: {
+            &quot;label&quot;: &quot;Starter&quot;,
+            &quot;duree_jours&quot;: 7,
+            &quot;prix&quot;: 5000,
+            &quot;description&quot;: &quot;Annonce mise en avant pendant 7 jours&quot;,
+            &quot;avantages&quot;: [
+                &quot;Badge \&quot;Sponsoris&eacute;\&quot; sur l&#039;annonce&quot;,
+                &quot;Affichage en t&ecirc;te de liste&quot;,
+                &quot;Visibilit&eacute; x3&quot;
+            ]
+        },
+        &quot;pro&quot;: {
+            &quot;label&quot;: &quot;Pro&quot;,
+            &quot;duree_jours&quot;: 15,
+            &quot;prix&quot;: 9000,
+            &quot;description&quot;: &quot;Annonce mise en avant pendant 15 jours&quot;,
+            &quot;avantages&quot;: [
+                &quot;Badge \&quot;Sponsoris&eacute;\&quot; sur l&#039;annonce&quot;,
+                &quot;Affichage en t&ecirc;te de liste&quot;,
+                &quot;Visibilit&eacute; x5&quot;,
+                &quot;Notification aux locataires matchants&quot;
+            ]
+        },
+        &quot;premium&quot;: {
+            &quot;label&quot;: &quot;Premium&quot;,
+            &quot;duree_jours&quot;: 30,
+            &quot;prix&quot;: 15000,
+            &quot;description&quot;: &quot;Annonce mise en avant pendant 30 jours&quot;,
+            &quot;avantages&quot;: [
+                &quot;Badge \&quot;Sponsoris&eacute;\&quot; sur l&#039;annonce&quot;,
+                &quot;Affichage en t&ecirc;te de liste&quot;,
+                &quot;Visibilit&eacute; x10&quot;,
+                &quot;Notification aux locataires matchants&quot;,
+                &quot;Mise en avant sur la page d&#039;accueil&quot;,
+                &quot;Statistiques d&eacute;taill&eacute;es&quot;
+            ]
+        }
+    }
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v1-sponsoring-formules" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v1-sponsoring-formules"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v1-sponsoring-formules"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-v1-sponsoring-formules" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v1-sponsoring-formules">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-v1-sponsoring-formules" data-method="GET"
+      data-path="api/v1/sponsoring/formules"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-sponsoring-formules', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v1-sponsoring-formules"
+                    onclick="tryItOut('GETapi-v1-sponsoring-formules');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v1-sponsoring-formules"
+                    onclick="cancelTryOut('GETapi-v1-sponsoring-formules');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v1-sponsoring-formules"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v1/sponsoring/formules</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-v1-sponsoring-formules"
+               value="Bearer {TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-v1-sponsoring-formules"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-v1-sponsoring-formules"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        </form>
+
                     <h2 id="general-GETapi-v1-annonces--id--photos">GET api/v1/annonces/{id}/photos</h2>
 
 <p>
@@ -5451,7 +5700,7 @@ x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 58
+x-ratelimit-remaining: 57
 access-control-allow-origin: http://localhost:3000
 access-control-allow-credentials: true
  </code></pre></details>         <pre>
@@ -5631,7 +5880,7 @@ x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 56
+x-ratelimit-remaining: 55
 access-control-allow-origin: http://localhost:3000
 access-control-allow-credentials: true
  </code></pre></details>         <pre>
@@ -5818,7 +6067,7 @@ x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 55
+x-ratelimit-remaining: 54
 access-control-allow-origin: http://localhost:3000
 access-control-allow-credentials: true
  </code></pre></details>         <pre>
@@ -6004,7 +6253,7 @@ x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 54
+x-ratelimit-remaining: 53
 access-control-allow-origin: http://localhost:3000
 access-control-allow-credentials: true
  </code></pre></details>         <pre>
@@ -6176,7 +6425,7 @@ x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 53
+x-ratelimit-remaining: 52
 access-control-allow-origin: http://localhost:3000
 access-control-allow-credentials: true
  </code></pre></details>         <pre>
@@ -6445,7 +6694,7 @@ x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 52
+x-ratelimit-remaining: 51
 access-control-allow-origin: http://localhost:3000
 access-control-allow-credentials: true
  </code></pre></details>         <pre>
@@ -6703,7 +6952,7 @@ x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 51
+x-ratelimit-remaining: 50
 access-control-allow-origin: http://localhost:3000
 access-control-allow-credentials: true
  </code></pre></details>         <pre>
@@ -6922,7 +7171,7 @@ x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 50
+x-ratelimit-remaining: 49
 access-control-allow-origin: http://localhost:3000
 access-control-allow-credentials: true
  </code></pre></details>         <pre>
@@ -7115,7 +7364,7 @@ x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 49
+x-ratelimit-remaining: 48
 access-control-allow-origin: http://localhost:3000
 access-control-allow-credentials: true
  </code></pre></details>         <pre>
@@ -7337,7 +7586,7 @@ x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 48
+x-ratelimit-remaining: 47
 access-control-allow-origin: http://localhost:3000
 access-control-allow-credentials: true
  </code></pre></details>         <pre>
@@ -7526,7 +7775,7 @@ x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 47
+x-ratelimit-remaining: 46
 access-control-allow-origin: http://localhost:3000
 access-control-allow-credentials: true
  </code></pre></details>         <pre>
@@ -7727,7 +7976,7 @@ x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 46
+x-ratelimit-remaining: 45
 access-control-allow-origin: http://localhost:3000
 access-control-allow-credentials: true
  </code></pre></details>         <pre>
@@ -7907,7 +8156,7 @@ x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 45
+x-ratelimit-remaining: 44
 access-control-allow-origin: http://localhost:3000
 access-control-allow-credentials: true
  </code></pre></details>         <pre>
@@ -8133,7 +8382,7 @@ x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 44
+x-ratelimit-remaining: 43
 access-control-allow-origin: http://localhost:3000
 access-control-allow-credentials: true
  </code></pre></details>         <pre>
@@ -8315,7 +8564,7 @@ x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 43
+x-ratelimit-remaining: 42
 access-control-allow-origin: http://localhost:3000
 access-control-allow-credentials: true
  </code></pre></details>         <pre>
@@ -8492,7 +8741,7 @@ x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 42
+x-ratelimit-remaining: 41
 access-control-allow-origin: http://localhost:3000
 access-control-allow-credentials: true
  </code></pre></details>         <pre>
@@ -8674,7 +8923,7 @@ x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 41
+x-ratelimit-remaining: 40
 access-control-allow-origin: http://localhost:3000
 access-control-allow-credentials: true
  </code></pre></details>         <pre>
@@ -8872,7 +9121,7 @@ x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 40
+x-ratelimit-remaining: 39
 access-control-allow-origin: http://localhost:3000
 access-control-allow-credentials: true
  </code></pre></details>         <pre>
@@ -9005,7 +9254,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"lng\": -179,
     \"rayon\": 7,
     \"transaction\": \"vente\",
-    \"type\": \"terrain\",
+    \"type\": \"bureau\",
     \"prix_max\": 12
 }"
 </code></pre></div>
@@ -9027,7 +9276,7 @@ let body = {
     "lng": -179,
     "rayon": 7,
     "transaction": "vente",
-    "type": "terrain",
+    "type": "bureau",
     "prix_max": 12
 };
 
@@ -9054,7 +9303,7 @@ $response = $client-&gt;get(
             'lng' =&gt; -179,
             'rayon' =&gt; 7,
             'transaction' =&gt; 'vente',
-            'type' =&gt; 'terrain',
+            'type' =&gt; 'bureau',
             'prix_max' =&gt; 12,
         ],
     ]
@@ -9080,7 +9329,7 @@ x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 39
+x-ratelimit-remaining: 38
 access-control-allow-origin: http://localhost:3000
 access-control-allow-credentials: true
  </code></pre></details>         <pre>
@@ -9247,10 +9496,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="type"                data-endpoint="GETapi-v1-geo-annonces"
-               value="terrain"
+               value="bureau"
                data-component="body">
     <br>
-<p>Example: <code>terrain</code></p>
+<p>Example: <code>bureau</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>chambre</code></li> <li><code>appartement</code></li> <li><code>studio</code></li> <li><code>maison</code></li> <li><code>villa</code></li> <li><code>bureau</code></li> <li><code>terrain</code></li></ul>
         </div>
@@ -9357,7 +9606,7 @@ x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 38
+x-ratelimit-remaining: 37
 access-control-allow-origin: http://localhost:3000
 access-control-allow-credentials: true
  </code></pre></details>         <pre>
@@ -9511,7 +9760,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --data "{
     \"transaction\": \"location\",
-    \"type\": \"chambre\",
+    \"type\": \"maison\",
     \"prix_min\": 4326.41688,
     \"prix_max\": 4326.41688,
     \"lat_min\": 4326.41688,
@@ -9535,7 +9784,7 @@ const headers = {
 
 let body = {
     "transaction": "location",
-    "type": "chambre",
+    "type": "maison",
     "prix_min": 4326.41688,
     "prix_max": 4326.41688,
     "lat_min": 4326.41688,
@@ -9564,7 +9813,7 @@ $response = $client-&gt;get(
         ],
         'json' =&gt; [
             'transaction' =&gt; 'location',
-            'type' =&gt; 'chambre',
+            'type' =&gt; 'maison',
             'prix_min' =&gt; 4326.41688,
             'prix_max' =&gt; 4326.41688,
             'lat_min' =&gt; 4326.41688,
@@ -9595,7 +9844,7 @@ x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 37
+x-ratelimit-remaining: 36
 access-control-allow-origin: http://localhost:3000
 access-control-allow-credentials: true
  </code></pre></details>         <pre>
@@ -9715,10 +9964,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="type"                data-endpoint="GETapi-v1-geo-carte"
-               value="chambre"
+               value="maison"
                data-component="body">
     <br>
-<p>Example: <code>chambre</code></p>
+<p>Example: <code>maison</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>chambre</code></li> <li><code>appartement</code></li> <li><code>studio</code></li> <li><code>maison</code></li> <li><code>villa</code></li> <li><code>bureau</code></li> <li><code>terrain</code></li></ul>
         </div>
@@ -9882,7 +10131,7 @@ x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
 x-ratelimit-limit: 60
-x-ratelimit-remaining: 36
+x-ratelimit-remaining: 35
 access-control-allow-origin: http://localhost:3000
 access-control-allow-credentials: true
  </code></pre></details>         <pre>
@@ -10025,7 +10274,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: multipart/form-data" \
     --header "Accept: application/json" \
-    --form "photos[]=@C:\Users\HP\AppData\Local\Temp\php5771.tmp" </code></pre></div>
+    --form "photos[]=@C:\Users\HP\AppData\Local\Temp\phpE48.tmp" </code></pre></div>
 
 
 <div class="javascript-example">
@@ -10063,7 +10312,7 @@ $response = $client-&gt;post(
         'multipart' =&gt; [
             [
                 'name' =&gt; 'photos[]',
-                'contents' =&gt; fopen('C:\Users\HP\AppData\Local\Temp\php5771.tmp', 'r')
+                'contents' =&gt; fopen('C:\Users\HP\AppData\Local\Temp\phpE48.tmp', 'r')
             ],
         ],
     ]
@@ -11377,8 +11626,8 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --data "{
     \"annonce_id\": \"architecto\",
-    \"date_souhaitee\": \"2052-04-22\",
-    \"heure_souhaitee\": \"12:48\",
+    \"date_souhaitee\": \"2052-04-23\",
+    \"heure_souhaitee\": \"12:47\",
     \"message\": \"n\"
 }"
 </code></pre></div>
@@ -11397,8 +11646,8 @@ const headers = {
 
 let body = {
     "annonce_id": "architecto",
-    "date_souhaitee": "2052-04-22",
-    "heure_souhaitee": "12:48",
+    "date_souhaitee": "2052-04-23",
+    "heure_souhaitee": "12:47",
     "message": "n"
 };
 
@@ -11422,8 +11671,8 @@ $response = $client-&gt;post(
         ],
         'json' =&gt; [
             'annonce_id' =&gt; 'architecto',
-            'date_souhaitee' =&gt; '2052-04-22',
-            'heure_souhaitee' =&gt; '12:48',
+            'date_souhaitee' =&gt; '2052-04-23',
+            'heure_souhaitee' =&gt; '12:47',
             'message' =&gt; 'n',
         ],
     ]
@@ -11538,10 +11787,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="date_souhaitee"                data-endpoint="POSTapi-v1-visites"
-               value="2052-04-22"
+               value="2052-04-23"
                data-component="body">
     <br>
-<p>Must be a valid date. Must be a date after <code>today</code>. Example: <code>2052-04-22</code></p>
+<p>Must be a valid date. Must be a date after <code>today</code>. Example: <code>2052-04-23</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>heure_souhaitee</code></b>&nbsp;&nbsp;
@@ -11550,10 +11799,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="heure_souhaitee"                data-endpoint="POSTapi-v1-visites"
-               value="12:48"
+               value="12:47"
                data-component="body">
     <br>
-<p>Must be a valid date in the format <code>H:i</code>. Example: <code>12:48</code></p>
+<p>Must be a valid date in the format <code>H:i</code>. Example: <code>12:47</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>message</code></b>&nbsp;&nbsp;
@@ -13748,7 +13997,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --form "prenom=n"\
     --form "telephone=architecto"\
     --form "whatsapp=architecto"\
-    --form "avatar=@C:\Users\HP\AppData\Local\Temp\php5B3B.tmp" </code></pre></div>
+    --form "avatar=@C:\Users\HP\AppData\Local\Temp\php11C3.tmp" </code></pre></div>
 
 
 <div class="javascript-example">
@@ -13806,7 +14055,7 @@ $response = $client-&gt;put(
             ],
             [
                 'name' =&gt; 'avatar',
-                'contents' =&gt; fopen('C:\Users\HP\AppData\Local\Temp\php5B3B.tmp', 'r')
+                'contents' =&gt; fopen('C:\Users\HP\AppData\Local\Temp\php11C3.tmp', 'r')
             ],
         ],
     ]
@@ -13960,7 +14209,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value=""
                data-component="body">
     <br>
-<p>Must be an image. Must not be greater than 2048 kilobytes. Example: <code>C:\Users\HP\AppData\Local\Temp\php5B3B.tmp</code></p>
+<p>Must be an image. Must not be greater than 2048 kilobytes. Example: <code>C:\Users\HP\AppData\Local\Temp\php11C3.tmp</code></p>
         </div>
         </form>
 
@@ -14637,8 +14886,8 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --form "annonce_id=architecto"\
     --form "contenu=n"\
-    --form "type=document"\
-    --form "fichier=@C:\Users\HP\AppData\Local\Temp\php5C17.tmp" </code></pre></div>
+    --form "type=texte"\
+    --form "fichier=@C:\Users\HP\AppData\Local\Temp\php1290.tmp" </code></pre></div>
 
 
 <div class="javascript-example">
@@ -14655,7 +14904,7 @@ const headers = {
 const body = new FormData();
 body.append('annonce_id', 'architecto');
 body.append('contenu', 'n');
-body.append('type', 'document');
+body.append('type', 'texte');
 body.append('fichier', document.querySelector('input[name="fichier"]').files[0]);
 
 fetch(url, {
@@ -14687,11 +14936,11 @@ $response = $client-&gt;post(
             ],
             [
                 'name' =&gt; 'type',
-                'contents' =&gt; 'document'
+                'contents' =&gt; 'texte'
             ],
             [
                 'name' =&gt; 'fichier',
-                'contents' =&gt; fopen('C:\Users\HP\AppData\Local\Temp\php5C17.tmp', 'r')
+                'contents' =&gt; fopen('C:\Users\HP\AppData\Local\Temp\php1290.tmp', 'r')
             ],
         ],
     ]
@@ -14821,7 +15070,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value=""
                data-component="body">
     <br>
-<p>This field is required when <code>contenu</code> is not present. Must be a file. Must not be greater than 5120 kilobytes. Example: <code>C:\Users\HP\AppData\Local\Temp\php5C17.tmp</code></p>
+<p>This field is required when <code>contenu</code> is not present. Must be a file. Must not be greater than 5120 kilobytes. Example: <code>C:\Users\HP\AppData\Local\Temp\php1290.tmp</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>type</code></b>&nbsp;&nbsp;
@@ -14830,10 +15079,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="type"                data-endpoint="POSTapi-v1-messages"
-               value="document"
+               value="texte"
                data-component="body">
     <br>
-<p>Example: <code>document</code></p>
+<p>Example: <code>texte</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>texte</code></li> <li><code>image</code></li> <li><code>document</code></li></ul>
         </div>
@@ -15173,7 +15422,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"nom\": \"b\",
     \"ville\": \"architecto\",
     \"quartier\": \"architecto\",
-    \"type\": \"chambre\",
+    \"type\": \"terrain\",
     \"transaction\": \"location\",
     \"prix_min\": 39,
     \"prix_max\": 84,
@@ -15198,7 +15447,7 @@ let body = {
     "nom": "b",
     "ville": "architecto",
     "quartier": "architecto",
-    "type": "chambre",
+    "type": "terrain",
     "transaction": "location",
     "prix_min": 39,
     "prix_max": 84,
@@ -15228,7 +15477,7 @@ $response = $client-&gt;post(
             'nom' =&gt; 'b',
             'ville' =&gt; 'architecto',
             'quartier' =&gt; 'architecto',
-            'type' =&gt; 'chambre',
+            'type' =&gt; 'terrain',
             'transaction' =&gt; 'location',
             'prix_min' =&gt; 39,
             'prix_max' =&gt; 84,
@@ -15371,10 +15620,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="type"                data-endpoint="POSTapi-v1-recherche-alertes"
-               value="chambre"
+               value="terrain"
                data-component="body">
     <br>
-<p>Example: <code>chambre</code></p>
+<p>Example: <code>terrain</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>chambre</code></li> <li><code>appartement</code></li> <li><code>studio</code></li> <li><code>maison</code></li> <li><code>villa</code></li> <li><code>bureau</code></li> <li><code>terrain</code></li></ul>
         </div>
@@ -16696,9 +16945,9 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --data "{
     \"nouvelle_visite\": true,
-    \"visite_confirmee\": true,
-    \"nouveau_message\": true,
-    \"nouvelle_annonce\": true,
+    \"visite_confirmee\": false,
+    \"nouveau_message\": false,
+    \"nouvelle_annonce\": false,
     \"annonce_validee\": false
 }"
 </code></pre></div>
@@ -16717,9 +16966,9 @@ const headers = {
 
 let body = {
     "nouvelle_visite": true,
-    "visite_confirmee": true,
-    "nouveau_message": true,
-    "nouvelle_annonce": true,
+    "visite_confirmee": false,
+    "nouveau_message": false,
+    "nouvelle_annonce": false,
     "annonce_validee": false
 };
 
@@ -16743,9 +16992,9 @@ $response = $client-&gt;post(
         ],
         'json' =&gt; [
             'nouvelle_visite' =&gt; true,
-            'visite_confirmee' =&gt; true,
-            'nouveau_message' =&gt; true,
-            'nouvelle_annonce' =&gt; true,
+            'visite_confirmee' =&gt; false,
+            'nouveau_message' =&gt; false,
+            'nouvelle_annonce' =&gt; false,
             'annonce_validee' =&gt; false,
         ],
     ]
@@ -16883,7 +17132,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>true</code></p>
+<p>Example: <code>false</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>nouveau_message</code></b>&nbsp;&nbsp;
@@ -16905,7 +17154,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>true</code></p>
+<p>Example: <code>false</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>nouvelle_annonce</code></b>&nbsp;&nbsp;
@@ -16927,7 +17176,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>true</code></p>
+<p>Example: <code>false</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>annonce_validee</code></b>&nbsp;&nbsp;
@@ -17271,7 +17520,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: multipart/form-data" \
     --header "Accept: application/json" \
-    --form "logo=@C:\Users\HP\AppData\Local\Temp\php5EB7.tmp" </code></pre></div>
+    --form "logo=@C:\Users\HP\AppData\Local\Temp\php1494.tmp" </code></pre></div>
 
 
 <div class="javascript-example">
@@ -17309,7 +17558,7 @@ $response = $client-&gt;post(
         'multipart' =&gt; [
             [
                 'name' =&gt; 'logo',
-                'contents' =&gt; fopen('C:\Users\HP\AppData\Local\Temp\php5EB7.tmp', 'r')
+                'contents' =&gt; fopen('C:\Users\HP\AppData\Local\Temp\php1494.tmp', 'r')
             ],
         ],
     ]
@@ -17428,7 +17677,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value=""
                data-component="body">
     <br>
-<p>Must be an image. Must not be greater than 2048 kilobytes. Example: <code>C:\Users\HP\AppData\Local\Temp\php5EB7.tmp</code></p>
+<p>Must be an image. Must not be greater than 2048 kilobytes. Example: <code>C:\Users\HP\AppData\Local\Temp\php1494.tmp</code></p>
         </div>
         </form>
 
@@ -17646,7 +17895,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"abonnement\": \"pro\"
+    \"abonnement\": \"starter\"
 }"
 </code></pre></div>
 
@@ -17663,7 +17912,7 @@ const headers = {
 };
 
 let body = {
-    "abonnement": "pro"
+    "abonnement": "starter"
 };
 
 fetch(url, {
@@ -17685,7 +17934,7 @@ $response = $client-&gt;post(
             'Accept' =&gt; 'application/json',
         ],
         'json' =&gt; [
-            'abonnement' =&gt; 'pro',
+            'abonnement' =&gt; 'starter',
         ],
     ]
 );
@@ -17800,10 +18049,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="abonnement"                data-endpoint="POSTapi-v1-agences--id--abonnement"
-               value="pro"
+               value="starter"
                data-component="body">
     <br>
-<p>Example: <code>pro</code></p>
+<p>Example: <code>starter</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>starter</code></li> <li><code>pro</code></li> <li><code>premium</code></li></ul>
         </div>
@@ -17828,9 +18077,9 @@ Must be one of:
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"type_cible\": \"agence\",
+    \"type_cible\": \"utilisateur\",
     \"cible_id\": 16,
-    \"motif\": \"autre\",
+    \"motif\": \"contenu_inapproprie\",
     \"description\": \"Et animi quos velit et fugiat.\"
 }"
 </code></pre></div>
@@ -17848,9 +18097,9 @@ const headers = {
 };
 
 let body = {
-    "type_cible": "agence",
+    "type_cible": "utilisateur",
     "cible_id": 16,
-    "motif": "autre",
+    "motif": "contenu_inapproprie",
     "description": "Et animi quos velit et fugiat."
 };
 
@@ -17873,9 +18122,9 @@ $response = $client-&gt;post(
             'Accept' =&gt; 'application/json',
         ],
         'json' =&gt; [
-            'type_cible' =&gt; 'agence',
+            'type_cible' =&gt; 'utilisateur',
             'cible_id' =&gt; 16,
-            'motif' =&gt; 'autre',
+            'motif' =&gt; 'contenu_inapproprie',
             'description' =&gt; 'Et animi quos velit et fugiat.',
         ],
     ]
@@ -17978,10 +18227,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="type_cible"                data-endpoint="POSTapi-v1-signalements"
-               value="agence"
+               value="utilisateur"
                data-component="body">
     <br>
-<p>Example: <code>agence</code></p>
+<p>Example: <code>utilisateur</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>annonce</code></li> <li><code>utilisateur</code></li> <li><code>agence</code></li></ul>
         </div>
@@ -18004,10 +18253,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="motif"                data-endpoint="POSTapi-v1-signalements"
-               value="autre"
+               value="contenu_inapproprie"
                data-component="body">
     <br>
-<p>Example: <code>autre</code></p>
+<p>Example: <code>contenu_inapproprie</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>arnaque</code></li> <li><code>contenu_inapproprie</code></li> <li><code>doublon</code></li> <li><code>fausses_informations</code></li> <li><code>prix_incorrect</code></li> <li><code>photos_incorrectes</code></li> <li><code>autre</code></li></ul>
         </div>
@@ -19934,6 +20183,547 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                         </form>
 
+                    <h2 id="general-POSTapi-v1-sponsoring-initier">POST api/v1/sponsoring/initier</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-POSTapi-v1-sponsoring-initier">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request POST \
+    "http://localhost:8000/api/v1/sponsoring/initier" \
+    --header "Authorization: Bearer {TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"annonce_id\": \"architecto\",
+    \"formule\": \"premium\",
+    \"methode_paiement\": \"wave\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/sponsoring/initier"
+);
+
+const headers = {
+    "Authorization": "Bearer {TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "annonce_id": "architecto",
+    "formule": "premium",
+    "methode_paiement": "wave"
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+
+<div class="php-example">
+    <pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$url = 'http://localhost:8000/api/v1/sponsoring/initier';
+$response = $client-&gt;post(
+    $url,
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {TOKEN}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+        'json' =&gt; [
+            'annonce_id' =&gt; 'architecto',
+            'formule' =&gt; 'premium',
+            'methode_paiement' =&gt; 'wave',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre></div>
+
+</span>
+
+<span id="example-responses-POSTapi-v1-sponsoring-initier">
+</span>
+<span id="execution-results-POSTapi-v1-sponsoring-initier" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-v1-sponsoring-initier"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-v1-sponsoring-initier"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-POSTapi-v1-sponsoring-initier" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-v1-sponsoring-initier">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-POSTapi-v1-sponsoring-initier" data-method="POST"
+      data-path="api/v1/sponsoring/initier"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-v1-sponsoring-initier', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-v1-sponsoring-initier"
+                    onclick="tryItOut('POSTapi-v1-sponsoring-initier');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-v1-sponsoring-initier"
+                    onclick="cancelTryOut('POSTapi-v1-sponsoring-initier');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-v1-sponsoring-initier"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/v1/sponsoring/initier</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-v1-sponsoring-initier"
+               value="Bearer {TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="POSTapi-v1-sponsoring-initier"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="POSTapi-v1-sponsoring-initier"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>annonce_id</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="annonce_id"                data-endpoint="POSTapi-v1-sponsoring-initier"
+               value="architecto"
+               data-component="body">
+    <br>
+<p>The <code>id</code> of an existing record in the annonces table. Example: <code>architecto</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>formule</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="formule"                data-endpoint="POSTapi-v1-sponsoring-initier"
+               value="premium"
+               data-component="body">
+    <br>
+<p>Example: <code>premium</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>starter</code></li> <li><code>pro</code></li> <li><code>premium</code></li></ul>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>methode_paiement</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="methode_paiement"                data-endpoint="POSTapi-v1-sponsoring-initier"
+               value="wave"
+               data-component="body">
+    <br>
+<p>Example: <code>wave</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>orange_money</code></li> <li><code>wave</code></li> <li><code>free_money</code></li> <li><code>carte</code></li></ul>
+        </div>
+        </form>
+
+                    <h2 id="general-POSTapi-v1-sponsoring--id--confirmer">POST api/v1/sponsoring/{id}/confirmer</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-POSTapi-v1-sponsoring--id--confirmer">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request POST \
+    "http://localhost:8000/api/v1/sponsoring/architecto/confirmer" \
+    --header "Authorization: Bearer {TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"reference_paiement\": \"architecto\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/sponsoring/architecto/confirmer"
+);
+
+const headers = {
+    "Authorization": "Bearer {TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "reference_paiement": "architecto"
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+
+<div class="php-example">
+    <pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$url = 'http://localhost:8000/api/v1/sponsoring/architecto/confirmer';
+$response = $client-&gt;post(
+    $url,
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {TOKEN}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+        'json' =&gt; [
+            'reference_paiement' =&gt; 'architecto',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre></div>
+
+</span>
+
+<span id="example-responses-POSTapi-v1-sponsoring--id--confirmer">
+</span>
+<span id="execution-results-POSTapi-v1-sponsoring--id--confirmer" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-v1-sponsoring--id--confirmer"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-v1-sponsoring--id--confirmer"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-POSTapi-v1-sponsoring--id--confirmer" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-v1-sponsoring--id--confirmer">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-POSTapi-v1-sponsoring--id--confirmer" data-method="POST"
+      data-path="api/v1/sponsoring/{id}/confirmer"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-v1-sponsoring--id--confirmer', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-v1-sponsoring--id--confirmer"
+                    onclick="tryItOut('POSTapi-v1-sponsoring--id--confirmer');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-v1-sponsoring--id--confirmer"
+                    onclick="cancelTryOut('POSTapi-v1-sponsoring--id--confirmer');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-v1-sponsoring--id--confirmer"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/v1/sponsoring/{id}/confirmer</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-v1-sponsoring--id--confirmer"
+               value="Bearer {TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="POSTapi-v1-sponsoring--id--confirmer"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="POSTapi-v1-sponsoring--id--confirmer"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>id</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="id"                data-endpoint="POSTapi-v1-sponsoring--id--confirmer"
+               value="architecto"
+               data-component="url">
+    <br>
+<p>The ID of the sponsoring. Example: <code>architecto</code></p>
+            </div>
+                            <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>reference_paiement</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="reference_paiement"                data-endpoint="POSTapi-v1-sponsoring--id--confirmer"
+               value="architecto"
+               data-component="body">
+    <br>
+<p>Example: <code>architecto</code></p>
+        </div>
+        </form>
+
+                    <h2 id="general-GETapi-v1-sponsoring-mes-sponsorisations">GET api/v1/sponsoring/mes-sponsorisations</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-GETapi-v1-sponsoring-mes-sponsorisations">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://localhost:8000/api/v1/sponsoring/mes-sponsorisations" \
+    --header "Authorization: Bearer {TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/sponsoring/mes-sponsorisations"
+);
+
+const headers = {
+    "Authorization": "Bearer {TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+
+<div class="php-example">
+    <pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$url = 'http://localhost:8000/api/v1/sponsoring/mes-sponsorisations';
+$response = $client-&gt;get(
+    $url,
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {TOKEN}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-v1-sponsoring-mes-sponsorisations">
+            <blockquote>
+            <p>Example response (401):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: http://localhost:3000
+access-control-allow-credentials: true
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Unauthenticated.&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v1-sponsoring-mes-sponsorisations" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v1-sponsoring-mes-sponsorisations"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v1-sponsoring-mes-sponsorisations"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-v1-sponsoring-mes-sponsorisations" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v1-sponsoring-mes-sponsorisations">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-v1-sponsoring-mes-sponsorisations" data-method="GET"
+      data-path="api/v1/sponsoring/mes-sponsorisations"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-sponsoring-mes-sponsorisations', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v1-sponsoring-mes-sponsorisations"
+                    onclick="tryItOut('GETapi-v1-sponsoring-mes-sponsorisations');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v1-sponsoring-mes-sponsorisations"
+                    onclick="cancelTryOut('GETapi-v1-sponsoring-mes-sponsorisations');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v1-sponsoring-mes-sponsorisations"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v1/sponsoring/mes-sponsorisations</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-v1-sponsoring-mes-sponsorisations"
+               value="Bearer {TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-v1-sponsoring-mes-sponsorisations"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-v1-sponsoring-mes-sponsorisations"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        </form>
+
                     <h2 id="general-GETapi-v1-admin-annonces">GET api/v1/admin/annonces</h2>
 
 <p>
@@ -21614,7 +22404,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"role\": \"locataire\"
+    \"role\": \"admin\"
 }"
 </code></pre></div>
 
@@ -21631,7 +22421,7 @@ const headers = {
 };
 
 let body = {
-    "role": "locataire"
+    "role": "admin"
 };
 
 fetch(url, {
@@ -21653,7 +22443,7 @@ $response = $client-&gt;patch(
             'Accept' =&gt; 'application/json',
         ],
         'json' =&gt; [
-            'role' =&gt; 'locataire',
+            'role' =&gt; 'admin',
         ],
     ]
 );
@@ -21768,10 +22558,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="role"                data-endpoint="PATCHapi-v1-admin-users--id--role"
-               value="locataire"
+               value="admin"
                data-component="body">
     <br>
-<p>Example: <code>locataire</code></p>
+<p>Example: <code>admin</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>locataire</code></li> <li><code>proprietaire</code></li> <li><code>agence</code></li> <li><code>admin</code></li></ul>
         </div>
@@ -22574,7 +23364,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"statut\": \"en_cours\",
+    \"statut\": \"traite\",
     \"note_admin\": \"b\",
     \"action\": \"bannir_user\"
 }"
@@ -22593,7 +23383,7 @@ const headers = {
 };
 
 let body = {
-    "statut": "en_cours",
+    "statut": "traite",
     "note_admin": "b",
     "action": "bannir_user"
 };
@@ -22617,7 +23407,7 @@ $response = $client-&gt;patch(
             'Accept' =&gt; 'application/json',
         ],
         'json' =&gt; [
-            'statut' =&gt; 'en_cours',
+            'statut' =&gt; 'traite',
             'note_admin' =&gt; 'b',
             'action' =&gt; 'bannir_user',
         ],
@@ -22734,10 +23524,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="statut"                data-endpoint="PATCHapi-v1-admin-signalements--id--traiter"
-               value="en_cours"
+               value="traite"
                data-component="body">
     <br>
-<p>Example: <code>en_cours</code></p>
+<p>Example: <code>traite</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>en_cours</code></li> <li><code>traite</code></li> <li><code>rejete</code></li></ul>
         </div>
@@ -23760,8 +24550,8 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --form "meta_description=g"\
     --form "mots_cles=architecto"\
     --form "statut=publie"\
-    --form "publie_le=2026-03-30T12:48:41"\
-    --form "image_couverture=@C:\Users\HP\AppData\Local\Temp\php675A.tmp" </code></pre></div>
+    --form "publie_le=2026-03-31T12:48:00"\
+    --form "image_couverture=@C:\Users\HP\AppData\Local\Temp\php1B16.tmp" </code></pre></div>
 
 
 <div class="javascript-example">
@@ -23783,7 +24573,7 @@ body.append('meta_titre', 'n');
 body.append('meta_description', 'g');
 body.append('mots_cles', 'architecto');
 body.append('statut', 'publie');
-body.append('publie_le', '2026-03-30T12:48:41');
+body.append('publie_le', '2026-03-31T12:48:00');
 body.append('image_couverture', document.querySelector('input[name="image_couverture"]').files[0]);
 
 fetch(url, {
@@ -23835,11 +24625,11 @@ $response = $client-&gt;post(
             ],
             [
                 'name' =&gt; 'publie_le',
-                'contents' =&gt; '2026-03-30T12:48:41'
+                'contents' =&gt; '2026-03-31T12:48:00'
             ],
             [
                 'name' =&gt; 'image_couverture',
-                'contents' =&gt; fopen('C:\Users\HP\AppData\Local\Temp\php675A.tmp', 'r')
+                'contents' =&gt; fopen('C:\Users\HP\AppData\Local\Temp\php1B16.tmp', 'r')
             ],
         ],
     ]
@@ -23993,7 +24783,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value=""
                data-component="body">
     <br>
-<p>Must be an image. Must not be greater than 5120 kilobytes. Example: <code>C:\Users\HP\AppData\Local\Temp\php675A.tmp</code></p>
+<p>Must be an image. Must not be greater than 5120 kilobytes. Example: <code>C:\Users\HP\AppData\Local\Temp\php1B16.tmp</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>meta_titre</code></b>&nbsp;&nbsp;
@@ -24052,10 +24842,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="publie_le"                data-endpoint="POSTapi-v1-admin-blog-articles"
-               value="2026-03-30T12:48:41"
+               value="2026-03-31T12:48:00"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2026-03-30T12:48:41</code></p>
+<p>Must be a valid date. Example: <code>2026-03-31T12:48:00</code></p>
         </div>
         </form>
 
@@ -24083,9 +24873,9 @@ Must be one of:
     --form "meta_titre=n"\
     --form "meta_description=g"\
     --form "mots_cles=architecto"\
-    --form "statut=archive"\
-    --form "publie_le=2026-03-30T12:48:41"\
-    --form "image_couverture=@C:\Users\HP\AppData\Local\Temp\php6799.tmp" </code></pre></div>
+    --form "statut=publie"\
+    --form "publie_le=2026-03-31T12:48:00"\
+    --form "image_couverture=@C:\Users\HP\AppData\Local\Temp\php1B37.tmp" </code></pre></div>
 
 
 <div class="javascript-example">
@@ -24106,8 +24896,8 @@ body.append('contenu', 'architecto');
 body.append('meta_titre', 'n');
 body.append('meta_description', 'g');
 body.append('mots_cles', 'architecto');
-body.append('statut', 'archive');
-body.append('publie_le', '2026-03-30T12:48:41');
+body.append('statut', 'publie');
+body.append('publie_le', '2026-03-31T12:48:00');
 body.append('image_couverture', document.querySelector('input[name="image_couverture"]').files[0]);
 
 fetch(url, {
@@ -24155,15 +24945,15 @@ $response = $client-&gt;put(
             ],
             [
                 'name' =&gt; 'statut',
-                'contents' =&gt; 'archive'
+                'contents' =&gt; 'publie'
             ],
             [
                 'name' =&gt; 'publie_le',
-                'contents' =&gt; '2026-03-30T12:48:41'
+                'contents' =&gt; '2026-03-31T12:48:00'
             ],
             [
                 'name' =&gt; 'image_couverture',
-                'contents' =&gt; fopen('C:\Users\HP\AppData\Local\Temp\php6799.tmp', 'r')
+                'contents' =&gt; fopen('C:\Users\HP\AppData\Local\Temp\php1B37.tmp', 'r')
             ],
         ],
     ]
@@ -24330,7 +25120,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value=""
                data-component="body">
     <br>
-<p>Must be an image. Must not be greater than 5120 kilobytes. Example: <code>C:\Users\HP\AppData\Local\Temp\php6799.tmp</code></p>
+<p>Must be an image. Must not be greater than 5120 kilobytes. Example: <code>C:\Users\HP\AppData\Local\Temp\php1B37.tmp</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>meta_titre</code></b>&nbsp;&nbsp;
@@ -24375,10 +25165,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="statut"                data-endpoint="PUTapi-v1-admin-blog-articles--id-"
-               value="archive"
+               value="publie"
                data-component="body">
     <br>
-<p>Example: <code>archive</code></p>
+<p>Example: <code>publie</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>brouillon</code></li> <li><code>publie</code></li> <li><code>archive</code></li></ul>
         </div>
@@ -24389,10 +25179,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="publie_le"                data-endpoint="PUTapi-v1-admin-blog-articles--id-"
-               value="2026-03-30T12:48:41"
+               value="2026-03-31T12:48:00"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2026-03-30T12:48:41</code></p>
+<p>Must be a valid date. Example: <code>2026-03-31T12:48:00</code></p>
         </div>
         </form>
 
@@ -25439,7 +26229,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"type\": \"confidentialite\",
+    \"type\": \"a_propos\",
     \"titre\": \"b\",
     \"contenu\": \"architecto\",
     \"version\": \"ngzmiy\"
@@ -25459,7 +26249,7 @@ const headers = {
 };
 
 let body = {
-    "type": "confidentialite",
+    "type": "a_propos",
     "titre": "b",
     "contenu": "architecto",
     "version": "ngzmiy"
@@ -25484,7 +26274,7 @@ $response = $client-&gt;post(
             'Accept' =&gt; 'application/json',
         ],
         'json' =&gt; [
-            'type' =&gt; 'confidentialite',
+            'type' =&gt; 'a_propos',
             'titre' =&gt; 'b',
             'contenu' =&gt; 'architecto',
             'version' =&gt; 'ngzmiy',
@@ -25589,10 +26379,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="type"                data-endpoint="POSTapi-v1-admin-legal"
-               value="confidentialite"
+               value="a_propos"
                data-component="body">
     <br>
-<p>Example: <code>confidentialite</code></p>
+<p>Example: <code>a_propos</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>cgu</code></li> <li><code>confidentialite</code></li> <li><code>mentions_legales</code></li> <li><code>cookies</code></li> <li><code>a_propos</code></li></ul>
         </div>
@@ -26208,7 +26998,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"statut\": \"traite\",
+    \"statut\": \"en_cours\",
     \"reponse_admin\": \"b\"
 }"
 </code></pre></div>
@@ -26226,7 +27016,7 @@ const headers = {
 };
 
 let body = {
-    "statut": "traite",
+    "statut": "en_cours",
     "reponse_admin": "b"
 };
 
@@ -26249,7 +27039,7 @@ $response = $client-&gt;patch(
             'Accept' =&gt; 'application/json',
         ],
         'json' =&gt; [
-            'statut' =&gt; 'traite',
+            'statut' =&gt; 'en_cours',
             'reponse_admin' =&gt; 'b',
         ],
     ]
@@ -26365,10 +27155,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="statut"                data-endpoint="PATCHapi-v1-admin-contacts--id--traiter"
-               value="traite"
+               value="en_cours"
                data-component="body">
     <br>
-<p>Example: <code>traite</code></p>
+<p>Example: <code>en_cours</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>en_cours</code></li> <li><code>traite</code></li></ul>
         </div>
@@ -26539,6 +27329,1886 @@ You can check the Dev Tools console for debugging information.</code></pre>
                data-component="url">
     <br>
 <p>The ID of the contact. Example: <code>architecto</code></p>
+            </div>
+                    </form>
+
+                    <h2 id="general-GETapi-v1-admin-export-users">GET api/v1/admin/export/users</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-GETapi-v1-admin-export-users">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://localhost:8000/api/v1/admin/export/users" \
+    --header "Authorization: Bearer {TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"role\": \"locataire\",
+    \"actif\": false,
+    \"depuis\": \"2026-03-31T12:48:01\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/admin/export/users"
+);
+
+const headers = {
+    "Authorization": "Bearer {TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "role": "locataire",
+    "actif": false,
+    "depuis": "2026-03-31T12:48:01"
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+
+<div class="php-example">
+    <pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$url = 'http://localhost:8000/api/v1/admin/export/users';
+$response = $client-&gt;get(
+    $url,
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {TOKEN}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+        'json' =&gt; [
+            'role' =&gt; 'locataire',
+            'actif' =&gt; false,
+            'depuis' =&gt; '2026-03-31T12:48:01',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-v1-admin-export-users">
+            <blockquote>
+            <p>Example response (401):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: http://localhost:3000
+access-control-allow-credentials: true
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Unauthenticated.&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v1-admin-export-users" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v1-admin-export-users"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v1-admin-export-users"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-v1-admin-export-users" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v1-admin-export-users">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-v1-admin-export-users" data-method="GET"
+      data-path="api/v1/admin/export/users"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-admin-export-users', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v1-admin-export-users"
+                    onclick="tryItOut('GETapi-v1-admin-export-users');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v1-admin-export-users"
+                    onclick="cancelTryOut('GETapi-v1-admin-export-users');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v1-admin-export-users"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v1/admin/export/users</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-v1-admin-export-users"
+               value="Bearer {TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-v1-admin-export-users"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-v1-admin-export-users"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>role</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="role"                data-endpoint="GETapi-v1-admin-export-users"
+               value="locataire"
+               data-component="body">
+    <br>
+<p>Example: <code>locataire</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>locataire</code></li> <li><code>proprietaire</code></li> <li><code>agence</code></li> <li><code>admin</code></li></ul>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>actif</code></b>&nbsp;&nbsp;
+<small>boolean</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <label data-endpoint="GETapi-v1-admin-export-users" style="display: none">
+            <input type="radio" name="actif"
+                   value="true"
+                   data-endpoint="GETapi-v1-admin-export-users"
+                   data-component="body"             >
+            <code>true</code>
+        </label>
+        <label data-endpoint="GETapi-v1-admin-export-users" style="display: none">
+            <input type="radio" name="actif"
+                   value="false"
+                   data-endpoint="GETapi-v1-admin-export-users"
+                   data-component="body"             >
+            <code>false</code>
+        </label>
+    <br>
+<p>Example: <code>false</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>depuis</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="depuis"                data-endpoint="GETapi-v1-admin-export-users"
+               value="2026-03-31T12:48:01"
+               data-component="body">
+    <br>
+<p>Must be a valid date. Example: <code>2026-03-31T12:48:01</code></p>
+        </div>
+        </form>
+
+                    <h2 id="general-GETapi-v1-admin-export-annonces">GET api/v1/admin/export/annonces</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-GETapi-v1-admin-export-annonces">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://localhost:8000/api/v1/admin/export/annonces" \
+    --header "Authorization: Bearer {TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"statut\": \"suspendu\",
+    \"transaction\": \"location\",
+    \"type\": \"architecto\",
+    \"depuis\": \"2026-03-31T12:48:01\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/admin/export/annonces"
+);
+
+const headers = {
+    "Authorization": "Bearer {TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "statut": "suspendu",
+    "transaction": "location",
+    "type": "architecto",
+    "depuis": "2026-03-31T12:48:01"
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+
+<div class="php-example">
+    <pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$url = 'http://localhost:8000/api/v1/admin/export/annonces';
+$response = $client-&gt;get(
+    $url,
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {TOKEN}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+        'json' =&gt; [
+            'statut' =&gt; 'suspendu',
+            'transaction' =&gt; 'location',
+            'type' =&gt; 'architecto',
+            'depuis' =&gt; '2026-03-31T12:48:01',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-v1-admin-export-annonces">
+            <blockquote>
+            <p>Example response (401):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: http://localhost:3000
+access-control-allow-credentials: true
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Unauthenticated.&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v1-admin-export-annonces" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v1-admin-export-annonces"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v1-admin-export-annonces"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-v1-admin-export-annonces" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v1-admin-export-annonces">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-v1-admin-export-annonces" data-method="GET"
+      data-path="api/v1/admin/export/annonces"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-admin-export-annonces', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v1-admin-export-annonces"
+                    onclick="tryItOut('GETapi-v1-admin-export-annonces');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v1-admin-export-annonces"
+                    onclick="cancelTryOut('GETapi-v1-admin-export-annonces');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v1-admin-export-annonces"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v1/admin/export/annonces</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-v1-admin-export-annonces"
+               value="Bearer {TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-v1-admin-export-annonces"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-v1-admin-export-annonces"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>statut</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="statut"                data-endpoint="GETapi-v1-admin-export-annonces"
+               value="suspendu"
+               data-component="body">
+    <br>
+<p>Example: <code>suspendu</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>actif</code></li> <li><code>en_attente</code></li> <li><code>loue</code></li> <li><code>vendu</code></li> <li><code>suspendu</code></li></ul>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>transaction</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="transaction"                data-endpoint="GETapi-v1-admin-export-annonces"
+               value="location"
+               data-component="body">
+    <br>
+<p>Example: <code>location</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>location</code></li> <li><code>vente</code></li></ul>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>type</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="type"                data-endpoint="GETapi-v1-admin-export-annonces"
+               value="architecto"
+               data-component="body">
+    <br>
+<p>Example: <code>architecto</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>depuis</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="depuis"                data-endpoint="GETapi-v1-admin-export-annonces"
+               value="2026-03-31T12:48:01"
+               data-component="body">
+    <br>
+<p>Must be a valid date. Example: <code>2026-03-31T12:48:01</code></p>
+        </div>
+        </form>
+
+                    <h2 id="general-GETapi-v1-admin-export-visites">GET api/v1/admin/export/visites</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-GETapi-v1-admin-export-visites">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://localhost:8000/api/v1/admin/export/visites" \
+    --header "Authorization: Bearer {TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"statut\": \"annulee\",
+    \"depuis\": \"2026-03-31T12:48:01\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/admin/export/visites"
+);
+
+const headers = {
+    "Authorization": "Bearer {TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "statut": "annulee",
+    "depuis": "2026-03-31T12:48:01"
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+
+<div class="php-example">
+    <pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$url = 'http://localhost:8000/api/v1/admin/export/visites';
+$response = $client-&gt;get(
+    $url,
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {TOKEN}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+        'json' =&gt; [
+            'statut' =&gt; 'annulee',
+            'depuis' =&gt; '2026-03-31T12:48:01',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-v1-admin-export-visites">
+            <blockquote>
+            <p>Example response (401):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: http://localhost:3000
+access-control-allow-credentials: true
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Unauthenticated.&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v1-admin-export-visites" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v1-admin-export-visites"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v1-admin-export-visites"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-v1-admin-export-visites" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v1-admin-export-visites">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-v1-admin-export-visites" data-method="GET"
+      data-path="api/v1/admin/export/visites"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-admin-export-visites', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v1-admin-export-visites"
+                    onclick="tryItOut('GETapi-v1-admin-export-visites');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v1-admin-export-visites"
+                    onclick="cancelTryOut('GETapi-v1-admin-export-visites');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v1-admin-export-visites"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v1/admin/export/visites</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-v1-admin-export-visites"
+               value="Bearer {TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-v1-admin-export-visites"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-v1-admin-export-visites"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>statut</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="statut"                data-endpoint="GETapi-v1-admin-export-visites"
+               value="annulee"
+               data-component="body">
+    <br>
+<p>Example: <code>annulee</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>en_attente</code></li> <li><code>confirmee</code></li> <li><code>annulee</code></li> <li><code>terminee</code></li></ul>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>depuis</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="depuis"                data-endpoint="GETapi-v1-admin-export-visites"
+               value="2026-03-31T12:48:01"
+               data-component="body">
+    <br>
+<p>Must be a valid date. Example: <code>2026-03-31T12:48:01</code></p>
+        </div>
+        </form>
+
+                    <h2 id="general-GETapi-v1-admin-export-kyc">GET api/v1/admin/export/kyc</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-GETapi-v1-admin-export-kyc">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://localhost:8000/api/v1/admin/export/kyc" \
+    --header "Authorization: Bearer {TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"statut\": \"rejete\",
+    \"depuis\": \"2026-03-31T12:48:01\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/admin/export/kyc"
+);
+
+const headers = {
+    "Authorization": "Bearer {TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "statut": "rejete",
+    "depuis": "2026-03-31T12:48:01"
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+
+<div class="php-example">
+    <pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$url = 'http://localhost:8000/api/v1/admin/export/kyc';
+$response = $client-&gt;get(
+    $url,
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {TOKEN}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+        'json' =&gt; [
+            'statut' =&gt; 'rejete',
+            'depuis' =&gt; '2026-03-31T12:48:01',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-v1-admin-export-kyc">
+            <blockquote>
+            <p>Example response (401):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: http://localhost:3000
+access-control-allow-credentials: true
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Unauthenticated.&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v1-admin-export-kyc" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v1-admin-export-kyc"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v1-admin-export-kyc"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-v1-admin-export-kyc" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v1-admin-export-kyc">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-v1-admin-export-kyc" data-method="GET"
+      data-path="api/v1/admin/export/kyc"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-admin-export-kyc', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v1-admin-export-kyc"
+                    onclick="tryItOut('GETapi-v1-admin-export-kyc');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v1-admin-export-kyc"
+                    onclick="cancelTryOut('GETapi-v1-admin-export-kyc');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v1-admin-export-kyc"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v1/admin/export/kyc</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-v1-admin-export-kyc"
+               value="Bearer {TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-v1-admin-export-kyc"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-v1-admin-export-kyc"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>statut</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="statut"                data-endpoint="GETapi-v1-admin-export-kyc"
+               value="rejete"
+               data-component="body">
+    <br>
+<p>Example: <code>rejete</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>en_attente</code></li> <li><code>en_cours</code></li> <li><code>approuve</code></li> <li><code>rejete</code></li></ul>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>depuis</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="depuis"                data-endpoint="GETapi-v1-admin-export-kyc"
+               value="2026-03-31T12:48:01"
+               data-component="body">
+    <br>
+<p>Must be a valid date. Example: <code>2026-03-31T12:48:01</code></p>
+        </div>
+        </form>
+
+                    <h2 id="general-GETapi-v1-admin-export-contacts">GET api/v1/admin/export/contacts</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-GETapi-v1-admin-export-contacts">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://localhost:8000/api/v1/admin/export/contacts" \
+    --header "Authorization: Bearer {TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"statut\": \"traite\",
+    \"depuis\": \"2026-03-31T12:48:01\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/admin/export/contacts"
+);
+
+const headers = {
+    "Authorization": "Bearer {TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "statut": "traite",
+    "depuis": "2026-03-31T12:48:01"
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+
+<div class="php-example">
+    <pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$url = 'http://localhost:8000/api/v1/admin/export/contacts';
+$response = $client-&gt;get(
+    $url,
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {TOKEN}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+        'json' =&gt; [
+            'statut' =&gt; 'traite',
+            'depuis' =&gt; '2026-03-31T12:48:01',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-v1-admin-export-contacts">
+            <blockquote>
+            <p>Example response (401):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: http://localhost:3000
+access-control-allow-credentials: true
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Unauthenticated.&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v1-admin-export-contacts" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v1-admin-export-contacts"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v1-admin-export-contacts"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-v1-admin-export-contacts" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v1-admin-export-contacts">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-v1-admin-export-contacts" data-method="GET"
+      data-path="api/v1/admin/export/contacts"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-admin-export-contacts', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v1-admin-export-contacts"
+                    onclick="tryItOut('GETapi-v1-admin-export-contacts');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v1-admin-export-contacts"
+                    onclick="cancelTryOut('GETapi-v1-admin-export-contacts');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v1-admin-export-contacts"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v1/admin/export/contacts</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-v1-admin-export-contacts"
+               value="Bearer {TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-v1-admin-export-contacts"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-v1-admin-export-contacts"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>statut</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="statut"                data-endpoint="GETapi-v1-admin-export-contacts"
+               value="traite"
+               data-component="body">
+    <br>
+<p>Example: <code>traite</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>nouveau</code></li> <li><code>en_cours</code></li> <li><code>traite</code></li></ul>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>depuis</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="depuis"                data-endpoint="GETapi-v1-admin-export-contacts"
+               value="2026-03-31T12:48:01"
+               data-component="body">
+    <br>
+<p>Must be a valid date. Example: <code>2026-03-31T12:48:01</code></p>
+        </div>
+        </form>
+
+                    <h2 id="general-GETapi-v1-admin-export-stats">GET api/v1/admin/export/stats</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-GETapi-v1-admin-export-stats">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://localhost:8000/api/v1/admin/export/stats" \
+    --header "Authorization: Bearer {TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/admin/export/stats"
+);
+
+const headers = {
+    "Authorization": "Bearer {TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+
+<div class="php-example">
+    <pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$url = 'http://localhost:8000/api/v1/admin/export/stats';
+$response = $client-&gt;get(
+    $url,
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {TOKEN}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-v1-admin-export-stats">
+            <blockquote>
+            <p>Example response (401):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: http://localhost:3000
+access-control-allow-credentials: true
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Unauthenticated.&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v1-admin-export-stats" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v1-admin-export-stats"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v1-admin-export-stats"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-v1-admin-export-stats" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v1-admin-export-stats">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-v1-admin-export-stats" data-method="GET"
+      data-path="api/v1/admin/export/stats"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-admin-export-stats', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v1-admin-export-stats"
+                    onclick="tryItOut('GETapi-v1-admin-export-stats');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v1-admin-export-stats"
+                    onclick="cancelTryOut('GETapi-v1-admin-export-stats');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v1-admin-export-stats"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v1/admin/export/stats</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-v1-admin-export-stats"
+               value="Bearer {TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-v1-admin-export-stats"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-v1-admin-export-stats"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        </form>
+
+                    <h2 id="general-GETapi-v1-admin-sponsoring">GET api/v1/admin/sponsoring</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-GETapi-v1-admin-sponsoring">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://localhost:8000/api/v1/admin/sponsoring" \
+    --header "Authorization: Bearer {TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/admin/sponsoring"
+);
+
+const headers = {
+    "Authorization": "Bearer {TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+
+<div class="php-example">
+    <pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$url = 'http://localhost:8000/api/v1/admin/sponsoring';
+$response = $client-&gt;get(
+    $url,
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {TOKEN}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-v1-admin-sponsoring">
+            <blockquote>
+            <p>Example response (401):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: http://localhost:3000
+access-control-allow-credentials: true
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Unauthenticated.&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v1-admin-sponsoring" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v1-admin-sponsoring"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v1-admin-sponsoring"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-v1-admin-sponsoring" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v1-admin-sponsoring">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-v1-admin-sponsoring" data-method="GET"
+      data-path="api/v1/admin/sponsoring"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-admin-sponsoring', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v1-admin-sponsoring"
+                    onclick="tryItOut('GETapi-v1-admin-sponsoring');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v1-admin-sponsoring"
+                    onclick="cancelTryOut('GETapi-v1-admin-sponsoring');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v1-admin-sponsoring"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v1/admin/sponsoring</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-v1-admin-sponsoring"
+               value="Bearer {TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-v1-admin-sponsoring"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-v1-admin-sponsoring"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        </form>
+
+                    <h2 id="general-GETapi-v1-admin-sponsoring-stats">GET api/v1/admin/sponsoring/stats</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-GETapi-v1-admin-sponsoring-stats">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://localhost:8000/api/v1/admin/sponsoring/stats" \
+    --header "Authorization: Bearer {TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/admin/sponsoring/stats"
+);
+
+const headers = {
+    "Authorization": "Bearer {TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+
+<div class="php-example">
+    <pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$url = 'http://localhost:8000/api/v1/admin/sponsoring/stats';
+$response = $client-&gt;get(
+    $url,
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {TOKEN}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-v1-admin-sponsoring-stats">
+            <blockquote>
+            <p>Example response (401):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: http://localhost:3000
+access-control-allow-credentials: true
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Unauthenticated.&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v1-admin-sponsoring-stats" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v1-admin-sponsoring-stats"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v1-admin-sponsoring-stats"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-v1-admin-sponsoring-stats" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v1-admin-sponsoring-stats">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-v1-admin-sponsoring-stats" data-method="GET"
+      data-path="api/v1/admin/sponsoring/stats"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-admin-sponsoring-stats', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v1-admin-sponsoring-stats"
+                    onclick="tryItOut('GETapi-v1-admin-sponsoring-stats');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v1-admin-sponsoring-stats"
+                    onclick="cancelTryOut('GETapi-v1-admin-sponsoring-stats');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v1-admin-sponsoring-stats"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v1/admin/sponsoring/stats</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-v1-admin-sponsoring-stats"
+               value="Bearer {TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-v1-admin-sponsoring-stats"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-v1-admin-sponsoring-stats"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        </form>
+
+                    <h2 id="general-PATCHapi-v1-admin-sponsoring--id--offrir">PATCH api/v1/admin/sponsoring/{id}/offrir</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-PATCHapi-v1-admin-sponsoring--id--offrir">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request PATCH \
+    "http://localhost:8000/api/v1/admin/sponsoring/architecto/offrir" \
+    --header "Authorization: Bearer {TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"formule\": \"pro\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/admin/sponsoring/architecto/offrir"
+);
+
+const headers = {
+    "Authorization": "Bearer {TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "formule": "pro"
+};
+
+fetch(url, {
+    method: "PATCH",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+
+<div class="php-example">
+    <pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$url = 'http://localhost:8000/api/v1/admin/sponsoring/architecto/offrir';
+$response = $client-&gt;patch(
+    $url,
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {TOKEN}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+        'json' =&gt; [
+            'formule' =&gt; 'pro',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre></div>
+
+</span>
+
+<span id="example-responses-PATCHapi-v1-admin-sponsoring--id--offrir">
+</span>
+<span id="execution-results-PATCHapi-v1-admin-sponsoring--id--offrir" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-PATCHapi-v1-admin-sponsoring--id--offrir"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-PATCHapi-v1-admin-sponsoring--id--offrir"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-PATCHapi-v1-admin-sponsoring--id--offrir" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-PATCHapi-v1-admin-sponsoring--id--offrir">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-PATCHapi-v1-admin-sponsoring--id--offrir" data-method="PATCH"
+      data-path="api/v1/admin/sponsoring/{id}/offrir"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('PATCHapi-v1-admin-sponsoring--id--offrir', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-PATCHapi-v1-admin-sponsoring--id--offrir"
+                    onclick="tryItOut('PATCHapi-v1-admin-sponsoring--id--offrir');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-PATCHapi-v1-admin-sponsoring--id--offrir"
+                    onclick="cancelTryOut('PATCHapi-v1-admin-sponsoring--id--offrir');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-PATCHapi-v1-admin-sponsoring--id--offrir"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-purple">PATCH</small>
+            <b><code>api/v1/admin/sponsoring/{id}/offrir</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="PATCHapi-v1-admin-sponsoring--id--offrir"
+               value="Bearer {TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="PATCHapi-v1-admin-sponsoring--id--offrir"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="PATCHapi-v1-admin-sponsoring--id--offrir"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>id</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="id"                data-endpoint="PATCHapi-v1-admin-sponsoring--id--offrir"
+               value="architecto"
+               data-component="url">
+    <br>
+<p>The ID of the sponsoring. Example: <code>architecto</code></p>
+            </div>
+                            <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>formule</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="formule"                data-endpoint="PATCHapi-v1-admin-sponsoring--id--offrir"
+               value="pro"
+               data-component="body">
+    <br>
+<p>Example: <code>pro</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>starter</code></li> <li><code>pro</code></li> <li><code>premium</code></li></ul>
+        </div>
+        </form>
+
+                    <h2 id="general-PATCHapi-v1-admin-sponsoring--id--annuler">PATCH api/v1/admin/sponsoring/{id}/annuler</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-PATCHapi-v1-admin-sponsoring--id--annuler">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request PATCH \
+    "http://localhost:8000/api/v1/admin/sponsoring/architecto/annuler" \
+    --header "Authorization: Bearer {TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/admin/sponsoring/architecto/annuler"
+);
+
+const headers = {
+    "Authorization": "Bearer {TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "PATCH",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+
+<div class="php-example">
+    <pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$url = 'http://localhost:8000/api/v1/admin/sponsoring/architecto/annuler';
+$response = $client-&gt;patch(
+    $url,
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {TOKEN}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre></div>
+
+</span>
+
+<span id="example-responses-PATCHapi-v1-admin-sponsoring--id--annuler">
+</span>
+<span id="execution-results-PATCHapi-v1-admin-sponsoring--id--annuler" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-PATCHapi-v1-admin-sponsoring--id--annuler"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-PATCHapi-v1-admin-sponsoring--id--annuler"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-PATCHapi-v1-admin-sponsoring--id--annuler" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-PATCHapi-v1-admin-sponsoring--id--annuler">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-PATCHapi-v1-admin-sponsoring--id--annuler" data-method="PATCH"
+      data-path="api/v1/admin/sponsoring/{id}/annuler"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('PATCHapi-v1-admin-sponsoring--id--annuler', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-PATCHapi-v1-admin-sponsoring--id--annuler"
+                    onclick="tryItOut('PATCHapi-v1-admin-sponsoring--id--annuler');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-PATCHapi-v1-admin-sponsoring--id--annuler"
+                    onclick="cancelTryOut('PATCHapi-v1-admin-sponsoring--id--annuler');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-PATCHapi-v1-admin-sponsoring--id--annuler"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-purple">PATCH</small>
+            <b><code>api/v1/admin/sponsoring/{id}/annuler</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="PATCHapi-v1-admin-sponsoring--id--annuler"
+               value="Bearer {TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="PATCHapi-v1-admin-sponsoring--id--annuler"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="PATCHapi-v1-admin-sponsoring--id--annuler"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>id</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="id"                data-endpoint="PATCHapi-v1-admin-sponsoring--id--annuler"
+               value="architecto"
+               data-component="url">
+    <br>
+<p>The ID of the sponsoring. Example: <code>architecto</code></p>
             </div>
                     </form>
 
