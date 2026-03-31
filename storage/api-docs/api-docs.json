@@ -1,0 +1,262 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Louwass API",
+    "description": "API REST plateforme immobilière Louwass — Dakar, Sénégal",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8000/api/v1",
+      "description": "Serveur local"
+    }
+  ],
+  "paths": {
+    "/auth/register": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Inscription",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "required": ["nom","prenom","email","telephone","password","password_confirmation","role"],
+                "properties": {
+                  "nom":      {"type": "string", "example": "Diallo"},
+                  "prenom":   {"type": "string", "example": "Moussa"},
+                  "email":    {"type": "string", "example": "moussa@gmail.com"},
+                  "telephone":{"type": "string", "example": "+221771234567"},
+                  "password": {"type": "string", "example": "password123"},
+                  "password_confirmation": {"type": "string", "example": "password123"},
+                  "role":     {"type": "string", "enum": ["locataire","proprietaire","agence"]}
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {"description": "Inscription réussie"},
+          "422": {"description": "Données invalides"}
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Connexion",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "required": ["identifiant","password"],
+                "properties": {
+                  "identifiant": {"type": "string", "example": "moussa@gmail.com"},
+                  "password":    {"type": "string", "example": "password123"}
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {"description": "Connexion réussie"},
+          "401": {"description": "Identifiants incorrects"}
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Déconnexion",
+        "security": [{"bearerAuth": []}],
+        "responses": {
+          "200": {"description": "Déconnexion réussie"}
+        }
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "tags": ["Auth"],
+        "summary": "Profil connecté",
+        "security": [{"bearerAuth": []}],
+        "responses": {
+          "200": {"description": "Profil récupéré"},
+          "401": {"description": "Non authentifié"}
+        }
+      }
+    },
+    "/annonces": {
+      "get": {
+        "tags": ["Annonces"],
+        "summary": "Lister les annonces",
+        "parameters": [
+          {"name": "type",        "in": "query", "schema": {"type": "string", "enum": ["chambre","appartement","studio","maison","villa","bureau","terrain"]}},
+          {"name": "transaction", "in": "query", "schema": {"type": "string", "enum": ["location","vente"]}},
+          {"name": "ville",       "in": "query", "schema": {"type": "string"}},
+          {"name": "prix_min",    "in": "query", "schema": {"type": "number"}},
+          {"name": "prix_max",    "in": "query", "schema": {"type": "number"}},
+          {"name": "chambres",    "in": "query", "schema": {"type": "integer"}},
+          {"name": "q",           "in": "query", "schema": {"type": "string"}},
+          {"name": "per_page",    "in": "query", "schema": {"type": "integer", "default": 15}}
+        ],
+        "responses": {
+          "200": {"description": "Annonces récupérées"}
+        }
+      },
+      "post": {
+        "tags": ["Annonces"],
+        "summary": "Créer une annonce",
+        "security": [{"bearerAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "required": ["titre","type","transaction","prix","ville"],
+                "properties": {
+                  "titre":       {"type": "string",  "example": "Belle villa Almadies"},
+                  "type":        {"type": "string",  "enum": ["chambre","appartement","studio","maison","villa","bureau","terrain"]},
+                  "transaction": {"type": "string",  "enum": ["location","vente"]},
+                  "prix":        {"type": "number",  "example": 800000},
+                  "ville":       {"type": "string",  "example": "Dakar"},
+                  "chambres":    {"type": "integer", "example": 5},
+                  "surface":     {"type": "integer", "example": 300},
+                  "meuble":      {"type": "boolean", "example": true}
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {"description": "Annonce créée"},
+          "403": {"description": "Non autorisé"}
+        }
+      }
+    },
+    "/annonces/{id}": {
+      "get": {
+        "tags": ["Annonces"],
+        "summary": "Détail d'une annonce",
+        "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "integer"}}],
+        "responses": {
+          "200": {"description": "Annonce récupérée"},
+          "404": {"description": "Introuvable"}
+        }
+      },
+      "put": {
+        "tags": ["Annonces"],
+        "summary": "Modifier une annonce",
+        "security": [{"bearerAuth": []}],
+        "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "integer"}}],
+        "responses": {
+          "200": {"description": "Annonce modifiée"},
+          "403": {"description": "Non autorisé"}
+        }
+      },
+      "delete": {
+        "tags": ["Annonces"],
+        "summary": "Supprimer une annonce",
+        "security": [{"bearerAuth": []}],
+        "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "integer"}}],
+        "responses": {
+          "200": {"description": "Annonce supprimée"},
+          "403": {"description": "Non autorisé"}
+        }
+      }
+    },
+    "/kyc/soumettre": {
+      "post": {
+        "tags": ["KYC"],
+        "summary": "Soumettre une demande KYC",
+        "security": [{"bearerAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "required": ["type_document","document_recto","selfie","nom_document","prenom_document","numero_document"],
+                "properties": {
+                  "type_document":   {"type": "string", "enum": ["cni","passeport","rccm"]},
+                  "document_recto":  {"type": "string", "format": "binary"},
+                  "document_verso":  {"type": "string", "format": "binary"},
+                  "selfie":          {"type": "string", "format": "binary"},
+                  "nom_document":    {"type": "string", "example": "Ndiaye"},
+                  "prenom_document": {"type": "string", "example": "Fatou"},
+                  "numero_document": {"type": "string", "example": "1234567890"},
+                  "date_naissance":  {"type": "string", "format": "date"},
+                  "date_expiration": {"type": "string", "format": "date"}
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {"description": "KYC soumis"},
+          "409": {"description": "KYC déjà en cours"}
+        }
+      }
+    },
+    "/kyc/statut": {
+      "get": {
+        "tags": ["KYC"],
+        "summary": "Statut KYC et badges",
+        "security": [{"bearerAuth": []}],
+        "responses": {
+          "200": {"description": "Statut récupéré"}
+        }
+      }
+    },
+    "/admin/kyc": {
+      "get": {
+        "tags": ["KYC"],
+        "summary": "Lister les demandes KYC",
+        "security": [{"bearerAuth": []}],
+        "parameters": [
+          {"name": "statut", "in": "query", "schema": {"type": "string", "enum": ["en_attente","en_cours","approuve","rejete"]}}
+        ],
+        "responses": {
+          "200": {"description": "KYC récupérés"},
+          "403": {"description": "Accès refusé"}
+        }
+      }
+    },
+    "/admin/kyc/{id}/approuver": {
+      "patch": {
+        "tags": ["KYC"],
+        "summary": "Approuver un KYC",
+        "security": [{"bearerAuth": []}],
+        "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "integer"}}],
+        "responses": {
+          "200": {"description": "KYC approuvé"}
+        }
+      }
+    },
+    "/admin/stats": {
+      "get": {
+        "tags": ["Admin"],
+        "summary": "Statistiques globales",
+        "security": [{"bearerAuth": []}],
+        "responses": {
+          "200": {"description": "Statistiques récupérées"},
+          "403": {"description": "Accès refusé"}
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "tags": [
+    {"name": "Auth",     "description": "Authentification"},
+    {"name": "Annonces", "description": "Annonces immobilières"},
+    {"name": "KYC",      "description": "Vérification identité et badges"},
+    {"name": "Admin",    "description": "Administration"}
+  ]
+}

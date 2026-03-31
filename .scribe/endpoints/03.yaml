@@ -1,0 +1,890 @@
+name: Annonces
+description: |-
+
+  Gestion des annonces immobilières
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/annonces
+    metadata:
+      custom: []
+      groupName: Annonces
+      groupDescription: |-
+
+        Gestion des annonces immobilières
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Lister les annonces'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters:
+      type:
+        custom: []
+        name: type
+        description: 'Type de bien.'
+        required: false
+        example: villa
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      transaction:
+        custom: []
+        name: transaction
+        description: 'Type de transaction.'
+        required: false
+        example: location
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      ville:
+        custom: []
+        name: ville
+        description: Ville.
+        required: false
+        example: Dakar
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      prix_min:
+        custom: []
+        name: prix_min
+        description: 'Prix minimum.'
+        required: false
+        example: 100000.0
+        type: number
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      prix_max:
+        custom: []
+        name: prix_max
+        description: 'Prix maximum.'
+        required: false
+        example: 1000000.0
+        type: number
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      chambres:
+        custom: []
+        name: chambres
+        description: 'Nombre de chambres minimum.'
+        required: false
+        example: 3
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      meuble:
+        custom: []
+        name: meuble
+        description: Meublé.
+        required: false
+        example: true
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      q:
+        custom: []
+        name: q
+        description: Mot-clé.
+        required: false
+        example: 'villa piscine'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      per_page:
+        custom: []
+        name: per_page
+        description: 'Résultats par page.'
+        required: false
+        example: 15
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanQueryParameters:
+      type: villa
+      transaction: location
+      ville: Dakar
+      prix_min: 100000.0
+      prix_max: 1000000.0
+      chambres: 3
+      meuble: true
+      q: 'villa piscine'
+      per_page: 15
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+            "success": true,
+            "data": [],
+            "pagination": { "total": 10, "per_page": 15, "current_page": 1 }
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/annonces/{id}'
+    metadata:
+      custom: []
+      groupName: Annonces
+      groupDescription: |-
+
+        Gestion des annonces immobilières
+      subgroup: ''
+      subgroupDescription: ''
+      title: "Détail d'une annonce"
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: "ID de l'annonce."
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{ "success": true, "data": {} }'
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 404
+        content: '{ "success": false, "message": "Introuvable" }'
+        headers: []
+        description: ''
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/annonces/{annonce_id}/similaires'
+    metadata:
+      custom: []
+      groupName: Annonces
+      groupDescription: |-
+
+        Gestion des annonces immobilières
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      annonce_id:
+        custom: []
+        name: annonce_id
+        description: 'The ID of the annonce.'
+        required: true
+        example: 2
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      annonce_id: 2
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"success":true,"message":"Annonces similaires","data":[]}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-xss-protection: '1; mode=block'
+          x-content-type-options: nosniff
+          x-frame-options: DENY
+          referrer-policy: strict-origin-when-cross-origin
+          content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
+          x-ratelimit-limit: '60'
+          x-ratelimit-remaining: '57'
+          access-control-allow-origin: 'http://localhost:3000'
+          access-control-allow-credentials: 'true'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/annonces
+    metadata:
+      custom: []
+      groupName: Annonces
+      groupDescription: |-
+
+        Gestion des annonces immobilières
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Créer une annonce'
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {TOKEN}'
+      Content-Type: multipart/form-data
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      titre:
+        custom: []
+        name: titre
+        description: Titre.
+        required: true
+        example: 'Belle villa Almadies'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      description:
+        custom: []
+        name: description
+        description: Description.
+        required: false
+        example: 'Magnifique villa...'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+      type:
+        custom: []
+        name: type
+        description: 'Type de bien.'
+        required: true
+        example: villa
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      transaction:
+        custom: []
+        name: transaction
+        description: Transaction.
+        required: true
+        example: location
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      prix:
+        custom: []
+        name: prix
+        description: Prix.
+        required: true
+        example: 800000.0
+        type: number
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      caution:
+        custom: []
+        name: caution
+        description: 'Must be at least 1. Must not be greater than 12.'
+        required: false
+        example: 8
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      ville:
+        custom: []
+        name: ville
+        description: Ville.
+        required: true
+        example: Dakar
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      adresse:
+        custom: []
+        name: adresse
+        description: ''
+        required: false
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      quartier_id:
+        custom: []
+        name: quartier_id
+        description: 'The <code>id</code> of an existing record in the quartiers table.'
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      latitude:
+        custom: []
+        name: latitude
+        description: ''
+        required: false
+        example: 4326.41688
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      longitude:
+        custom: []
+        name: longitude
+        description: ''
+        required: false
+        example: 4326.41688
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      chambres:
+        custom: []
+        name: chambres
+        description: 'Nombre de chambres.'
+        required: false
+        example: 5
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+      salles_de_bain:
+        custom: []
+        name: salles_de_bain
+        description: 'Must be at least 0.'
+        required: false
+        example: 8
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      surface:
+        custom: []
+        name: surface
+        description: 'Surface en m².'
+        required: false
+        example: 300
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+      meuble:
+        custom: []
+        name: meuble
+        description: Meublé.
+        required: false
+        example: true
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+      parking:
+        custom: []
+        name: parking
+        description: Parking.
+        required: false
+        example: true
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+      piscine:
+        custom: []
+        name: piscine
+        description: ''
+        required: false
+        example: false
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      climatisation:
+        custom: []
+        name: climatisation
+        description: ''
+        required: false
+        example: false
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      gardien:
+        custom: []
+        name: gardien
+        description: ''
+        required: false
+        example: false
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      wifi:
+        custom: []
+        name: wifi
+        description: ''
+        required: false
+        example: false
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      terrasse:
+        custom: []
+        name: terrasse
+        description: ''
+        required: false
+        example: false
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      ascenseur:
+        custom: []
+        name: ascenseur
+        description: ''
+        required: false
+        example: true
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      cuisine_equipee:
+        custom: []
+        name: cuisine_equipee
+        description: ''
+        required: false
+        example: true
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      balcon:
+        custom: []
+        name: balcon
+        description: ''
+        required: false
+        example: false
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      telephone_contact:
+        custom: []
+        name: telephone_contact
+        description: ''
+        required: false
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      whatsapp_contact:
+        custom: []
+        name: whatsapp_contact
+        description: ''
+        required: false
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      email_contact:
+        custom: []
+        name: email_contact
+        description: 'Must be a valid email address.'
+        required: false
+        example: zbailey@example.net
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      nom_proprietaire:
+        custom: []
+        name: nom_proprietaire
+        description: ''
+        required: false
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      photos:
+        custom: []
+        name: photos
+        description: 'Must be an image. Must not be greater than 5120 kilobytes.'
+        required: false
+        example:
+          - null
+        type: 'file[]'
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      titre: 'Belle villa Almadies'
+      description: 'Magnifique villa...'
+      type: villa
+      transaction: location
+      prix: 800000.0
+      caution: 8
+      ville: Dakar
+      adresse: architecto
+      latitude: 4326.41688
+      longitude: 4326.41688
+      chambres: 5
+      salles_de_bain: 8
+      surface: 300
+      meuble: true
+      parking: true
+      piscine: false
+      climatisation: false
+      gardien: false
+      wifi: false
+      terrasse: false
+      ascenseur: true
+      cuisine_equipee: true
+      balcon: false
+      telephone_contact: architecto
+      whatsapp_contact: architecto
+      email_contact: zbailey@example.net
+      nom_proprietaire: architecto
+    fileParameters:
+      photos:
+        - null
+    responses:
+      -
+        custom: []
+        status: 201
+        content: '{ "success": true, "message": "Annonce créée" }'
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 403
+        content: '{ "success": false, "message": "Non autorisé" }'
+        headers: []
+        description: ''
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PUT
+    uri: 'api/v1/annonces/{annonce_id}'
+    metadata:
+      custom: []
+      groupName: Annonces
+      groupDescription: |-
+
+        Gestion des annonces immobilières
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Modifier une annonce'
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      annonce_id:
+        custom: []
+        name: annonce_id
+        description: 'The ID of the annonce.'
+        required: true
+        example: 2
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      annonce:
+        custom: []
+        name: annonce
+        description: "ID de l'annonce."
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      annonce_id: 2
+      annonce: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{ "success": true, "message": "Annonce modifiée" }'
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 403
+        content: '{ "success": false, "message": "Non autorisé" }'
+        headers: []
+        description: ''
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: 'api/v1/annonces/{annonce_id}'
+    metadata:
+      custom: []
+      groupName: Annonces
+      groupDescription: |-
+
+        Gestion des annonces immobilières
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Supprimer une annonce'
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      annonce_id:
+        custom: []
+        name: annonce_id
+        description: 'The ID of the annonce.'
+        required: true
+        example: 2
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      annonce:
+        custom: []
+        name: annonce
+        description: "ID de l'annonce."
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      annonce_id: 2
+      annonce: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{ "success": true, "message": "Annonce supprimée" }'
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 403
+        content: '{ "success": false, "message": "Non autorisé" }'
+        headers: []
+        description: ''
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PATCH
+    uri: 'api/v1/annonces/{annonce_id}/statut'
+    metadata:
+      custom: []
+      groupName: Annonces
+      groupDescription: |-
+
+        Gestion des annonces immobilières
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      annonce_id:
+        custom: []
+        name: annonce_id
+        description: 'The ID of the annonce.'
+        required: true
+        example: 2
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      annonce_id: 2
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      statut:
+        custom: []
+        name: statut
+        description: ''
+        required: true
+        example: vendu
+        type: string
+        enumValues:
+          - actif
+          - loue
+          - vendu
+          - suspendu
+          - expire
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      statut: vendu
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
