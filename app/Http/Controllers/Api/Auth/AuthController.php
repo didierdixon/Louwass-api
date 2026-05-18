@@ -52,25 +52,41 @@ class AuthController extends Controller
     public function register(RegisterRequest $request): JsonResponse
     {
 
-        $user = User::create([
-            'nom'       => $request->nom,
-            'prenom'    => $request->prenom,
-            'email'     => $request->email,
-            'telephone' => $request->telephone,
-            'password'  => $request->password, // hashé via le cast 'hashed'
-            'role'      => $request->role,
-            'whatsapp'  => $request->whatsapp ?? $request->telephone,
-        ]);
+       $user = User::create([
+    'nom'       => $request->nom,
+    'prenom'    => $request->prenom,
+    'email'     => $request->email,
+    'telephone' => $request->telephone,
+    'password'  => $request->password,
+    'role'      => $request->role,
+    'whatsapp'  => $request->whatsapp ?? $request->telephone,
+]);
 
-        $token = $user->createToken('louwass-token')->plainTextToken;
+// Si agence, créer l'entrée dans la table agences
+if ($request->role === 'agence') {
+    \App\Models\Agence::create([
+        'user_id'     => $user->id,
+        'nom'         => $request->nom,
+        'slug'        => \Illuminate\Support\Str::slug($request->nom),
+        'telephone'   => $request->telephone,
+        'whatsapp'    => $request->whatsapp ?? $request->telephone,
+        'email'       => $request->email,
+        'adresse'     => $request->adresse_agence ?? null,
+        'ville'       => $request->ville_agence ?? 'Dakar',
+        'description' => $request->description_agence ?? null,
+        'site_web'    => $request->site_web ?? null,
+    ]);
+}
 
-        return $this->created([
-            'user'  => new UserResource($user),
-            'token' => $token,
-        ], 'Compte créé avec succès');
+$token = $user->createToken('louwass-token')->plainTextToken;
 
-        // Après création du user
-        EmailService::bienvenue($user);
+// Envoi du mail de bienvenue
+EmailService::bienvenue($user);
+
+return $this->created([
+    'user'  => new UserResource($user),
+    'token' => $token,
+], 'Compte créé avec succès');
     }
         /**
      * Connexion

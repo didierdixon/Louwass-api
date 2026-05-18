@@ -63,6 +63,9 @@ class AnnonceController extends Controller
         if ($request->filled('quartier_id')) {
             $query->where('quartier_id', $request->quartier_id);
         }
+if ($request->filled('proprietaire_id')) {
+    $query->where('user_id', $request->proprietaire_id);
+}
         if ($request->filled('prix_min')) {
             $query->where('prix', '>=', $request->prix_min);
         }
@@ -140,17 +143,46 @@ class AnnonceController extends Controller
     // ── POST /api/v1/annonces
     public function store(StoreAnnonceRequest $request): JsonResponse
     {
-        $annonce = Annonce::create([
-            ...$request->except('photos'),
-            'user_id' => auth()->id() ?? 1, // Utiliser l'ID de l'utilisateur connecté ou 1 pour les tests
-            'statut'  => 'en_attente', // Validation admin requise
-            'telephone_contact' => $request->telephone_contact
-                                ?? auth()->user()?->telephone,
-            'whatsapp_contact'  => $request->whatsapp_contact
-                                ?? auth()->user()?->whatsapp,
-            'nom_proprietaire'  => $request->nom_proprietaire
-                                ?? (auth()->user() ? auth()->user()->prenom . ' ' . auth()->user()->nom : 'Anonyme'),
-        ]);
+$data = $request->except('photos', 'quartier');
+// ── Vérification limite du plan
+        $user = auth()->user();
+        $plan = $user->getPlanActif();
+        $annoncesActives = $user->annonces()
+            ->whereNotIn('statut', ['expire', 'suspendu'])
+            ->count();
+
+        if ($annoncesActives >= $plan->max_annonces) {
+            return response()->json([
+                'success' => false,
+                'message' => "Vous avez atteint la limite de {$plan->max_annonces} annonces pour votre plan {$plan->nom}. Passez au plan supérieur pour publier plus.",
+            ], 403);
+        }
+
+// ── Auto-création du quartier si nom fourni sans quartier_id
+if (!$request->filled('quartier_id') && $request->filled('quartier')) {
+    $nomQuartier = trim($request->quartier);
+    $quartier = \App\Models\Quartier::firstOrCreate(
+        ['nom' => $nomQuartier],
+        [
+            'slug'  => \Illuminate\Support\Str::slug($nomQuartier),
+            'ville' => $request->ville ?? 'Dakar',
+        ]
+    );
+    $data['quartier_id'] = $quartier->id;
+}
+
+$annonce = Annonce::create([
+    ...$data,
+    'user_id' => auth()->id() ?? 1,
+    'statut'  => 'en_attente',
+    'telephone_contact' => $request->telephone_contact
+                        ?? auth()->user()?->telephone,
+    'whatsapp_contact'  => $request->whatsapp_contact
+                        ?? auth()->user()?->whatsapp,
+    'nom_proprietaire'  => $request->nom_proprietaire
+                        ?? (auth()->user() ? auth()->user()->prenom . ' ' . auth()->user()->nom : 'Anonyme'),
+]);
+
 
         // ── Upload photos
         if ($request->hasFile('photos')) {
@@ -214,21 +246,33 @@ class AnnonceController extends Controller
 
     // ── PUT /api/v1/annonces/{id}
     public function update(UpdateAnnonceRequest $request, Annonce $annonce): JsonResponse
-    {
-        // Vérifier que c'est bien le propriétaire
-        if ($annonce->user_id !== auth()->id() && !auth()->user()->isAdmin()) {
-            return $this->forbidden('Vous ne pouvez pas modifier cette annonce');
-        }
-
-        $annonce->update($request->except('photos'));
-
-        $annonce->load(['quartier', 'photos', 'user']);
-
-        return $this->success(
-            new AnnonceDetailResource($annonce),
-            'Annonce modifiée avec succès'
-        );
+{
+    if ($annonce->user_id !== auth()->id() && !auth()->user()->isAdmin()) {
+        return $this->forbidden('Vous ne pouvez pas modifier cette annonce');
     }
+
+    $data = $request->except('photos', 'quartier');
+
+    // ── Auto-création du quartier si nom fourni sans quartier_id
+    if (!$request->filled('quartier_id') && $request->filled('quartier')) {
+        $nomQuartier = trim($request->quartier);
+        $quartier = \App\Models\Quartier::firstOrCreate(
+            ['nom' => $nomQuartier],
+            [
+                'slug'  => \Illuminate\Support\Str::slug($nomQuartier),
+                'ville' => $request->ville ?? $annonce->ville ?? 'Dakar',
+            ]
+        );
+        $data['quartier_id'] = $quartier->id;
+    }
+
+    $annonce->update($data);
+    $annonce->load(['quartier', 'photos', 'user']);
+    return $this->success(
+        new AnnonceDetailResource($annonce),
+        'Annonce modifiée avec succès'
+    );
+}
     /**
      * Supprimer une annonce
      *

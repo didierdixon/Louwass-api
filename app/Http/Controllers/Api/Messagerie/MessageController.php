@@ -13,6 +13,8 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use App\Services\EmailService;
+use App\Services\NotificationService;
+
 
 class MessageController extends Controller
 {
@@ -39,15 +41,19 @@ class MessageController extends Controller
         // Déterminer locataire et propriétaire
         $estProprietaire = $userId === $annonce->user_id;
 
-        $locataireId    = $estProprietaire ? null : $userId;
-        $proprietaireId = $annonce->user_id;
-
-        if ($estProprietaire) {
-            return $this->error(
-                'Vous ne pouvez pas vous envoyer un message sur votre propre annonce',
-                400
-            );
-        }
+// Si proprio, il doit répondre à une conversation existante (avec locataire_id fourni)
+if ($estProprietaire) {
+    if (!$request->locataire_id) {
+        return $this->error(
+            'Vous ne pouvez pas initier une conversation sur votre propre annonce',
+            400
+        );
+    }
+    $locataireId = $request->locataire_id;
+} else {
+    $locataireId = $userId;
+}
+$proprietaireId = $annonce->user_id;
 
         // Trouver ou créer la conversation
         $conversation = Conversation::firstOrCreate(
@@ -90,38 +96,35 @@ class MessageController extends Controller
 
         // Incrémenter nb_contacts sur l'annonce
         $annonce->increment('nb_contacts');
+$message->load('expediteur');
 
-        $message->load('expediteur');
+// Notifier le destinataire (notification interne)
+$destinataireId = $estProprietaire
+    ? $conversation->locataire_id
+    : $conversation->proprietaire_id;
+NotificationService::nouveauMessage(
+    destinataireId: $destinataireId,
+    conversationId: $conversation->id,
+    nomExpediteur:  auth()->user()->prenom . ' ' . auth()->user()->nom
+);
 
-        return $this->created(
-            new MessageResource($message),
-            'Message envoyé avec succès'
-        );
-
-        // Notifier le destinataire
-        $destinataire = $estProprietaire
-            ? $conversation->locataire_id
-            : $conversation->proprietaire_id;
-
-        NotificationService::nouveauMessage(
-            destinataireId: $destinataire,
-            conversationId: $conversation->id,
-            nomExpediteur:  auth()->user()->prenom . ' ' . auth()->user()->nom
-        );
-
-                // Après envoi du message — notifier le destinataire
-        $destinataire = $estProprietaire
-            ? $conversation->locataire
-            : $conversation->proprietaire;
-
-        if ($destinataire?->email) {
-            EmailService::nouveauMessage(
-                $message,
-                auth()->user()->prenom . ' ' . auth()->user()->nom,
-                $destinataire->email
-            );
+// Email au destinataire
+$destinataire = $estProprietaire
+    ? $conversation->locataire
+    : $conversation->proprietaire;
+if ($destinataire?->email) {
+    EmailService::nouveauMessage(
+        $message,
+        auth()->user()->prenom . ' ' . auth()->user()->nom,
+        $destinataire->email
+    );
 }
-    }
+
+return $this->created(
+    new MessageResource($message),
+    'Message envoyé avec succès'
+);
+}
 
     // ── DELETE /api/v1/messages/{id}
     // Supprimer un message

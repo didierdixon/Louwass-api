@@ -1,0 +1,5350 @@
+openapi: 3.0.3
+info:
+  title: 'Louwass API'
+  description: 'API REST plateforme immobilière Louwass — Dakar, Sénégal. 120+ routes, 19 modules.'
+  version: 1.0.0
+servers:
+  -
+    url: 'https://141.94.94.69'
+tags:
+  -
+    name: 'Auth & Compte'
+    description: "\nGestion de l'authentification et du compte utilisateur"
+  -
+    name: Annonces
+    description: "\nGestion des annonces immobilières"
+  -
+    name: 'KYC & Badges'
+    description: "\nVérification d'identité et système de badges"
+  -
+    name: Administration
+    description: "\nRoutes réservées aux administrateurs"
+  -
+    name: Général
+    description: ''
+components:
+  securitySchemes:
+    default:
+      type: http
+      scheme: bearer
+      description: 'Obtenez votre token via POST /api/v1/auth/login'
+security:
+  -
+    default: []
+paths:
+  /api/v1/auth/register:
+    post:
+      summary: Inscription
+      operationId: inscription
+      description: 'Créer un nouveau compte utilisateur'
+      parameters: []
+      responses:
+        201:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Inscription réussie'
+                  data:
+                    token: 1|xxxxxxxxxxxxxxxx
+                    user:
+                      id: 1
+                      nom: Diallo
+                      prenom: Moussa
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Inscription réussie'
+                  data:
+                    type: object
+                    properties:
+                      token:
+                        type: string
+                        example: 1|xxxxxxxxxxxxxxxx
+                      user:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 1
+                          nom:
+                            type: string
+                            example: Diallo
+                          prenom:
+                            type: string
+                            example: Moussa
+        422:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Données invalides'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Données invalides'
+      tags:
+        - 'Auth & Compte'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nom:
+                  type: string
+                  description: 'Nom de famille.'
+                  example: Diallo
+                prenom:
+                  type: string
+                  description: Prénom.
+                  example: Moussa
+                email:
+                  type: string
+                  description: Email.
+                  example: moussa@gmail.com
+                telephone:
+                  type: string
+                  description: Téléphone.
+                  example: '+221771234567'
+                  nullable: true
+                password:
+                  type: string
+                  description: 'Mot de passe (min 8 caractères).'
+                  example: password123
+                role:
+                  type: string
+                  description: Rôle.
+                  example: locataire
+                whatsapp:
+                  type: string
+                  description: ''
+                  example: architecto
+                  nullable: true
+                password_confirmation:
+                  type: string
+                  description: 'Confirmation mot de passe.'
+                  example: password123
+              required:
+                - nom
+                - prenom
+                - email
+                - telephone
+                - password
+                - role
+                - password_confirmation
+      security: []
+  /api/v1/auth/login:
+    post:
+      summary: Connexion
+      operationId: connexion
+      description: 'Se connecter avec email ou téléphone'
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Connexion réussie'
+                  data:
+                    token: 1|xxxxxxxxxxxxxxxx
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Connexion réussie'
+                  data:
+                    type: object
+                    properties:
+                      token:
+                        type: string
+                        example: 1|xxxxxxxxxxxxxxxx
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Identifiants incorrects'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Identifiants incorrects'
+      tags:
+        - 'Auth & Compte'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                identifiant:
+                  type: string
+                  description: 'Email ou téléphone.'
+                  example: moussa@gmail.com
+                password:
+                  type: string
+                  description: 'Mot de passe.'
+                  example: password123
+              required:
+                - identifiant
+                - password
+      security: []
+  /api/v1/auth/logout:
+    post:
+      summary: Déconnexion
+      operationId: dconnexion
+      description: 'Révoquer le token actuel'
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Déconnexion réussie'
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Déconnexion réussie'
+      tags:
+        - 'Auth & Compte'
+  /api/v1/auth/me:
+    get:
+      summary: 'Profil connecté'
+      operationId: profilConnect
+      description: "Récupérer le profil de l'utilisateur connecté"
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  data:
+                    id: 1
+                    nom: Diallo
+                    email: moussa@gmail.com
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      nom:
+                        type: string
+                        example: Diallo
+                      email:
+                        type: string
+                        example: moussa@gmail.com
+      tags:
+        - 'Auth & Compte'
+  /api/v1/annonces:
+    get:
+      summary: 'Lister les annonces'
+      operationId: listerLesAnnonces
+      description: ''
+      parameters:
+        -
+          in: query
+          name: type
+          description: 'Type de bien.'
+          example: villa
+          required: false
+          schema:
+            type: string
+            description: 'Type de bien.'
+            example: villa
+        -
+          in: query
+          name: transaction
+          description: 'Type de transaction.'
+          example: location
+          required: false
+          schema:
+            type: string
+            description: 'Type de transaction.'
+            example: location
+        -
+          in: query
+          name: ville
+          description: Ville.
+          example: Dakar
+          required: false
+          schema:
+            type: string
+            description: Ville.
+            example: Dakar
+        -
+          in: query
+          name: prix_min
+          description: 'Prix minimum.'
+          example: 100000.0
+          required: false
+          schema:
+            type: number
+            description: 'Prix minimum.'
+            example: 100000.0
+        -
+          in: query
+          name: prix_max
+          description: 'Prix maximum.'
+          example: 1000000.0
+          required: false
+          schema:
+            type: number
+            description: 'Prix maximum.'
+            example: 1000000.0
+        -
+          in: query
+          name: chambres
+          description: 'Nombre de chambres minimum.'
+          example: 3
+          required: false
+          schema:
+            type: integer
+            description: 'Nombre de chambres minimum.'
+            example: 3
+        -
+          in: query
+          name: meuble
+          description: Meublé.
+          example: true
+          required: false
+          schema:
+            type: boolean
+            description: Meublé.
+            example: true
+        -
+          in: query
+          name: q
+          description: Mot-clé.
+          example: 'villa piscine'
+          required: false
+          schema:
+            type: string
+            description: Mot-clé.
+            example: 'villa piscine'
+        -
+          in: query
+          name: per_page
+          description: 'Résultats par page.'
+          example: 15
+          required: false
+          schema:
+            type: integer
+            description: 'Résultats par page.'
+            example: 15
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  data: []
+                  pagination:
+                    total: 10
+                    per_page: 15
+                    current_page: 1
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    type: array
+                    example: []
+                  pagination:
+                    type: object
+                    properties:
+                      total:
+                        type: integer
+                        example: 10
+                      per_page:
+                        type: integer
+                        example: 15
+                      current_page:
+                        type: integer
+                        example: 1
+      tags:
+        - Annonces
+      security: []
+    post:
+      summary: 'Créer une annonce'
+      operationId: crerUneAnnonce
+      description: ''
+      parameters: []
+      responses:
+        201:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Annonce créée'
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Annonce créée'
+        403:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Non autorisé'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Non autorisé'
+      tags:
+        - Annonces
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                titre:
+                  type: string
+                  description: Titre.
+                  example: 'Belle villa Almadies'
+                description:
+                  type: string
+                  description: Description.
+                  example: 'Magnifique villa...'
+                  nullable: true
+                type:
+                  type: string
+                  description: 'Type de bien.'
+                  example: villa
+                transaction:
+                  type: string
+                  description: Transaction.
+                  example: location
+                prix:
+                  type: number
+                  description: Prix.
+                  example: 800000.0
+                caution:
+                  type: integer
+                  description: 'Must be at least 1. Must not be greater than 12.'
+                  example: 8
+                  nullable: true
+                ville:
+                  type: string
+                  description: Ville.
+                  example: Dakar
+                adresse:
+                  type: string
+                  description: ''
+                  example: architecto
+                  nullable: true
+                quartier_id:
+                  type: string
+                  description: 'The <code>id</code> of an existing record in the quartiers table.'
+                  example: null
+                  nullable: true
+                latitude:
+                  type: number
+                  description: ''
+                  example: 4326.41688
+                  nullable: true
+                longitude:
+                  type: number
+                  description: ''
+                  example: 4326.41688
+                  nullable: true
+                chambres:
+                  type: integer
+                  description: 'Nombre de chambres.'
+                  example: 5
+                  nullable: true
+                salles_de_bain:
+                  type: integer
+                  description: 'Must be at least 0.'
+                  example: 8
+                  nullable: true
+                surface:
+                  type: integer
+                  description: 'Surface en m².'
+                  example: 300
+                  nullable: true
+                meuble:
+                  type: boolean
+                  description: Meublé.
+                  example: true
+                  nullable: true
+                parking:
+                  type: boolean
+                  description: Parking.
+                  example: true
+                  nullable: true
+                piscine:
+                  type: boolean
+                  description: ''
+                  example: true
+                  nullable: true
+                climatisation:
+                  type: boolean
+                  description: ''
+                  example: true
+                  nullable: true
+                gardien:
+                  type: boolean
+                  description: ''
+                  example: true
+                  nullable: true
+                wifi:
+                  type: boolean
+                  description: ''
+                  example: false
+                  nullable: true
+                terrasse:
+                  type: boolean
+                  description: ''
+                  example: false
+                  nullable: true
+                ascenseur:
+                  type: boolean
+                  description: ''
+                  example: true
+                  nullable: true
+                cuisine_equipee:
+                  type: boolean
+                  description: ''
+                  example: true
+                  nullable: true
+                balcon:
+                  type: boolean
+                  description: ''
+                  example: true
+                  nullable: true
+                telephone_contact:
+                  type: string
+                  description: ''
+                  example: architecto
+                  nullable: true
+                whatsapp_contact:
+                  type: string
+                  description: ''
+                  example: architecto
+                  nullable: true
+                email_contact:
+                  type: string
+                  description: 'Must be a valid email address.'
+                  example: zbailey@example.net
+                  nullable: true
+                nom_proprietaire:
+                  type: string
+                  description: ''
+                  example: architecto
+                  nullable: true
+                photos:
+                  type: array
+                  description: 'Must be an image. Must not be greater than 5120 kilobytes.'
+                  items:
+                    type: string
+                    format: binary
+              required:
+                - titre
+                - type
+                - transaction
+                - prix
+                - ville
+  '/api/v1/annonces/{id}':
+    get:
+      summary: "Détail d'une annonce"
+      operationId: dtailDuneAnnonce
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  data: {  }
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    type: object
+                    properties: {  }
+        404:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: Introuvable
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Introuvable
+      tags:
+        - Annonces
+      security: []
+    parameters:
+      -
+        in: path
+        name: id
+        description: "ID de l'annonce."
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/annonces/{annonce_id}/similaires':
+    get:
+      summary: ''
+      operationId: getApiV1AnnoncesAnnonce_idSimilaires
+      description: ''
+      parameters: []
+      responses:
+        404:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'No query results for model [App\Models\Annonce] 16'
+                properties:
+                  message:
+                    type: string
+                    example: 'No query results for model [App\Models\Annonce] 16'
+      tags:
+        - Annonces
+    parameters:
+      -
+        in: path
+        name: annonce_id
+        description: 'The ID of the annonce.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+  '/api/v1/annonces/{annonce_id}':
+    put:
+      summary: 'Modifier une annonce'
+      operationId: modifierUneAnnonce
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Annonce modifiée'
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Annonce modifiée'
+        403:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Non autorisé'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Non autorisé'
+      tags:
+        - Annonces
+    delete:
+      summary: 'Supprimer une annonce'
+      operationId: supprimerUneAnnonce
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Annonce supprimée'
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Annonce supprimée'
+        403:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Non autorisé'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Non autorisé'
+      tags:
+        - Annonces
+    parameters:
+      -
+        in: path
+        name: annonce_id
+        description: 'The ID of the annonce.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: annonce
+        description: "ID de l'annonce."
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/annonces/{annonce_id}/statut':
+    patch:
+      summary: ''
+      operationId: patchApiV1AnnoncesAnnonce_idStatut
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Annonces
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                statut:
+                  type: string
+                  description: ''
+                  example: loue
+                  enum:
+                    - actif
+                    - loue
+                    - vendu
+                    - suspendu
+                    - expire
+              required:
+                - statut
+    parameters:
+      -
+        in: path
+        name: annonce_id
+        description: 'The ID of the annonce.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+  '/api/v1/utilisateurs/{id}/badges':
+    get:
+      summary: ''
+      operationId: getApiV1UtilisateursIdBadges
+      description: ''
+      parameters: []
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Server Error'
+                properties:
+                  message:
+                    type: string
+                    example: 'Server Error'
+      tags:
+        - 'KYC & Badges'
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the utilisateur.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/v1/kyc/soumettre:
+    post:
+      summary: 'Soumettre un KYC'
+      operationId: soumettreUnKYC
+      description: ''
+      parameters: []
+      responses:
+        201:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'KYC soumis'
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'KYC soumis'
+        409:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'KYC déjà en cours'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'KYC déjà en cours'
+      tags:
+        - 'KYC & Badges'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                type_document:
+                  type: string
+                  description: 'Type de document.'
+                  example: cni
+                document_recto:
+                  type: string
+                  format: binary
+                  description: 'Photo recto du document.'
+                document_verso:
+                  type: string
+                  format: binary
+                  description: 'Photo verso (CNI uniquement).'
+                  nullable: true
+                selfie:
+                  type: string
+                  format: binary
+                  description: 'Selfie avec le document.'
+                nom_document:
+                  type: string
+                  description: 'Nom sur le document.'
+                  example: Ndiaye
+                prenom_document:
+                  type: string
+                  description: 'Prénom sur le document.'
+                  example: Fatou
+                numero_document:
+                  type: string
+                  description: 'Numéro du document.'
+                  example: '1234567890'
+                date_naissance:
+                  type: string
+                  description: 'Date de naissance.'
+                  example: '1990-05-15'
+                  nullable: true
+                date_expiration:
+                  type: string
+                  description: "Date d'expiration."
+                  example: '2028-05-14'
+                  nullable: true
+              required:
+                - type_document
+                - document_recto
+                - selfie
+                - nom_document
+                - prenom_document
+                - numero_document
+  /api/v1/kyc/statut:
+    get:
+      summary: 'Statut KYC et badges'
+      operationId: statutKYCEtBadges
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  data:
+                    kyc_verifie: true
+                    score_fiabilite: 60
+                    badges:
+                      -
+                        code: kyc_verifie
+                        label: 'Identité vérifiée'
+                        couleur: blue
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    type: object
+                    properties:
+                      kyc_verifie:
+                        type: boolean
+                        example: true
+                      score_fiabilite:
+                        type: integer
+                        example: 60
+                      badges:
+                        type: array
+                        example:
+                          -
+                            code: kyc_verifie
+                            label: 'Identité vérifiée'
+                            couleur: blue
+                        items:
+                          type: object
+                          properties:
+                            code:
+                              type: string
+                              example: kyc_verifie
+                            label:
+                              type: string
+                              example: 'Identité vérifiée'
+                            couleur:
+                              type: string
+                              example: blue
+      tags:
+        - 'KYC & Badges'
+  /api/v1/admin/kyc:
+    get:
+      summary: "Badges publics d'un utilisateur"
+      operationId: badgesPublicsDunUtilisateur
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  data:
+                    badges: []
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    type: object
+                    properties:
+                      badges:
+                        type: array
+                        example: []
+      tags:
+        - 'KYC & Badges'
+      security: []
+    parameters:
+      -
+        in: path
+        name: userId
+        description: "ID de l'utilisateur."
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/v1/admin/kyc/stats:
+    get:
+      summary: ''
+      operationId: getApiV1AdminKycStats
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - 'KYC & Badges'
+  '/api/v1/admin/kyc/{id}':
+    get:
+      summary: ''
+      operationId: getApiV1AdminKycId
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - 'KYC & Badges'
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the kyc.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  '/api/v1/admin/kyc/{id}/approuver':
+    patch:
+      summary: ''
+      operationId: patchApiV1AdminKycIdApprouver
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - 'KYC & Badges'
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the kyc.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  '/api/v1/admin/kyc/{id}/rejeter':
+    patch:
+      summary: ''
+      operationId: patchApiV1AdminKycIdRejeter
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - 'KYC & Badges'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                motif:
+                  type: string
+                  description: 'Must not be greater than 500 characters.'
+                  example: b
+              required:
+                - motif
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the kyc.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/v1/admin/stats:
+    get:
+      summary: 'Statistiques globales'
+      operationId: statistiquesGlobales
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  data:
+                    utilisateurs:
+                      total: 10
+                    annonces:
+                      total: 5
+                      actives: 3
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    type: object
+                    properties:
+                      utilisateurs:
+                        type: object
+                        properties:
+                          total:
+                            type: integer
+                            example: 10
+                      annonces:
+                        type: object
+                        properties:
+                          total:
+                            type: integer
+                            example: 5
+                          actives:
+                            type: integer
+                            example: 3
+        403:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Accès réservé aux admins'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Accès réservé aux admins'
+      tags:
+        - Administration
+  /api/v1/admin/stats/evolution:
+    get:
+      summary: 'Évolution mensuelle'
+      operationId: volutionMensuelle
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  data:
+                    annee: 2026
+                    evolution: []
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    type: object
+                    properties:
+                      annee:
+                        type: integer
+                        example: 2026
+                      evolution:
+                        type: array
+                        example: []
+      tags:
+        - Administration
+  /api/v1/contact:
+    post:
+      summary: ''
+      operationId: postApiV1Contact
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nom:
+                  type: string
+                  description: 'Must not be greater than 100 characters.'
+                  example: b
+                email:
+                  type: string
+                  description: 'Must be a valid email address.'
+                  example: zbailey@example.net
+                telephone:
+                  type: string
+                  description: ''
+                  example: architecto
+                  nullable: true
+                sujet:
+                  type: string
+                  description: ''
+                  example: autre
+                  enum:
+                    - question_generale
+                    - probleme_technique
+                    - signalement
+                    - partenariat
+                    - presse
+                    - autre
+                message:
+                  type: string
+                  description: 'Must be at least 20 characters. Must not be greater than 2000 characters.'
+                  example: 'n'
+              required:
+                - nom
+                - email
+                - sujet
+                - message
+  /api/v1/sponsoring/formules:
+    get:
+      summary: ''
+      operationId: getApiV1SponsoringFormules
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Formules de sponsoring disponibles'
+                  data:
+                    starter:
+                      label: Starter
+                      duree_jours: 7
+                      prix: 5000
+                      description: 'Annonce mise en avant pendant 7 jours'
+                      avantages:
+                        - 'Badge "Sponsorisé" sur l''annonce'
+                        - 'Affichage en tête de liste'
+                        - 'Visibilité x3'
+                    pro:
+                      label: Pro
+                      duree_jours: 15
+                      prix: 9000
+                      description: 'Annonce mise en avant pendant 15 jours'
+                      avantages:
+                        - 'Badge "Sponsorisé" sur l''annonce'
+                        - 'Affichage en tête de liste'
+                        - 'Visibilité x5'
+                        - 'Notification aux locataires matchants'
+                    premium:
+                      label: Premium
+                      duree_jours: 30
+                      prix: 15000
+                      description: 'Annonce mise en avant pendant 30 jours'
+                      avantages:
+                        - 'Badge "Sponsorisé" sur l''annonce'
+                        - 'Affichage en tête de liste'
+                        - 'Visibilité x10'
+                        - 'Notification aux locataires matchants'
+                        - "Mise en avant sur la page d'accueil"
+                        - 'Statistiques détaillées'
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Formules de sponsoring disponibles'
+                  data:
+                    type: object
+                    properties:
+                      starter:
+                        type: object
+                        properties:
+                          label:
+                            type: string
+                            example: Starter
+                          duree_jours:
+                            type: integer
+                            example: 7
+                          prix:
+                            type: integer
+                            example: 5000
+                          description:
+                            type: string
+                            example: 'Annonce mise en avant pendant 7 jours'
+                          avantages:
+                            type: array
+                            example:
+                              - 'Badge "Sponsorisé" sur l''annonce'
+                              - 'Affichage en tête de liste'
+                              - 'Visibilité x3'
+                            items:
+                              type: string
+                      pro:
+                        type: object
+                        properties:
+                          label:
+                            type: string
+                            example: Pro
+                          duree_jours:
+                            type: integer
+                            example: 15
+                          prix:
+                            type: integer
+                            example: 9000
+                          description:
+                            type: string
+                            example: 'Annonce mise en avant pendant 15 jours'
+                          avantages:
+                            type: array
+                            example:
+                              - 'Badge "Sponsorisé" sur l''annonce'
+                              - 'Affichage en tête de liste'
+                              - 'Visibilité x5'
+                              - 'Notification aux locataires matchants'
+                            items:
+                              type: string
+                      premium:
+                        type: object
+                        properties:
+                          label:
+                            type: string
+                            example: Premium
+                          duree_jours:
+                            type: integer
+                            example: 30
+                          prix:
+                            type: integer
+                            example: 15000
+                          description:
+                            type: string
+                            example: 'Annonce mise en avant pendant 30 jours'
+                          avantages:
+                            type: array
+                            example:
+                              - 'Badge "Sponsorisé" sur l''annonce'
+                              - 'Affichage en tête de liste'
+                              - 'Visibilité x10'
+                              - 'Notification aux locataires matchants'
+                              - "Mise en avant sur la page d'accueil"
+                              - 'Statistiques détaillées'
+                            items:
+                              type: string
+      tags:
+        - Général
+  '/api/v1/annonces/{id}/photos':
+    get:
+      summary: ''
+      operationId: getApiV1AnnoncesIdPhotos
+      description: ''
+      parameters: []
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Server Error'
+                properties:
+                  message:
+                    type: string
+                    example: 'Server Error'
+      tags:
+        - Général
+    post:
+      summary: ''
+      operationId: postApiV1AnnoncesIdPhotos
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: false
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                photos:
+                  type: array
+                  description: 'Must be an image. Must not be greater than 5120 kilobytes.'
+                  items:
+                    type: string
+                    format: binary
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the annonce.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/v1/recherche:
+    get:
+      summary: ''
+      operationId: getApiV1Recherche
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Résultats de recherche'
+                  data: []
+                  pagination:
+                    total: 0
+                    per_page: 15
+                    current_page: 1
+                    last_page: 1
+                    has_more: false
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Résultats de recherche'
+                  data:
+                    type: array
+                    example: []
+                  pagination:
+                    type: object
+                    properties:
+                      total:
+                        type: integer
+                        example: 0
+                      per_page:
+                        type: integer
+                        example: 15
+                      current_page:
+                        type: integer
+                        example: 1
+                      last_page:
+                        type: integer
+                        example: 1
+                      has_more:
+                        type: boolean
+                        example: false
+      tags:
+        - Général
+  /api/v1/recherche/suggestions:
+    get:
+      summary: ''
+      operationId: getApiV1RechercheSuggestions
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Suggestions récupérées'
+                  data:
+                    quartiers: []
+                    villes: []
+                    annonces: []
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Suggestions récupérées'
+                  data:
+                    type: object
+                    properties:
+                      quartiers:
+                        type: array
+                        example: []
+                      villes:
+                        type: array
+                        example: []
+                      annonces:
+                        type: array
+                        example: []
+      tags:
+        - Général
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                q:
+                  type: string
+                  description: 'Must be at least 2 characters.'
+                  example: bngz
+              required:
+                - q
+  /api/v1/recherche/carte:
+    get:
+      summary: ''
+      operationId: getApiV1RechercheCarte
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Marqueurs carte récupérés'
+                  data:
+                    total: 0
+                    markers: []
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Marqueurs carte récupérés'
+                  data:
+                    type: object
+                    properties:
+                      total:
+                        type: integer
+                        example: 0
+                      markers:
+                        type: array
+                        example: []
+      tags:
+        - Général
+  /api/v1/quartiers:
+    get:
+      summary: ''
+      operationId: getApiV1Quartiers
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Quartiers récupérés'
+                  data: []
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Quartiers récupérés'
+                  data:
+                    type: array
+                    example: []
+      tags:
+        - Général
+  /api/v1/quartiers/populaires:
+    get:
+      summary: ''
+      operationId: getApiV1QuartiersPopulaires
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Quartiers populaires récupérés'
+                  data: []
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Quartiers populaires récupérés'
+                  data:
+                    type: array
+                    example: []
+      tags:
+        - Général
+  '/api/v1/quartiers/{slug}':
+    get:
+      summary: ''
+      operationId: getApiV1QuartiersSlug
+      description: ''
+      parameters: []
+      responses:
+        404:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Quartier introuvable'
+                  errors: null
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Quartier introuvable'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: slug
+        description: 'The slug of the quartier.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+  /api/v1/agences:
+    get:
+      summary: ''
+      operationId: getApiV1Agences
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Agences récupérées'
+                  data: []
+                  pagination:
+                    total: 0
+                    per_page: 15
+                    current_page: 1
+                    last_page: 1
+                    has_more: false
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Agences récupérées'
+                  data:
+                    type: array
+                    example: []
+                  pagination:
+                    type: object
+                    properties:
+                      total:
+                        type: integer
+                        example: 0
+                      per_page:
+                        type: integer
+                        example: 15
+                      current_page:
+                        type: integer
+                        example: 1
+                      last_page:
+                        type: integer
+                        example: 1
+                      has_more:
+                        type: boolean
+                        example: false
+      tags:
+        - Général
+  '/api/v1/agences/{id}':
+    get:
+      summary: ''
+      operationId: getApiV1AgencesId
+      description: ''
+      parameters: []
+      responses:
+        404:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Agence introuvable'
+                  errors: null
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Agence introuvable'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Général
+    put:
+      summary: ''
+      operationId: putApiV1AgencesId
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nom:
+                  type: string
+                  description: 'Must not be greater than 200 characters.'
+                  example: b
+                description:
+                  type: string
+                  description: ''
+                  example: 'Eius et animi quos velit et.'
+                  nullable: true
+                telephone:
+                  type: string
+                  description: ''
+                  example: architecto
+                whatsapp:
+                  type: string
+                  description: ''
+                  example: architecto
+                  nullable: true
+                email:
+                  type: string
+                  description: 'Must be a valid email address.'
+                  example: zbailey@example.net
+                  nullable: true
+                site_web:
+                  type: string
+                  description: 'Must be a valid URL.'
+                  example: 'https://www.gulgowski.com/nihil-accusantium-harum-mollitia-modi-deserunt'
+                  nullable: true
+                adresse:
+                  type: string
+                  description: ''
+                  example: architecto
+                  nullable: true
+                ville:
+                  type: string
+                  description: ''
+                  example: architecto
+                quartier:
+                  type: string
+                  description: ''
+                  example: architecto
+                  nullable: true
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the agence.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+  '/api/v1/agences/{id}/annonces':
+    get:
+      summary: ''
+      operationId: getApiV1AgencesIdAnnonces
+      description: ''
+      parameters: []
+      responses:
+        404:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Agence introuvable'
+                  errors: null
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Agence introuvable'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the agence.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+  '/api/v1/agences/{id}/avis':
+    get:
+      summary: ''
+      operationId: getApiV1AgencesIdAvis
+      description: ''
+      parameters: []
+      responses:
+        404:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Agence introuvable'
+                  errors: null
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Agence introuvable'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Général
+    post:
+      summary: ''
+      operationId: postApiV1AgencesIdAvis
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                note:
+                  type: integer
+                  description: 'Must be at least 1. Must not be greater than 5.'
+                  example: 1
+                commentaire:
+                  type: string
+                  description: 'Must not be greater than 500 characters.'
+                  example: 'n'
+                  nullable: true
+              required:
+                - note
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the agence.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+  '/api/v1/avis/{user_id}':
+    get:
+      summary: ''
+      operationId: getApiV1AvisUser_id
+      description: ''
+      parameters: []
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Server Error'
+                properties:
+                  message:
+                    type: string
+                    example: 'Server Error'
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: user_id
+        description: 'The ID of the user.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/v1/blog/articles:
+    get:
+      summary: ''
+      operationId: getApiV1BlogArticles
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Articles récupérés'
+                  data: []
+                  pagination:
+                    total: 0
+                    per_page: 10
+                    current_page: 1
+                    last_page: 1
+                    has_more: false
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Articles récupérés'
+                  data:
+                    type: array
+                    example: []
+                  pagination:
+                    type: object
+                    properties:
+                      total:
+                        type: integer
+                        example: 0
+                      per_page:
+                        type: integer
+                        example: 10
+                      current_page:
+                        type: integer
+                        example: 1
+                      last_page:
+                        type: integer
+                        example: 1
+                      has_more:
+                        type: boolean
+                        example: false
+      tags:
+        - Général
+  '/api/v1/blog/articles/{slug}':
+    get:
+      summary: ''
+      operationId: getApiV1BlogArticlesSlug
+      description: ''
+      parameters: []
+      responses:
+        404:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Article introuvable'
+                  errors: null
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Article introuvable'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: slug
+        description: 'The slug of the article.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/v1/blog/categories:
+    get:
+      summary: ''
+      operationId: getApiV1BlogCategories
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Catégories récupérées'
+                  data: []
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Catégories récupérées'
+                  data:
+                    type: array
+                    example: []
+      tags:
+        - Général
+  '/api/v1/blog/categories/{slug}/articles':
+    get:
+      summary: ''
+      operationId: getApiV1BlogCategoriesSlugArticles
+      description: ''
+      parameters: []
+      responses:
+        404:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Catégorie introuvable'
+                  errors: null
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Catégorie introuvable'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: slug
+        description: 'The slug of the category.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/v1/legal:
+    get:
+      summary: ''
+      operationId: getApiV1Legal
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Pages légales récupérées'
+                  data: []
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Pages légales récupérées'
+                  data:
+                    type: array
+                    example: []
+      tags:
+        - Général
+  '/api/v1/legal/{type}':
+    get:
+      summary: ''
+      operationId: getApiV1LegalType
+      description: ''
+      parameters: []
+      responses:
+        404:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Page légale introuvable'
+                  errors: null
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Page légale introuvable'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: type
+        description: ''
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/v1/geo/annonces:
+    get:
+      summary: ''
+      operationId: getApiV1GeoAnnonces
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Annonces proches récupérées'
+                  data:
+                    position:
+                      lat: -89
+                      lng: -179
+                      rayon: 7
+                    total: 0
+                    annonces: []
+                    pagination:
+                      total: 0
+                      per_page: 15
+                      current_page: 1
+                      last_page: 1
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Annonces proches récupérées'
+                  data:
+                    type: object
+                    properties:
+                      position:
+                        type: object
+                        properties:
+                          lat:
+                            type: integer
+                            example: -89
+                          lng:
+                            type: integer
+                            example: -179
+                          rayon:
+                            type: integer
+                            example: 7
+                      total:
+                        type: integer
+                        example: 0
+                      annonces:
+                        type: array
+                        example: []
+                      pagination:
+                        type: object
+                        properties:
+                          total:
+                            type: integer
+                            example: 0
+                          per_page:
+                            type: integer
+                            example: 15
+                          current_page:
+                            type: integer
+                            example: 1
+                          last_page:
+                            type: integer
+                            example: 1
+      tags:
+        - Général
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                lat:
+                  type: number
+                  description: 'Must be between -90 and 90.'
+                  example: -89
+                lng:
+                  type: number
+                  description: 'Must be between -180 and 180.'
+                  example: -179
+                rayon:
+                  type: number
+                  description: 'Must be at least 0.5. Must not be greater than 50.'
+                  example: 7
+                  nullable: true
+                transaction:
+                  type: string
+                  description: ''
+                  example: vente
+                  enum:
+                    - location
+                    - vente
+                  nullable: true
+                type:
+                  type: string
+                  description: ''
+                  example: chambre
+                  enum:
+                    - chambre
+                    - appartement
+                    - studio
+                    - maison
+                    - villa
+                    - bureau
+                    - terrain
+                  nullable: true
+                prix_max:
+                  type: number
+                  description: 'Must be at least 0.'
+                  example: 12
+                  nullable: true
+              required:
+                - lat
+                - lng
+  /api/v1/geo/quartiers:
+    get:
+      summary: ''
+      operationId: getApiV1GeoQuartiers
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Quartiers récupérés'
+                  data: []
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Quartiers récupérés'
+                  data:
+                    type: array
+                    example: []
+      tags:
+        - Général
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                lat:
+                  type: number
+                  description: 'Must be between -90 and 90.'
+                  example: -89
+                  nullable: true
+                lng:
+                  type: number
+                  description: 'Must be between -180 and 180.'
+                  example: -179
+                  nullable: true
+                rayon:
+                  type: number
+                  description: 'Must be at least 1. Must not be greater than 100.'
+                  example: 7
+                  nullable: true
+  /api/v1/geo/carte:
+    get:
+      summary: ''
+      operationId: getApiV1GeoCarte
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Marqueurs carte récupérés'
+                  data:
+                    total: 0
+                    markers: []
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Marqueurs carte récupérés'
+                  data:
+                    type: object
+                    properties:
+                      total:
+                        type: integer
+                        example: 0
+                      markers:
+                        type: array
+                        example: []
+      tags:
+        - Général
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                transaction:
+                  type: string
+                  description: ''
+                  example: location
+                  enum:
+                    - location
+                    - vente
+                  nullable: true
+                type:
+                  type: string
+                  description: ''
+                  example: terrain
+                  enum:
+                    - chambre
+                    - appartement
+                    - studio
+                    - maison
+                    - villa
+                    - bureau
+                    - terrain
+                  nullable: true
+                prix_min:
+                  type: number
+                  description: ''
+                  example: 4326.41688
+                  nullable: true
+                prix_max:
+                  type: number
+                  description: ''
+                  example: 4326.41688
+                  nullable: true
+                lat_min:
+                  type: number
+                  description: ''
+                  example: 4326.41688
+                  nullable: true
+                lat_max:
+                  type: number
+                  description: ''
+                  example: 4326.41688
+                  nullable: true
+                lng_min:
+                  type: number
+                  description: ''
+                  example: 4326.41688
+                  nullable: true
+                lng_max:
+                  type: number
+                  description: ''
+                  example: 4326.41688
+                  nullable: true
+  /api/v1/recherche/global:
+    get:
+      summary: ''
+      operationId: getApiV1RechercheGlobal
+      description: ''
+      parameters: []
+      responses:
+        422:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'The q field must be at least 2 characters.'
+                  errors:
+                    q:
+                      - 'The q field must be at least 2 characters.'
+                properties:
+                  message:
+                    type: string
+                    example: 'The q field must be at least 2 characters.'
+                  errors:
+                    type: object
+                    properties:
+                      q:
+                        type: array
+                        example:
+                          - 'The q field must be at least 2 characters.'
+                        items:
+                          type: string
+      tags:
+        - Général
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                q:
+                  type: string
+                  description: 'Must be at least 2 characters. Must not be greater than 100 characters.'
+                  example: b
+                limite:
+                  type: integer
+                  description: 'Must be at least 1. Must not be greater than 20.'
+                  example: 12
+                  nullable: true
+              required:
+                - q
+  '/api/v1/annonces/{id}/photos/{photo_id}':
+    delete:
+      summary: ''
+      operationId: deleteApiV1AnnoncesIdPhotosPhoto_id
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the annonce.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: photo_id
+        description: 'The ID of the photo.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  '/api/v1/annonces/{id}/photos/{photo_id}/principale':
+    patch:
+      summary: ''
+      operationId: patchApiV1AnnoncesIdPhotosPhoto_idPrincipale
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the annonce.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: photo_id
+        description: 'The ID of the photo.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  '/api/v1/annonces/{id}/photos/reordonner':
+    patch:
+      summary: ''
+      operationId: patchApiV1AnnoncesIdPhotosReordonner
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ordre:
+                  type: array
+                  description: 'The <code>id</code> of an existing record in the photos_annonce table.'
+                  example:
+                    - 16
+                  items:
+                    type: integer
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the annonce.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+  /api/v1/favoris:
+    get:
+      summary: ''
+      operationId: getApiV1Favoris
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+  '/api/v1/favoris/{annonce_id}':
+    post:
+      summary: ''
+      operationId: postApiV1FavorisAnnonce_id
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+    delete:
+      summary: ''
+      operationId: deleteApiV1FavorisAnnonce_id
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: annonce_id
+        description: 'The ID of the annonce.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  '/api/v1/favoris/check/{annonce_id}':
+    get:
+      summary: ''
+      operationId: getApiV1FavorisCheckAnnonce_id
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: annonce_id
+        description: 'The ID of the annonce.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/v1/visites:
+    post:
+      summary: ''
+      operationId: postApiV1Visites
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                annonce_id:
+                  type: string
+                  description: 'The <code>id</code> of an existing record in the annonces table.'
+                  example: architecto
+                date_souhaitee:
+                  type: string
+                  description: 'Must be a valid date. Must be a date after <code>today</code>.'
+                  example: '2052-04-23'
+                heure_souhaitee:
+                  type: string
+                  description: 'Must be a valid date in the format <code>H:i</code>.'
+                  example: '13:22'
+                message:
+                  type: string
+                  description: 'Must not be greater than 500 characters.'
+                  example: 'n'
+                  nullable: true
+              required:
+                - annonce_id
+                - date_souhaitee
+                - heure_souhaitee
+    get:
+      summary: ''
+      operationId: getApiV1Visites
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+  /api/v1/visites/recues:
+    get:
+      summary: ''
+      operationId: getApiV1VisitesRecues
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+  '/api/v1/visites/{id}/confirmer':
+    patch:
+      summary: ''
+      operationId: patchApiV1VisitesIdConfirmer
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the visite.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  '/api/v1/visites/{id}/annuler':
+    patch:
+      summary: ''
+      operationId: patchApiV1VisitesIdAnnuler
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                motif:
+                  type: string
+                  description: 'Must not be greater than 300 characters.'
+                  example: b
+                  nullable: true
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the visite.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  '/api/v1/visites/{id}/terminer':
+    patch:
+      summary: ''
+      operationId: patchApiV1VisitesIdTerminer
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the visite.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/v1/dashboard/locataire/stats:
+    get:
+      summary: ''
+      operationId: getApiV1DashboardLocataireStats
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+  /api/v1/dashboard/locataire/favoris:
+    get:
+      summary: ''
+      operationId: getApiV1DashboardLocataireFavoris
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+  /api/v1/dashboard/locataire/visites:
+    get:
+      summary: ''
+      operationId: getApiV1DashboardLocataireVisites
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+  /api/v1/dashboard/locataire/profil:
+    put:
+      summary: ''
+      operationId: putApiV1DashboardLocataireProfil
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nom:
+                  type: string
+                  description: 'Must not be greater than 100 characters.'
+                  example: b
+                prenom:
+                  type: string
+                  description: 'Must not be greater than 100 characters.'
+                  example: 'n'
+                telephone:
+                  type: string
+                  description: ''
+                  example: architecto
+                whatsapp:
+                  type: string
+                  description: ''
+                  example: architecto
+  /api/v1/dashboard/proprio/stats:
+    get:
+      summary: ''
+      operationId: getApiV1DashboardProprioStats
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+  /api/v1/dashboard/proprio/annonces:
+    get:
+      summary: ''
+      operationId: getApiV1DashboardProprioAnnonces
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+  '/api/v1/dashboard/proprio/annonces/{id}/stats':
+    get:
+      summary: ''
+      operationId: getApiV1DashboardProprioAnnoncesIdStats
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the annonce.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+  /api/v1/dashboard/proprio/visites:
+    get:
+      summary: ''
+      operationId: getApiV1DashboardProprioVisites
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+  /api/v1/dashboard/proprio/profil:
+    put:
+      summary: ''
+      operationId: putApiV1DashboardProprioProfil
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: false
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                nom:
+                  type: string
+                  description: 'Must not be greater than 100 characters.'
+                  example: b
+                prenom:
+                  type: string
+                  description: 'Must not be greater than 100 characters.'
+                  example: 'n'
+                telephone:
+                  type: string
+                  description: ''
+                  example: architecto
+                whatsapp:
+                  type: string
+                  description: ''
+                  example: architecto
+                avatar:
+                  type: string
+                  format: binary
+                  description: 'Must be an image. Must not be greater than 2048 kilobytes.'
+  /api/v1/dashboard/proprio/paiements:
+    get:
+      summary: ''
+      operationId: getApiV1DashboardProprioPaiements
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+  /api/v1/messages/conversations:
+    get:
+      summary: ''
+      operationId: getApiV1MessagesConversations
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+  /api/v1/messages/non-lus:
+    get:
+      summary: ''
+      operationId: getApiV1MessagesNonLus
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+  '/api/v1/messages/{conversation_id}':
+    get:
+      summary: ''
+      operationId: getApiV1MessagesConversation_id
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: conversation_id
+        description: 'The ID of the conversation.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/v1/messages:
+    post:
+      summary: ''
+      operationId: postApiV1Messages
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                annonce_id:
+                  type: string
+                  description: 'The <code>id</code> of an existing record in the annonces table.'
+                  example: architecto
+                contenu:
+                  type: string
+                  description: 'This field is required when <code>fichier</code> is not present. Must not be greater than 1000 characters.'
+                  example: 'n'
+                  nullable: true
+                fichier:
+                  type: string
+                  format: binary
+                  description: 'This field is required when <code>contenu</code> is not present. Must be a file. Must not be greater than 5120 kilobytes.'
+                  nullable: true
+                type:
+                  type: string
+                  description: ''
+                  example: image
+                  enum:
+                    - texte
+                    - image
+                    - document
+                  nullable: true
+              required:
+                - annonce_id
+  '/api/v1/messages/{id}':
+    delete:
+      summary: ''
+      operationId: deleteApiV1MessagesId
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the message.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  '/api/v1/messages/{id}/lu':
+    patch:
+      summary: ''
+      operationId: patchApiV1MessagesIdLu
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the message.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/v1/recherche/alertes:
+    post:
+      summary: ''
+      operationId: postApiV1RechercheAlertes
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nom:
+                  type: string
+                  description: 'Must not be greater than 100 characters.'
+                  example: b
+                  nullable: true
+                ville:
+                  type: string
+                  description: ''
+                  example: architecto
+                  nullable: true
+                quartier:
+                  type: string
+                  description: ''
+                  example: architecto
+                  nullable: true
+                type:
+                  type: string
+                  description: ''
+                  example: studio
+                  enum:
+                    - chambre
+                    - appartement
+                    - studio
+                    - maison
+                    - villa
+                    - bureau
+                    - terrain
+                  nullable: true
+                transaction:
+                  type: string
+                  description: ''
+                  example: vente
+                  enum:
+                    - location
+                    - vente
+                  nullable: true
+                prix_min:
+                  type: number
+                  description: 'Must be at least 0.'
+                  example: 39
+                  nullable: true
+                prix_max:
+                  type: number
+                  description: 'Must be at least 0.'
+                  example: 84
+                  nullable: true
+                chambres_min:
+                  type: integer
+                  description: 'Must be at least 0.'
+                  example: 12
+                  nullable: true
+                surface_min:
+                  type: integer
+                  description: 'Must be at least 0.'
+                  example: 77
+                  nullable: true
+    get:
+      summary: ''
+      operationId: getApiV1RechercheAlertes
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+  '/api/v1/recherche/alertes/{id}':
+    delete:
+      summary: ''
+      operationId: deleteApiV1RechercheAlertesId
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the alerte.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/v1/notifications:
+    get:
+      summary: ''
+      operationId: getApiV1Notifications
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+  /api/v1/notifications/compteur:
+    get:
+      summary: ''
+      operationId: getApiV1NotificationsCompteur
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+  '/api/v1/notifications/{id}/lu':
+    patch:
+      summary: ''
+      operationId: patchApiV1NotificationsIdLu
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the notification.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/v1/notifications/tout-lire:
+    patch:
+      summary: ''
+      operationId: patchApiV1NotificationsToutLire
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+  '/api/v1/notifications/{id}':
+    delete:
+      summary: ''
+      operationId: deleteApiV1NotificationsId
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the notification.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/v1/notifications/tout-supprimer:
+    delete:
+      summary: ''
+      operationId: deleteApiV1NotificationsToutSupprimer
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+  /api/v1/notifications/preferences:
+    post:
+      summary: ''
+      operationId: postApiV1NotificationsPreferences
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nouvelle_visite:
+                  type: boolean
+                  description: ''
+                  example: true
+                visite_confirmee:
+                  type: boolean
+                  description: ''
+                  example: false
+                nouveau_message:
+                  type: boolean
+                  description: ''
+                  example: true
+                nouvelle_annonce:
+                  type: boolean
+                  description: ''
+                  example: true
+                annonce_validee:
+                  type: boolean
+                  description: ''
+                  example: true
+  '/api/v1/agences/{id}/logo':
+    post:
+      summary: ''
+      operationId: postApiV1AgencesIdLogo
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                logo:
+                  type: string
+                  format: binary
+                  description: 'Must be an image. Must not be greater than 2048 kilobytes.'
+              required:
+                - logo
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the agence.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+  '/api/v1/agences/{id}/abonnement':
+    post:
+      summary: ''
+      operationId: postApiV1AgencesIdAbonnement
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                abonnement:
+                  type: string
+                  description: ''
+                  example: pro
+                  enum:
+                    - starter
+                    - pro
+                    - premium
+              required:
+                - abonnement
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the agence.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+  /api/v1/signalements:
+    post:
+      summary: ''
+      operationId: postApiV1Signalements
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                type_cible:
+                  type: string
+                  description: ''
+                  example: utilisateur
+                  enum:
+                    - annonce
+                    - utilisateur
+                    - agence
+                cible_id:
+                  type: integer
+                  description: ''
+                  example: 16
+                motif:
+                  type: string
+                  description: ''
+                  example: doublon
+                  enum:
+                    - arnaque
+                    - contenu_inapproprie
+                    - doublon
+                    - fausses_informations
+                    - prix_incorrect
+                    - photos_incorrectes
+                    - autre
+                description:
+                  type: string
+                  description: 'Must not be greater than 1000 characters.'
+                  example: 'Et animi quos velit et fugiat.'
+                  nullable: true
+              required:
+                - type_cible
+                - cible_id
+                - motif
+  /api/v1/avis:
+    post:
+      summary: ''
+      operationId: postApiV1Avis
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                proprietaire_id:
+                  type: string
+                  description: 'The <code>id</code> of an existing record in the users table.'
+                  example: architecto
+                annonce_id:
+                  type: string
+                  description: 'The <code>id</code> of an existing record in the annonces table.'
+                  example: null
+                  nullable: true
+                note:
+                  type: integer
+                  description: 'Must be at least 1. Must not be greater than 5.'
+                  example: 2
+                commentaire:
+                  type: string
+                  description: 'Must not be greater than 1000 characters.'
+                  example: g
+                  nullable: true
+                note_communication:
+                  type: integer
+                  description: 'Must be at least 1. Must not be greater than 5.'
+                  example: 1
+                  nullable: true
+                note_ponctualite:
+                  type: integer
+                  description: 'Must be at least 1. Must not be greater than 5.'
+                  example: 2
+                  nullable: true
+                note_conformite:
+                  type: integer
+                  description: 'Must be at least 1. Must not be greater than 5.'
+                  example: 5
+                  nullable: true
+              required:
+                - proprietaire_id
+                - note
+  /api/v1/geo/geocode:
+    post:
+      summary: ''
+      operationId: postApiV1GeoGeocode
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                adresse:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: b
+              required:
+                - adresse
+  /api/v1/geo/reverse:
+    post:
+      summary: ''
+      operationId: postApiV1GeoReverse
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                lat:
+                  type: number
+                  description: 'Must be between -90 and 90.'
+                  example: -89
+                lng:
+                  type: number
+                  description: 'Must be between -180 and 180.'
+                  example: -179
+              required:
+                - lat
+                - lng
+  /api/v1/auth/password:
+    put:
+      summary: ''
+      operationId: putApiV1AuthPassword
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ancien_password:
+                  type: string
+                  description: ''
+                  example: architecto
+                nouveau_password:
+                  type: string
+                  description: 'Must be at least 8 characters.'
+                  example: ngzmiyvdljnikhwaykcmyuwpwl
+              required:
+                - ancien_password
+                - nouveau_password
+  /api/v1/auth/otp/envoyer:
+    post:
+      summary: ''
+      operationId: postApiV1AuthOtpEnvoyer
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+  /api/v1/auth/otp/verifier:
+    post:
+      summary: ''
+      operationId: postApiV1AuthOtpVerifier
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                code:
+                  type: string
+                  description: 'Must be 6 characters.'
+                  example: bngzmi
+              required:
+                - code
+  /api/v1/auth/otp/renvoyer:
+    post:
+      summary: ''
+      operationId: postApiV1AuthOtpRenvoyer
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+  /api/v1/auth/telephone:
+    put:
+      summary: ''
+      operationId: putApiV1AuthTelephone
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                telephone:
+                  type: string
+                  description: ''
+                  example: architecto
+              required:
+                - telephone
+  /api/v1/auth/compte:
+    delete:
+      summary: ''
+      operationId: deleteApiV1AuthCompte
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                password:
+                  type: string
+                  description: ''
+                  example: '|]|{+-'
+                confirmer:
+                  type: string
+                  description: ''
+                  example: SUPPRIMER
+                  enum:
+                    - SUPPRIMER
+              required:
+                - password
+                - confirmer
+  /api/v1/auth/compte/export:
+    get:
+      summary: ''
+      operationId: getApiV1AuthCompteExport
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+  /api/v1/dashboard/proprio/stats/evolution:
+    get:
+      summary: ''
+      operationId: getApiV1DashboardProprioStatsEvolution
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+  /api/v1/sponsoring/initier:
+    post:
+      summary: ''
+      operationId: postApiV1SponsoringInitier
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                annonce_id:
+                  type: string
+                  description: 'The <code>id</code> of an existing record in the annonces table.'
+                  example: architecto
+                formule:
+                  type: string
+                  description: ''
+                  example: premium
+                  enum:
+                    - starter
+                    - pro
+                    - premium
+                methode_paiement:
+                  type: string
+                  description: ''
+                  example: orange_money
+                  enum:
+                    - orange_money
+                    - wave
+                    - free_money
+                    - carte
+              required:
+                - annonce_id
+                - formule
+                - methode_paiement
+  '/api/v1/sponsoring/{id}/confirmer':
+    post:
+      summary: ''
+      operationId: postApiV1SponsoringIdConfirmer
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reference_paiement:
+                  type: string
+                  description: ''
+                  example: architecto
+              required:
+                - reference_paiement
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the sponsoring.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/v1/sponsoring/mes-sponsorisations:
+    get:
+      summary: ''
+      operationId: getApiV1SponsoringMesSponsorisations
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+  /api/v1/admin/annonces:
+    get:
+      summary: ''
+      operationId: getApiV1AdminAnnonces
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+  /api/v1/admin/annonces/attente:
+    get:
+      summary: ''
+      operationId: getApiV1AdminAnnoncesAttente
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+  '/api/v1/admin/annonces/{id}/valider':
+    patch:
+      summary: ''
+      operationId: patchApiV1AdminAnnoncesIdValider
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the annonce.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+  '/api/v1/admin/annonces/{id}/rejeter':
+    patch:
+      summary: ''
+      operationId: patchApiV1AdminAnnoncesIdRejeter
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                motif:
+                  type: string
+                  description: 'Must not be greater than 500 characters.'
+                  example: b
+              required:
+                - motif
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the annonce.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+  '/api/v1/admin/annonces/{id}/suspendre':
+    patch:
+      summary: ''
+      operationId: patchApiV1AdminAnnoncesIdSuspendre
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                motif:
+                  type: string
+                  description: 'Must not be greater than 500 characters.'
+                  example: b
+                  nullable: true
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the annonce.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+  '/api/v1/admin/annonces/{id}':
+    delete:
+      summary: ''
+      operationId: deleteApiV1AdminAnnoncesId
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the annonce.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+  /api/v1/admin/users:
+    get:
+      summary: ''
+      operationId: getApiV1AdminUsers
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+  '/api/v1/admin/users/{id}':
+    get:
+      summary: ''
+      operationId: getApiV1AdminUsersId
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+    delete:
+      summary: ''
+      operationId: deleteApiV1AdminUsersId
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the user.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  '/api/v1/admin/users/{id}/ban':
+    patch:
+      summary: ''
+      operationId: patchApiV1AdminUsersIdBan
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                motif:
+                  type: string
+                  description: 'Must not be greater than 300 characters.'
+                  example: b
+                  nullable: true
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the user.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  '/api/v1/admin/users/{id}/unban':
+    patch:
+      summary: ''
+      operationId: patchApiV1AdminUsersIdUnban
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the user.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  '/api/v1/admin/users/{id}/role':
+    patch:
+      summary: ''
+      operationId: patchApiV1AdminUsersIdRole
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                role:
+                  type: string
+                  description: ''
+                  example: proprietaire
+                  enum:
+                    - locataire
+                    - proprietaire
+                    - agence
+                    - admin
+              required:
+                - role
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the user.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/v1/admin/agences:
+    post:
+      summary: ''
+      operationId: postApiV1AdminAgences
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: string
+                  description: 'The <code>id</code> of an existing record in the users table.'
+                  example: architecto
+                nom:
+                  type: string
+                  description: 'Must not be greater than 200 characters.'
+                  example: 'n'
+                description:
+                  type: string
+                  description: ''
+                  example: 'Eius et animi quos velit et.'
+                  nullable: true
+                telephone:
+                  type: string
+                  description: ''
+                  example: architecto
+                whatsapp:
+                  type: string
+                  description: ''
+                  example: architecto
+                  nullable: true
+                email:
+                  type: string
+                  description: 'Must be a valid email address.'
+                  example: zbailey@example.net
+                  nullable: true
+                site_web:
+                  type: string
+                  description: 'Must be a valid URL.'
+                  example: 'https://www.gulgowski.com/nihil-accusantium-harum-mollitia-modi-deserunt'
+                  nullable: true
+                adresse:
+                  type: string
+                  description: ''
+                  example: architecto
+                  nullable: true
+                ville:
+                  type: string
+                  description: ''
+                  example: architecto
+                quartier:
+                  type: string
+                  description: ''
+                  example: architecto
+                  nullable: true
+              required:
+                - user_id
+                - nom
+                - telephone
+                - ville
+  /api/v1/admin/signalements:
+    get:
+      summary: ''
+      operationId: getApiV1AdminSignalements
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+  /api/v1/admin/signalements/stats:
+    get:
+      summary: ''
+      operationId: getApiV1AdminSignalementsStats
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+  '/api/v1/admin/signalements/{id}/traiter':
+    patch:
+      summary: ''
+      operationId: patchApiV1AdminSignalementsIdTraiter
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                statut:
+                  type: string
+                  description: ''
+                  example: en_cours
+                  enum:
+                    - en_cours
+                    - traite
+                    - rejete
+                note_admin:
+                  type: string
+                  description: 'Must not be greater than 500 characters.'
+                  example: b
+                  nullable: true
+                action:
+                  type: string
+                  description: ''
+                  example: aucune
+                  enum:
+                    - suspendre_annonce
+                    - bannir_user
+                    - aucune
+                  nullable: true
+              required:
+                - statut
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the signalement.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  '/api/v1/admin/signalements/{id}':
+    delete:
+      summary: ''
+      operationId: deleteApiV1AdminSignalementsId
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the signalement.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/v1/admin/avis:
+    get:
+      summary: ''
+      operationId: getApiV1AdminAvis
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+  '/api/v1/admin/avis/{id}/approuver':
+    patch:
+      summary: ''
+      operationId: patchApiV1AdminAvisIdApprouver
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the avi.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  '/api/v1/admin/avis/{id}/rejeter':
+    patch:
+      summary: ''
+      operationId: patchApiV1AdminAvisIdRejeter
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the avi.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  '/api/v1/admin/avis/{id}':
+    delete:
+      summary: ''
+      operationId: deleteApiV1AdminAvisId
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the avi.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/v1/admin/blog/categories:
+    post:
+      summary: ''
+      operationId: postApiV1AdminBlogCategories
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nom:
+                  type: string
+                  description: 'Must not be greater than 100 characters.'
+                  example: b
+                description:
+                  type: string
+                  description: ''
+                  example: 'Eius et animi quos velit et.'
+                  nullable: true
+              required:
+                - nom
+  /api/v1/admin/blog/articles:
+    post:
+      summary: ''
+      operationId: postApiV1AdminBlogArticles
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                titre:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: b
+                extrait:
+                  type: string
+                  description: 'Must not be greater than 500 characters.'
+                  example: 'n'
+                  nullable: true
+                contenu:
+                  type: string
+                  description: ''
+                  example: architecto
+                categorie_id:
+                  type: string
+                  description: 'The <code>id</code> of an existing record in the categories_blog table.'
+                  example: null
+                  nullable: true
+                image_couverture:
+                  type: string
+                  format: binary
+                  description: 'Must be an image. Must not be greater than 5120 kilobytes.'
+                  nullable: true
+                meta_titre:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: 'n'
+                  nullable: true
+                meta_description:
+                  type: string
+                  description: 'Must not be greater than 500 characters.'
+                  example: g
+                  nullable: true
+                mots_cles:
+                  type: string
+                  description: ''
+                  example: architecto
+                  nullable: true
+                statut:
+                  type: string
+                  description: ''
+                  example: brouillon
+                  enum:
+                    - brouillon
+                    - publie
+                  nullable: true
+                publie_le:
+                  type: string
+                  description: 'Must be a valid date.'
+                  example: '2026-03-31T13:22:16'
+                  nullable: true
+              required:
+                - titre
+                - contenu
+  '/api/v1/admin/blog/articles/{id}':
+    put:
+      summary: ''
+      operationId: putApiV1AdminBlogArticlesId
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: false
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                titre:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: b
+                extrait:
+                  type: string
+                  description: 'Must not be greater than 500 characters.'
+                  example: 'n'
+                  nullable: true
+                contenu:
+                  type: string
+                  description: ''
+                  example: architecto
+                categorie_id:
+                  type: string
+                  description: 'The <code>id</code> of an existing record in the categories_blog table.'
+                  example: null
+                  nullable: true
+                image_couverture:
+                  type: string
+                  format: binary
+                  description: 'Must be an image. Must not be greater than 5120 kilobytes.'
+                  nullable: true
+                meta_titre:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: 'n'
+                  nullable: true
+                meta_description:
+                  type: string
+                  description: 'Must not be greater than 500 characters.'
+                  example: g
+                  nullable: true
+                mots_cles:
+                  type: string
+                  description: ''
+                  example: architecto
+                  nullable: true
+                statut:
+                  type: string
+                  description: ''
+                  example: brouillon
+                  enum:
+                    - brouillon
+                    - publie
+                    - archive
+                  nullable: true
+                publie_le:
+                  type: string
+                  description: 'Must be a valid date.'
+                  example: '2026-03-31T13:22:16'
+                  nullable: true
+    delete:
+      summary: ''
+      operationId: deleteApiV1AdminBlogArticlesId
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the article.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/v1/admin/quartiers:
+    post:
+      summary: ''
+      operationId: postApiV1AdminQuartiers
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nom:
+                  type: string
+                  description: 'Must not be greater than 100 characters.'
+                  example: b
+                ville:
+                  type: string
+                  description: ''
+                  example: architecto
+                description:
+                  type: string
+                  description: ''
+                  example: 'Eius et animi quos velit et.'
+                  nullable: true
+                latitude:
+                  type: number
+                  description: ''
+                  example: 4326.41688
+                  nullable: true
+                longitude:
+                  type: number
+                  description: ''
+                  example: 4326.41688
+                  nullable: true
+                prix_moyen_location:
+                  type: number
+                  description: ''
+                  example: 4326.41688
+                  nullable: true
+                prix_moyen_vente:
+                  type: number
+                  description: ''
+                  example: 4326.41688
+                  nullable: true
+              required:
+                - nom
+                - ville
+  '/api/v1/admin/quartiers/{id}':
+    put:
+      summary: ''
+      operationId: putApiV1AdminQuartiersId
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nom:
+                  type: string
+                  description: 'Must not be greater than 100 characters.'
+                  example: b
+                ville:
+                  type: string
+                  description: ''
+                  example: architecto
+                description:
+                  type: string
+                  description: ''
+                  example: 'Eius et animi quos velit et.'
+                  nullable: true
+                latitude:
+                  type: number
+                  description: ''
+                  example: 4326.41688
+                  nullable: true
+                longitude:
+                  type: number
+                  description: ''
+                  example: 4326.41688
+                  nullable: true
+                prix_moyen_location:
+                  type: number
+                  description: ''
+                  example: 4326.41688
+                  nullable: true
+                prix_moyen_vente:
+                  type: number
+                  description: ''
+                  example: 4326.41688
+                  nullable: true
+                actif:
+                  type: boolean
+                  description: ''
+                  example: false
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the quartier.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+  /api/v1/admin/quartiers/stats:
+    get:
+      summary: ''
+      operationId: getApiV1AdminQuartiersStats
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+  '/api/v1/admin/quartiers/{id}/recalculer':
+    patch:
+      summary: ''
+      operationId: patchApiV1AdminQuartiersIdRecalculer
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the quartier.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+  /api/v1/admin/legal:
+    post:
+      summary: ''
+      operationId: postApiV1AdminLegal
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                type:
+                  type: string
+                  description: ''
+                  example: cgu
+                  enum:
+                    - cgu
+                    - confidentialite
+                    - mentions_legales
+                    - cookies
+                    - a_propos
+                titre:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: b
+                contenu:
+                  type: string
+                  description: ''
+                  example: architecto
+                version:
+                  type: string
+                  description: 'Must not be greater than 10 characters.'
+                  example: ngzmiy
+                  nullable: true
+              required:
+                - type
+                - titre
+                - contenu
+  '/api/v1/admin/legal/{id}':
+    put:
+      summary: ''
+      operationId: putApiV1AdminLegalId
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                titre:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: b
+                contenu:
+                  type: string
+                  description: ''
+                  example: architecto
+                version:
+                  type: string
+                  description: 'Must not be greater than 10 characters.'
+                  example: ngzmiy
+                  nullable: true
+                actif:
+                  type: boolean
+                  description: ''
+                  example: true
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the legal.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/v1/admin/contacts:
+    get:
+      summary: ''
+      operationId: getApiV1AdminContacts
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+  /api/v1/admin/contacts/stats:
+    get:
+      summary: ''
+      operationId: getApiV1AdminContactsStats
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+  '/api/v1/admin/contacts/{id}/traiter':
+    patch:
+      summary: ''
+      operationId: patchApiV1AdminContactsIdTraiter
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                statut:
+                  type: string
+                  description: ''
+                  example: en_cours
+                  enum:
+                    - en_cours
+                    - traite
+                reponse_admin:
+                  type: string
+                  description: 'Must not be greater than 2000 characters.'
+                  example: b
+                  nullable: true
+              required:
+                - statut
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the contact.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  '/api/v1/admin/contacts/{id}':
+    delete:
+      summary: ''
+      operationId: deleteApiV1AdminContactsId
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the contact.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/v1/admin/export/users:
+    get:
+      summary: ''
+      operationId: getApiV1AdminExportUsers
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                role:
+                  type: string
+                  description: ''
+                  example: agence
+                  enum:
+                    - locataire
+                    - proprietaire
+                    - agence
+                    - admin
+                  nullable: true
+                actif:
+                  type: boolean
+                  description: ''
+                  example: true
+                  nullable: true
+                depuis:
+                  type: string
+                  description: 'Must be a valid date.'
+                  example: '2026-03-31T13:22:16'
+                  nullable: true
+  /api/v1/admin/export/annonces:
+    get:
+      summary: ''
+      operationId: getApiV1AdminExportAnnonces
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                statut:
+                  type: string
+                  description: ''
+                  example: en_attente
+                  enum:
+                    - actif
+                    - en_attente
+                    - loue
+                    - vendu
+                    - suspendu
+                  nullable: true
+                transaction:
+                  type: string
+                  description: ''
+                  example: vente
+                  enum:
+                    - location
+                    - vente
+                  nullable: true
+                type:
+                  type: string
+                  description: ''
+                  example: architecto
+                  nullable: true
+                depuis:
+                  type: string
+                  description: 'Must be a valid date.'
+                  example: '2026-03-31T13:22:16'
+                  nullable: true
+  /api/v1/admin/export/visites:
+    get:
+      summary: ''
+      operationId: getApiV1AdminExportVisites
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                statut:
+                  type: string
+                  description: ''
+                  example: terminee
+                  enum:
+                    - en_attente
+                    - confirmee
+                    - annulee
+                    - terminee
+                  nullable: true
+                depuis:
+                  type: string
+                  description: 'Must be a valid date.'
+                  example: '2026-03-31T13:22:16'
+                  nullable: true
+  /api/v1/admin/export/kyc:
+    get:
+      summary: ''
+      operationId: getApiV1AdminExportKyc
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                statut:
+                  type: string
+                  description: ''
+                  example: en_cours
+                  enum:
+                    - en_attente
+                    - en_cours
+                    - approuve
+                    - rejete
+                  nullable: true
+                depuis:
+                  type: string
+                  description: 'Must be a valid date.'
+                  example: '2026-03-31T13:22:17'
+                  nullable: true
+  /api/v1/admin/export/contacts:
+    get:
+      summary: ''
+      operationId: getApiV1AdminExportContacts
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                statut:
+                  type: string
+                  description: ''
+                  example: traite
+                  enum:
+                    - nouveau
+                    - en_cours
+                    - traite
+                  nullable: true
+                depuis:
+                  type: string
+                  description: 'Must be a valid date.'
+                  example: '2026-03-31T13:22:17'
+                  nullable: true
+  /api/v1/admin/export/stats:
+    get:
+      summary: ''
+      operationId: getApiV1AdminExportStats
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+  /api/v1/admin/sponsoring:
+    get:
+      summary: ''
+      operationId: getApiV1AdminSponsoring
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+  /api/v1/admin/sponsoring/stats:
+    get:
+      summary: ''
+      operationId: getApiV1AdminSponsoringStats
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Général
+  '/api/v1/admin/sponsoring/{id}/offrir':
+    patch:
+      summary: ''
+      operationId: patchApiV1AdminSponsoringIdOffrir
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                formule:
+                  type: string
+                  description: ''
+                  example: starter
+                  enum:
+                    - starter
+                    - pro
+                    - premium
+              required:
+                - formule
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the sponsoring.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  '/api/v1/admin/sponsoring/{id}/annuler':
+    patch:
+      summary: ''
+      operationId: patchApiV1AdminSponsoringIdAnnuler
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Général
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the sponsoring.'
+        example: architecto
+        required: true
+        schema:
+          type: string

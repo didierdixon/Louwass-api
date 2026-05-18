@@ -13,6 +13,9 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use App\Services\NotificationService;
 use App\Services\EmailService;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\NouvelleVisiteMail;
+use App\Mail\VisiteConfirmeeMail;
 
 class VisiteController extends Controller
 {
@@ -60,23 +63,27 @@ class VisiteController extends Controller
 
         $visite->load(['annonce.photos', 'locataire', 'proprietaire']);
 
-        return $this->created(
-            new VisiteResource($visite),
-            'Demande de visite envoyée avec succès'
-        );
+try {
+            $proprietaire = $visite->annonce->user;
+            Mail::to($proprietaire->email)->send(new NouvelleVisiteMail($visite, $proprietaire));
+        } catch (\Exception $e) {
+            \Log::error('Email nouvelle visite: ' . $e->getMessage());
+        }
+// Notifications
+NotificationService::nouvelleVisite(
+    proprietaireId: $annonce->user_id,
+    annonceId:      $annonce->id,
+    titreBien:      $annonce->titre,
+    nomLocataire:   auth()->user()->prenom . ' ' . auth()->user()->nom,
+    dateVisite:     $request->date_souhaitee
+);
+EmailService::nouvelleVisite($visite);
 
-            // Après création de la visite
-    NotificationService::nouvelleVisite(
-        proprietaireId: $annonce->user_id,
-        annonceId:      $annonce->id,
-        titreBien:      $annonce->titre,
-        nomLocataire:   auth()->user()->prenom . ' ' . auth()->user()->nom,
-        dateVisite:     $request->date_souhaitee
-    );
-
-    // Après création de la visite
-        EmailService::nouvelleVisite($visite);
-    }
+return $this->created(
+    new VisiteResource($visite),
+    'Demande de visite envoyée avec succès'
+);
+}
 
     // ── GET /api/v1/visites
     // Visites envoyées par le locataire connecté
@@ -132,30 +139,34 @@ class VisiteController extends Controller
                 400
             );
         }
+          $visite->update([
+    'statut'       => 'confirmee',
+    'confirmee_le' => now(),
+]);
+try {
+            $visite->load(['annonce', 'locataire']);
+            Mail::to($visite->locataire->email)->send(new VisiteConfirmeeMail($visite, 'confirmee'));
+        } catch (\Exception $e) {
+            \Log::error('Email visite confirmée: ' . $e->getMessage());
+        }
 
-        $visite->update([
-            'statut'       => 'confirmee',
-            'confirmee_le' => now(),
-        ]);
+$visite->load(['annonce.photos', 'locataire', 'proprietaire']);
 
-        $visite->load(['annonce.photos', 'locataire', 'proprietaire']);
+// Notifications
+NotificationService::visiteConfirmee(
+    locataireId: $visite->locataire_id,
+    annonceId:   $visite->annonce_id,
+    titreBien:   $visite->annonce->titre,
+    dateVisite:  $visite->date_souhaitee
+);
+EmailService::visiteConfirmee($visite);
 
-        return $this->success(
-            new VisiteResource($visite),
-            'Visite confirmée avec succès'
-        );
+return $this->success(
+    new VisiteResource($visite),
+    'Visite confirmée avec succès'
+);
+}
 
-            // Après confirmation
-    NotificationService::visiteConfirmee(
-        locataireId: $visite->locataire_id,
-        annonceId:   $visite->annonce_id,
-        titreBien:   $visite->annonce->titre,
-        dateVisite:  $visite->date_souhaitee->format('d/m/Y') . ' à ' . $visite->heure_souhaitee
-    );
-
-    // Après confirmation
-        EmailService::visiteConfirmee($visite);
-    }
 
     // ── PATCH /api/v1/visites/{id}/annuler
     // Annuler une visite (locataire ou propriétaire)
@@ -188,27 +199,32 @@ class VisiteController extends Controller
         }
 
         $visite->update([
-            'statut'            => 'annulee',
-            'motif_annulation'  => $request->motif,
-        ]);
+    'statut'       => 'confirmee',
+    'confirmee_le' => now(),
+]);
 
-        return $this->success(
-            new VisiteResource($visite),
-            'Visite annulée avec succès'
-        );
+try {
+            $visite->load(['annonce', 'locataire']);
+            Mail::to($visite->locataire->email)->send(new VisiteConfirmeeMail($visite, 'annulee'));
+        } catch (\Exception $e) {
+            \Log::error('Email visite annulée: ' . $e->getMessage());
+        }
+$visite->load(['annonce.photos', 'locataire', 'proprietaire']);
 
-        // Notifier l'autre partie
-$destinataire = auth()->id() === $visite->locataire_id
-    ? $visite->proprietaire_id
-    : $visite->locataire_id;
+// Notifications
+NotificationService::visiteConfirmee(
+    locataireId: $visite->locataire_id,
+    annonceId:   $visite->annonce_id,
+    titreBien:   $visite->annonce->titre,
+    dateVisite:  $visite->date_souhaitee
+);
+EmailService::visiteConfirmee($visite);
 
-    NotificationService::visiteAnnulee(
-        userId:    $destinataire,
-        annonceId: $visite->annonce_id,
-        titreBien: $visite->annonce->titre,
-        motif:     $request->motif ?? ''
-    );
-    }
+return $this->success(
+    new VisiteResource($visite),
+    'Visite confirmée'
+);
+}
 
     // ── PATCH /api/v1/visites/{id}/terminer
     // Marquer la visite comme effectuée (propriétaire)

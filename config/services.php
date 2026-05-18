@@ -40,5 +40,10 @@ return [
     'api_key'   => env('AFRICASTALKING_API_KEY'),
     'sender_id' => env('AFRICASTALKING_SENDER_ID', 'Louwass'),
 ],
+'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect' => env('GOOGLE_REDIRECT_URI'),
+    ],
 
 ];

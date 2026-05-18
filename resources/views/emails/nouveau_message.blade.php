@@ -24,10 +24,10 @@
         <div class="body">
             <h2>Vous avez reçu un message !</h2>
             <p><strong>{{ $nomExpediteur }}</strong> vous a envoyé un message concernant :</p>
-            <p><strong>🏠 {{ $message->conversation->annonce?->titre ?? 'une annonce' }}</strong></p>
+            <p><strong>🏠 {{ $msg->conversation->annonce?->titre ?? 'une annonce' }}</strong></p>
 
             <div class="message-box">
-                <p>{{ $message->contenu }}</p>
+                <p>{{ $msg->contenu }}</p>
             </div>
 
             <a href="{{ env('FRONTEND_URL') }}/messages" class="btn">Répondre</a>

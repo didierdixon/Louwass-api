@@ -12,6 +12,11 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use App\Services\NotificationService;
 use App\Services\EmailService;
+use App\Models\Alerte;
+use App\Mail\AlerteAnnonceMail;
+use Illuminate\Support\Facades\Mail;
+
+
 
 class AdminAnnonceController extends Controller
 {
@@ -75,71 +80,69 @@ class AdminAnnonceController extends Controller
     // ── PATCH /api/v1/admin/annonces/{id}/valider
     // Valider une annonce
     public function valider(int $id): JsonResponse
-    {
-        $annonce = Annonce::find($id);
+{
+    $annonce = Annonce::find($id);
+    if (!$annonce) {
+        return $this->notFound('Annonce introuvable');
+    }
+    $annonce->update(['statut' => 'actif']);
 
-        if (!$annonce) {
-            return $this->notFound('Annonce introuvable');
+$annonce->load('quartier');
+// Déclencher les alertes correspondantes
+        try {
+            $alertes = Alerte::where('actif', true)
+                ->where('email_notif', true)
+                ->get();
+
+            foreach ($alertes as $alerte) {
+                if ($alerte->correspond($annonce)) {
+                    $user = $alerte->user;
+                    Mail::to($user->email)->send(new AlerteAnnonceMail($user, $annonce, $alerte));
+                    $alerte->update(['derniere_notification' => now()]);
+                }
+            }
+        } catch (\Exception $e) {
+            \Log::error('Erreur alertes: ' . $e->getMessage());
         }
 
-        if ($annonce->statut !== 'en_attente') {
-            return $this->error(
-                'Seules les annonces en attente peuvent être validées',
-                400
-            );
-        }
 
-        $annonce->update(['statut' => 'actif']);
-
-        return $this->success(
-            new AnnonceDetailResource($annonce->fresh(['user', 'quartier', 'photos'])),
-            'Annonce validée et publiée avec succès'
-        );
-
-       
-
-    // Après validation
+    // Notifications
     NotificationService::annonceValidee(
         proprietaireId: $annonce->user_id,
         annonceId:      $annonce->id,
         titreBien:      $annonce->titre
     );
+    EmailService::annonceValidee($annonce);
 
-    // Après validation
-        EmailService::annonceValidee($annonce);
-    }
-
+    return $this->success(
+        new AnnonceDetailResource($annonce->fresh(['user', 'quartier', 'photos'])),
+        'Annonce validée et publiée avec succès'
+    );
+}
     // ── PATCH /api/v1/admin/annonces/{id}/rejeter
     // Rejeter une annonce
     public function rejeter(Request $request, int $id): JsonResponse
-    {
-        $request->validate([
-            'motif' => ['required', 'string', 'max:500'],
-        ]);
-
-        $annonce = Annonce::find($id);
-
-        if (!$annonce) {
-            return $this->notFound('Annonce introuvable');
-        }
-
-        $annonce->update(['statut' => 'suspendu']);
-
-        // TODO: Envoyer une notification au propriétaire avec le motif
-
-        return $this->success(null, 'Annonce rejetée');
-
-                // Après rejet
-        NotificationService::annonceRejetee(
-            proprietaireId: $annonce->user_id,
-            annonceId:      $annonce->id,
-            titreBien:      $annonce->titre,
-            motif:          $request->motif
-        );
-
-        // Après rejet
-            EmailService::annonceRejetee($annonce, $request->motif);
+{
+    $request->validate([
+        'motif' => ['required', 'string', 'max:500'],
+    ]);
+    $annonce = Annonce::find($id);
+    if (!$annonce) {
+        return $this->notFound('Annonce introuvable');
     }
+    $annonce->update(['statut' => 'suspendu']);
+
+    // Notifications
+    NotificationService::annonceRejetee(
+        proprietaireId: $annonce->user_id,
+        annonceId:      $annonce->id,
+        titreBien:      $annonce->titre,
+        motif:          $request->motif
+    );
+    EmailService::annonceRejetee($annonce, $request->motif);
+
+    return $this->success(null, 'Annonce rejetée');
+}
 
     // ── PATCH /api/v1/admin/annonces/{id}/suspendre
     // Suspendre une annonce active

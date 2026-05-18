@@ -19,6 +19,13 @@ class AnnonceDetailResource extends JsonResource
             'prix'             => $this->prix,
             'devise'           => $this->devise,
             'caution'          => $this->caution,
+            
+
+// ── Courte durée
+'prix_par_nuit'    => $this->prix_par_nuit,
+'nuits_minimum'    => $this->nuits_minimum,
+'heure_checkin'    => $this->heure_checkin,
+'heure_checkout'   => $this->heure_checkout,
 
             // ── Localisation
             'ville'            => $this->ville,
@@ -32,8 +39,10 @@ class AnnonceDetailResource extends JsonResource
 
             // ── Caractéristiques
             'surface'          => $this->surface,
+            'type_titre'       => $this->type_titre,
             'chambres'         => $this->chambres,
             'salles_de_bain'   => $this->salles_de_bain,
+'capacite'         => $this->capacite,
 
             // ── Équipements
             'equipements' => [
@@ -47,6 +56,16 @@ class AnnonceDetailResource extends JsonResource
                 'ascenseur'       => $this->ascenseur,
                 'cuisine_equipee' => $this->cuisine_equipee,
                 'balcon'          => $this->balcon,
+'sonorisation'           => $this->sonorisation,
+'eclairage_evenementiel' => $this->eclairage_evenementiel,
+'cuisine_traiteur'       => $this->cuisine_traiteur,
+'espace_exterieur'       => $this->espace_exterieur,
+'salle_vip'              => $this->salle_vip,
+'groupe_electrogene'     => $this->groupe_electrogene,
+'tables_chaises'         => $this->tables_chaises,
+'decoration'             => $this->decoration,
+'vestiaire'              => $this->vestiaire,
+'ecran_projecteur'       => $this->ecran_projecteur,
             ],
 
             // ── Contact

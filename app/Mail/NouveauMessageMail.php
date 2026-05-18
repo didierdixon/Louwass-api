@@ -27,9 +27,13 @@ class NouveauMessageMail extends Mailable
     }
 
     public function content(): Content
-    {
-        return new Content(
-            view: 'emails.nouveau_message',
-        );
-    }
+{
+    return new Content(
+        view: 'emails.nouveau_message',
+        with: [
+            'msg' => $this->message,
+            'nomExpediteur' => $this->nomExpediteur,
+        ],
+    );
+}
 }

@@ -51,6 +51,22 @@ class Annonce extends Model
         'nb_vues',
         'nb_contacts',
         'nb_favoris',
+        'type_titre',
+        'prix_par_nuit',
+'nuits_minimum',
+'heure_checkin',
+'heure_checkout',
+'capacite',
+'sonorisation',
+'eclairage_evenementiel',
+'cuisine_traiteur',
+'espace_exterieur',
+'salle_vip',
+'groupe_electrogene',
+'tables_chaises',
+'decoration',
+'vestiaire',
+'ecran_projecteur',
     ];
 
     protected $casts = [
@@ -67,6 +83,8 @@ class Annonce extends Model
         'sponsorise'           => 'boolean',
         'sponsorise_jusqu_au'  => 'datetime',
         'prix'                 => 'decimal:2',
+'prix_par_nuit' => 'decimal:2',
+'nuits_minimum' => 'integer',
     ];
 
     // ── Générer le slug automatiquement
@@ -127,4 +145,14 @@ class Annonce extends Model
     {
         return $this->hasMany(Visite::class);
     }
+
+public function reservations()
+{
+    return $this->hasMany(Reservation::class);
+}
+
+public function indisponibilites()
+{
+    return $this->hasMany(Indisponibilite::class);
+}
 }

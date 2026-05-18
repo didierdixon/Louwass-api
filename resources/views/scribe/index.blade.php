@@ -27,7 +27,7 @@
             </style>
 
     <script>
-        var tryItOutBaseUrl = "http://localhost:8000";
+        var tryItOutBaseUrl = "http://141.94.94.69";
         var useCsrf = Boolean();
         var csrfUrl = "";
     </script>
@@ -577,7 +577,7 @@
         <h1 id="introduction">Introduction</h1>
 <p>API REST plateforme immobilière Louwass — Dakar, Sénégal. 120+ routes, 19 modules.</p>
 <aside>
-    <strong>Base URL</strong>: <code>http://localhost:8000</code>
+    <strong>Base URL</strong>: <code>http://141.94.94.69</code>
 </aside>
 <p>Bienvenue sur la documentation de l'API Louwass.</p>
 <h2 id="authentification">Authentification</h2>
@@ -613,7 +613,7 @@ Incluez-le dans vos requêtes : <code>Authorization: Bearer {token}</code></p>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/auth/register" \
+    "http://141.94.94.69/api/v1/auth/register" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -631,7 +631,7 @@ Incluez-le dans vos requêtes : <code>Authorization: Bearer {token}</code></p>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/auth/register"
+    "http://141.94.94.69/api/v1/auth/register"
 );
 
 const headers = {
@@ -659,7 +659,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/auth/register';
+$url = 'http://141.94.94.69/api/v1/auth/register';
 $response = $client-&gt;post(
     $url,
     [
@@ -897,7 +897,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/auth/login" \
+    "http://141.94.94.69/api/v1/auth/login" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -909,7 +909,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/auth/login"
+    "http://141.94.94.69/api/v1/auth/login"
 );
 
 const headers = {
@@ -931,7 +931,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/auth/login';
+$url = 'http://141.94.94.69/api/v1/auth/login';
 $response = $client-&gt;post(
     $url,
     [
@@ -1087,7 +1087,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/auth/logout" \
+    "http://141.94.94.69/api/v1/auth/logout" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -1095,7 +1095,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/auth/logout"
+    "http://141.94.94.69/api/v1/auth/logout"
 );
 
 const headers = {
@@ -1113,7 +1113,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/auth/logout';
+$url = 'http://141.94.94.69/api/v1/auth/logout';
 $response = $client-&gt;post(
     $url,
     [
@@ -1240,7 +1240,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/auth/me" \
+    --get "http://141.94.94.69/api/v1/auth/me" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -1248,7 +1248,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/auth/me"
+    "http://141.94.94.69/api/v1/auth/me"
 );
 
 const headers = {
@@ -1266,7 +1266,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/auth/me';
+$url = 'http://141.94.94.69/api/v1/auth/me';
 $response = $client-&gt;get(
     $url,
     [
@@ -1400,14 +1400,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/annonces?type=villa&amp;transaction=location&amp;ville=Dakar&amp;prix_min=100000&amp;prix_max=1000000&amp;chambres=3&amp;meuble=1&amp;q=villa+piscine&amp;per_page=15" \
+    --get "http://141.94.94.69/api/v1/annonces?type=villa&amp;transaction=location&amp;ville=Dakar&amp;prix_min=100000&amp;prix_max=1000000&amp;chambres=3&amp;meuble=1&amp;q=villa+piscine&amp;per_page=15" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/annonces"
+    "http://141.94.94.69/api/v1/annonces"
 );
 
 const params = {
@@ -1438,7 +1438,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/annonces';
+$url = 'http://141.94.94.69/api/v1/annonces';
 $response = $client-&gt;get(
     $url,
     [
@@ -1686,14 +1686,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/annonces/1" \
+    --get "http://141.94.94.69/api/v1/annonces/1" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/annonces/1"
+    "http://141.94.94.69/api/v1/annonces/1"
 );
 
 const headers = {
@@ -1710,7 +1710,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/annonces/1';
+$url = 'http://141.94.94.69/api/v1/annonces/1';
 $response = $client-&gt;get(
     $url,
     [
@@ -1847,7 +1847,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/annonces/2/similaires" \
+    --get "http://141.94.94.69/api/v1/annonces/16/similaires" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -1855,7 +1855,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/annonces/2/similaires"
+    "http://141.94.94.69/api/v1/annonces/16/similaires"
 );
 
 const headers = {
@@ -1873,7 +1873,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/annonces/2/similaires';
+$url = 'http://141.94.94.69/api/v1/annonces/16/similaires';
 $response = $client-&gt;get(
     $url,
     [
@@ -1891,7 +1891,7 @@ print_r(json_decode((string) $body));</code></pre></div>
 
 <span id="example-responses-GETapi-v1-annonces--annonce_id--similaires">
             <blockquote>
-            <p>Example response (200):</p>
+            <p>Example response (404):</p>
         </blockquote>
                 <details class="annotation">
             <summary style="cursor: pointer;">
@@ -1899,11 +1899,6 @@ print_r(json_decode((string) $body));</code></pre></div>
             </summary>
             <pre><code class="language-http">cache-control: no-cache, private
 content-type: application/json
-x-xss-protection: 1; mode=block
-x-content-type-options: nosniff
-x-frame-options: DENY
-referrer-policy: strict-origin-when-cross-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
 x-ratelimit-limit: 60
 x-ratelimit-remaining: 56
 access-control-allow-origin: http://localhost:3000
@@ -1911,9 +1906,7 @@ access-control-allow-credentials: true
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;success&quot;: true,
-    &quot;message&quot;: &quot;Annonces similaires&quot;,
-    &quot;data&quot;: []
+    &quot;message&quot;: &quot;No query results for model [App\\Models\\Annonce] 16&quot;
 }</code>
  </pre>
     </span>
@@ -2008,10 +2001,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="annonce_id"                data-endpoint="GETapi-v1-annonces--annonce_id--similaires"
-               value="2"
+               value="16"
                data-component="url">
     <br>
-<p>The ID of the annonce. Example: <code>2</code></p>
+<p>The ID of the annonce. Example: <code>16</code></p>
             </div>
                     </form>
 
@@ -2029,7 +2022,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/annonces" \
+    "http://141.94.94.69/api/v1/annonces" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: multipart/form-data" \
     --header "Accept: application/json" \
@@ -2048,24 +2041,24 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --form "surface=300"\
     --form "meuble=1"\
     --form "parking=1"\
-    --form "piscine=1"\
-    --form "climatisation="\
+    --form "piscine="\
+    --form "climatisation=1"\
     --form "gardien="\
-    --form "wifi=1"\
-    --form "terrasse=1"\
-    --form "ascenseur=1"\
+    --form "wifi="\
+    --form "terrasse="\
+    --form "ascenseur="\
     --form "cuisine_equipee="\
     --form "balcon="\
     --form "telephone_contact=architecto"\
     --form "whatsapp_contact=architecto"\
     --form "email_contact=zbailey@example.net"\
     --form "nom_proprietaire=architecto"\
-    --form "photos[]=@C:\Users\HP\AppData\Local\Temp\phpD1E.tmp" </code></pre></div>
+    --form "photos[]=@/tmp/phpt0hce162qmnf6wq0Owu" </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/annonces"
+    "http://141.94.94.69/api/v1/annonces"
 );
 
 const headers = {
@@ -2090,12 +2083,12 @@ body.append('salles_de_bain', '8');
 body.append('surface', '300');
 body.append('meuble', '1');
 body.append('parking', '1');
-body.append('piscine', '1');
-body.append('climatisation', '');
+body.append('piscine', '');
+body.append('climatisation', '1');
 body.append('gardien', '');
-body.append('wifi', '1');
-body.append('terrasse', '1');
-body.append('ascenseur', '1');
+body.append('wifi', '');
+body.append('terrasse', '');
+body.append('ascenseur', '');
 body.append('cuisine_equipee', '');
 body.append('balcon', '');
 body.append('telephone_contact', 'architecto');
@@ -2113,7 +2106,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/annonces';
+$url = 'http://141.94.94.69/api/v1/annonces';
 $response = $client-&gt;post(
     $url,
     [
@@ -2185,11 +2178,11 @@ $response = $client-&gt;post(
             ],
             [
                 'name' =&gt; 'piscine',
-                'contents' =&gt; '1'
+                'contents' =&gt; ''
             ],
             [
                 'name' =&gt; 'climatisation',
-                'contents' =&gt; ''
+                'contents' =&gt; '1'
             ],
             [
                 'name' =&gt; 'gardien',
@@ -2197,15 +2190,15 @@ $response = $client-&gt;post(
             ],
             [
                 'name' =&gt; 'wifi',
-                'contents' =&gt; '1'
+                'contents' =&gt; ''
             ],
             [
                 'name' =&gt; 'terrasse',
-                'contents' =&gt; '1'
+                'contents' =&gt; ''
             ],
             [
                 'name' =&gt; 'ascenseur',
-                'contents' =&gt; '1'
+                'contents' =&gt; ''
             ],
             [
                 'name' =&gt; 'cuisine_equipee',
@@ -2233,7 +2226,7 @@ $response = $client-&gt;post(
             ],
             [
                 'name' =&gt; 'photos[]',
-                'contents' =&gt; fopen('C:\Users\HP\AppData\Local\Temp\phpD1E.tmp', 'r')
+                'contents' =&gt; fopen('/tmp/phpt0hce162qmnf6wq0Owu', 'r')
             ],
         ],
     ]
@@ -2581,7 +2574,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>true</code></p>
+<p>Example: <code>false</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>climatisation</code></b>&nbsp;&nbsp;
@@ -2603,7 +2596,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>false</code></p>
+<p>Example: <code>true</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>gardien</code></b>&nbsp;&nbsp;
@@ -2647,7 +2640,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>true</code></p>
+<p>Example: <code>false</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>terrasse</code></b>&nbsp;&nbsp;
@@ -2669,7 +2662,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>true</code></p>
+<p>Example: <code>false</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>ascenseur</code></b>&nbsp;&nbsp;
@@ -2691,7 +2684,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>true</code></p>
+<p>Example: <code>false</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>cuisine_equipee</code></b>&nbsp;&nbsp;
@@ -2815,7 +2808,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost:8000/api/v1/annonces/2" \
+    "http://141.94.94.69/api/v1/annonces/16" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -2823,7 +2816,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/annonces/2"
+    "http://141.94.94.69/api/v1/annonces/16"
 );
 
 const headers = {
@@ -2841,7 +2834,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/annonces/2';
+$url = 'http://141.94.94.69/api/v1/annonces/16';
 $response = $client-&gt;put(
     $url,
     [
@@ -2970,10 +2963,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="annonce_id"                data-endpoint="PUTapi-v1-annonces--annonce_id-"
-               value="2"
+               value="16"
                data-component="url">
     <br>
-<p>The ID of the annonce. Example: <code>2</code></p>
+<p>The ID of the annonce. Example: <code>16</code></p>
             </div>
                     <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>annonce</code></b>&nbsp;&nbsp;
@@ -3003,7 +2996,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost:8000/api/v1/annonces/2" \
+    "http://141.94.94.69/api/v1/annonces/16" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -3011,7 +3004,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/annonces/2"
+    "http://141.94.94.69/api/v1/annonces/16"
 );
 
 const headers = {
@@ -3029,7 +3022,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/annonces/2';
+$url = 'http://141.94.94.69/api/v1/annonces/16';
 $response = $client-&gt;delete(
     $url,
     [
@@ -3158,10 +3151,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="annonce_id"                data-endpoint="DELETEapi-v1-annonces--annonce_id-"
-               value="2"
+               value="16"
                data-component="url">
     <br>
-<p>The ID of the annonce. Example: <code>2</code></p>
+<p>The ID of the annonce. Example: <code>16</code></p>
             </div>
                     <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>annonce</code></b>&nbsp;&nbsp;
@@ -3191,19 +3184,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
-    "http://localhost:8000/api/v1/annonces/2/statut" \
+    "http://141.94.94.69/api/v1/annonces/16/statut" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"statut\": \"vendu\"
+    \"statut\": \"actif\"
 }"
 </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/annonces/2/statut"
+    "http://141.94.94.69/api/v1/annonces/16/statut"
 );
 
 const headers = {
@@ -3213,7 +3206,7 @@ const headers = {
 };
 
 let body = {
-    "statut": "vendu"
+    "statut": "actif"
 };
 
 fetch(url, {
@@ -3225,7 +3218,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/annonces/2/statut';
+$url = 'http://141.94.94.69/api/v1/annonces/16/statut';
 $response = $client-&gt;patch(
     $url,
     [
@@ -3235,7 +3228,7 @@ $response = $client-&gt;patch(
             'Accept' =&gt; 'application/json',
         ],
         'json' =&gt; [
-            'statut' =&gt; 'vendu',
+            'statut' =&gt; 'actif',
         ],
     ]
 );
@@ -3337,10 +3330,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="annonce_id"                data-endpoint="PATCHapi-v1-annonces--annonce_id--statut"
-               value="2"
+               value="16"
                data-component="url">
     <br>
-<p>The ID of the annonce. Example: <code>2</code></p>
+<p>The ID of the annonce. Example: <code>16</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
@@ -3350,10 +3343,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="statut"                data-endpoint="PATCHapi-v1-annonces--annonce_id--statut"
-               value="vendu"
+               value="actif"
                data-component="body">
     <br>
-<p>Example: <code>vendu</code></p>
+<p>Example: <code>actif</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>actif</code></li> <li><code>loue</code></li> <li><code>vendu</code></li> <li><code>suspendu</code></li> <li><code>expire</code></li></ul>
         </div>
@@ -3377,7 +3370,7 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/utilisateurs/architecto/badges" \
+    --get "http://141.94.94.69/api/v1/utilisateurs/architecto/badges" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -3385,7 +3378,7 @@ Must be one of:
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/utilisateurs/architecto/badges"
+    "http://141.94.94.69/api/v1/utilisateurs/architecto/badges"
 );
 
 const headers = {
@@ -3403,7 +3396,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/utilisateurs/architecto/badges';
+$url = 'http://141.94.94.69/api/v1/utilisateurs/architecto/badges';
 $response = $client-&gt;get(
     $url,
     [
@@ -3434,6 +3427,7 @@ x-content-type-options: nosniff
 x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
+strict-transport-security: max-age=31536000; includeSubDomains
 x-ratelimit-limit: 60
 x-ratelimit-remaining: 59
 access-control-allow-origin: http://localhost:3000
@@ -3557,7 +3551,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/kyc/soumettre" \
+    "http://141.94.94.69/api/v1/kyc/soumettre" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: multipart/form-data" \
     --header "Accept: application/json" \
@@ -3567,14 +3561,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --form "numero_document=1234567890"\
     --form "date_naissance=1990-05-15"\
     --form "date_expiration=2028-05-14"\
-    --form "document_recto=@C:\Users\HP\AppData\Local\Temp\php16FB.tmp" \
-    --form "document_verso=@C:\Users\HP\AppData\Local\Temp\php16FC.tmp" \
-    --form "selfie=@C:\Users\HP\AppData\Local\Temp\php16FD.tmp" </code></pre></div>
+    --form "document_recto=@/tmp/phps8rels6ctgpj2mD8i6A" \
+    --form "document_verso=@/tmp/php3n3rsnqtsbntbdCBNA9" \
+    --form "selfie=@/tmp/phpenn5ski61s277xzNKOZ" </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/kyc/soumettre"
+    "http://141.94.94.69/api/v1/kyc/soumettre"
 );
 
 const headers = {
@@ -3603,7 +3597,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/kyc/soumettre';
+$url = 'http://141.94.94.69/api/v1/kyc/soumettre';
 $response = $client-&gt;post(
     $url,
     [
@@ -3639,15 +3633,15 @@ $response = $client-&gt;post(
             ],
             [
                 'name' =&gt; 'document_recto',
-                'contents' =&gt; fopen('C:\Users\HP\AppData\Local\Temp\php16FB.tmp', 'r')
+                'contents' =&gt; fopen('/tmp/phps8rels6ctgpj2mD8i6A', 'r')
             ],
             [
                 'name' =&gt; 'document_verso',
-                'contents' =&gt; fopen('C:\Users\HP\AppData\Local\Temp\php16FC.tmp', 'r')
+                'contents' =&gt; fopen('/tmp/php3n3rsnqtsbntbdCBNA9', 'r')
             ],
             [
                 'name' =&gt; 'selfie',
-                'contents' =&gt; fopen('C:\Users\HP\AppData\Local\Temp\php16FD.tmp', 'r')
+                'contents' =&gt; fopen('/tmp/phpenn5ski61s277xzNKOZ', 'r')
             ],
         ],
     ]
@@ -3785,7 +3779,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value=""
                data-component="body">
     <br>
-<p>Photo recto du document. Example: <code>C:\Users\HP\AppData\Local\Temp\php16FB.tmp</code></p>
+<p>Photo recto du document. Example: <code>/tmp/phps8rels6ctgpj2mD8i6A</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>document_verso</code></b>&nbsp;&nbsp;
@@ -3797,7 +3791,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value=""
                data-component="body">
     <br>
-<p>Photo verso (CNI uniquement). Example: <code>C:\Users\HP\AppData\Local\Temp\php16FC.tmp</code></p>
+<p>Photo verso (CNI uniquement). Example: <code>/tmp/php3n3rsnqtsbntbdCBNA9</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>selfie</code></b>&nbsp;&nbsp;
@@ -3809,7 +3803,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value=""
                data-component="body">
     <br>
-<p>Selfie avec le document. Example: <code>C:\Users\HP\AppData\Local\Temp\php16FD.tmp</code></p>
+<p>Selfie avec le document. Example: <code>/tmp/phpenn5ski61s277xzNKOZ</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>nom_document</code></b>&nbsp;&nbsp;
@@ -3887,7 +3881,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/kyc/statut" \
+    --get "http://141.94.94.69/api/v1/kyc/statut" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -3895,7 +3889,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/kyc/statut"
+    "http://141.94.94.69/api/v1/kyc/statut"
 );
 
 const headers = {
@@ -3913,7 +3907,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/kyc/statut';
+$url = 'http://141.94.94.69/api/v1/kyc/statut';
 $response = $client-&gt;get(
     $url,
     [
@@ -4049,14 +4043,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/admin/kyc" \
+    --get "http://141.94.94.69/api/v1/admin/kyc" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/kyc"
+    "http://141.94.94.69/api/v1/admin/kyc"
 );
 
 const headers = {
@@ -4073,7 +4067,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/kyc';
+$url = 'http://141.94.94.69/api/v1/admin/kyc';
 $response = $client-&gt;get(
     $url,
     [
@@ -4202,7 +4196,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/admin/kyc/stats" \
+    --get "http://141.94.94.69/api/v1/admin/kyc/stats" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -4210,7 +4204,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/kyc/stats"
+    "http://141.94.94.69/api/v1/admin/kyc/stats"
 );
 
 const headers = {
@@ -4228,7 +4222,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/kyc/stats';
+$url = 'http://141.94.94.69/api/v1/admin/kyc/stats';
 $response = $client-&gt;get(
     $url,
     [
@@ -4362,7 +4356,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/admin/kyc/architecto" \
+    --get "http://141.94.94.69/api/v1/admin/kyc/architecto" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -4370,7 +4364,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/kyc/architecto"
+    "http://141.94.94.69/api/v1/admin/kyc/architecto"
 );
 
 const headers = {
@@ -4388,7 +4382,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/kyc/architecto';
+$url = 'http://141.94.94.69/api/v1/admin/kyc/architecto';
 $response = $client-&gt;get(
     $url,
     [
@@ -4535,7 +4529,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
-    "http://localhost:8000/api/v1/admin/kyc/architecto/approuver" \
+    "http://141.94.94.69/api/v1/admin/kyc/architecto/approuver" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -4543,7 +4537,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/kyc/architecto/approuver"
+    "http://141.94.94.69/api/v1/admin/kyc/architecto/approuver"
 );
 
 const headers = {
@@ -4561,7 +4555,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/kyc/architecto/approuver';
+$url = 'http://141.94.94.69/api/v1/admin/kyc/architecto/approuver';
 $response = $client-&gt;patch(
     $url,
     [
@@ -4691,7 +4685,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
-    "http://localhost:8000/api/v1/admin/kyc/architecto/rejeter" \
+    "http://141.94.94.69/api/v1/admin/kyc/architecto/rejeter" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -4703,7 +4697,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/kyc/architecto/rejeter"
+    "http://141.94.94.69/api/v1/admin/kyc/architecto/rejeter"
 );
 
 const headers = {
@@ -4725,7 +4719,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/kyc/architecto/rejeter';
+$url = 'http://141.94.94.69/api/v1/admin/kyc/architecto/rejeter';
 $response = $client-&gt;patch(
     $url,
     [
@@ -4875,7 +4869,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/admin/stats" \
+    --get "http://141.94.94.69/api/v1/admin/stats" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -4883,7 +4877,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/stats"
+    "http://141.94.94.69/api/v1/admin/stats"
 );
 
 const headers = {
@@ -4901,7 +4895,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/stats';
+$url = 'http://141.94.94.69/api/v1/admin/stats';
 $response = $client-&gt;get(
     $url,
     [
@@ -5046,7 +5040,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/admin/stats/evolution" \
+    --get "http://141.94.94.69/api/v1/admin/stats/evolution" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -5054,7 +5048,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/stats/evolution"
+    "http://141.94.94.69/api/v1/admin/stats/evolution"
 );
 
 const headers = {
@@ -5072,7 +5066,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/stats/evolution';
+$url = 'http://141.94.94.69/api/v1/admin/stats/evolution';
 $response = $client-&gt;get(
     $url,
     [
@@ -5206,7 +5200,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/contact" \
+    "http://141.94.94.69/api/v1/contact" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -5214,7 +5208,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"nom\": \"b\",
     \"email\": \"zbailey@example.net\",
     \"telephone\": \"architecto\",
-    \"sujet\": \"presse\",
+    \"sujet\": \"probleme_technique\",
     \"message\": \"n\"
 }"
 </code></pre></div>
@@ -5222,7 +5216,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/contact"
+    "http://141.94.94.69/api/v1/contact"
 );
 
 const headers = {
@@ -5235,7 +5229,7 @@ let body = {
     "nom": "b",
     "email": "zbailey@example.net",
     "telephone": "architecto",
-    "sujet": "presse",
+    "sujet": "probleme_technique",
     "message": "n"
 };
 
@@ -5248,7 +5242,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/contact';
+$url = 'http://141.94.94.69/api/v1/contact';
 $response = $client-&gt;post(
     $url,
     [
@@ -5261,7 +5255,7 @@ $response = $client-&gt;post(
             'nom' =&gt; 'b',
             'email' =&gt; 'zbailey@example.net',
             'telephone' =&gt; 'architecto',
-            'sujet' =&gt; 'presse',
+            'sujet' =&gt; 'probleme_technique',
             'message' =&gt; 'n',
         ],
     ]
@@ -5400,10 +5394,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="sujet"                data-endpoint="POSTapi-v1-contact"
-               value="presse"
+               value="probleme_technique"
                data-component="body">
     <br>
-<p>Example: <code>presse</code></p>
+<p>Example: <code>probleme_technique</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>question_generale</code></li> <li><code>probleme_technique</code></li> <li><code>signalement</code></li> <li><code>partenariat</code></li> <li><code>presse</code></li> <li><code>autre</code></li></ul>
         </div>
@@ -5435,7 +5429,7 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/sponsoring/formules" \
+    --get "http://141.94.94.69/api/v1/sponsoring/formules" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -5443,7 +5437,7 @@ Must be one of:
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/sponsoring/formules"
+    "http://141.94.94.69/api/v1/sponsoring/formules"
 );
 
 const headers = {
@@ -5461,7 +5455,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/sponsoring/formules';
+$url = 'http://141.94.94.69/api/v1/sponsoring/formules';
 $response = $client-&gt;get(
     $url,
     [
@@ -5492,6 +5486,7 @@ x-content-type-options: nosniff
 x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
+strict-transport-security: max-age=31536000; includeSubDomains
 x-ratelimit-limit: 60
 x-ratelimit-remaining: 58
 access-control-allow-origin: http://localhost:3000
@@ -5642,7 +5637,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/annonces/architecto/photos" \
+    --get "http://141.94.94.69/api/v1/annonces/architecto/photos" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -5650,7 +5645,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/annonces/architecto/photos"
+    "http://141.94.94.69/api/v1/annonces/architecto/photos"
 );
 
 const headers = {
@@ -5668,7 +5663,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/annonces/architecto/photos';
+$url = 'http://141.94.94.69/api/v1/annonces/architecto/photos';
 $response = $client-&gt;get(
     $url,
     [
@@ -5699,6 +5694,7 @@ x-content-type-options: nosniff
 x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
+strict-transport-security: max-age=31536000; includeSubDomains
 x-ratelimit-limit: 60
 x-ratelimit-remaining: 57
 access-control-allow-origin: http://localhost:3000
@@ -5822,7 +5818,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/recherche" \
+    --get "http://141.94.94.69/api/v1/recherche" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -5830,7 +5826,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/recherche"
+    "http://141.94.94.69/api/v1/recherche"
 );
 
 const headers = {
@@ -5848,7 +5844,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/recherche';
+$url = 'http://141.94.94.69/api/v1/recherche';
 $response = $client-&gt;get(
     $url,
     [
@@ -5879,6 +5875,7 @@ x-content-type-options: nosniff
 x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
+strict-transport-security: max-age=31536000; includeSubDomains
 x-ratelimit-limit: 60
 x-ratelimit-remaining: 55
 access-control-allow-origin: http://localhost:3000
@@ -5998,7 +5995,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/recherche/suggestions" \
+    --get "http://141.94.94.69/api/v1/recherche/suggestions" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -6010,7 +6007,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/recherche/suggestions"
+    "http://141.94.94.69/api/v1/recherche/suggestions"
 );
 
 const headers = {
@@ -6032,7 +6029,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/recherche/suggestions';
+$url = 'http://141.94.94.69/api/v1/recherche/suggestions';
 $response = $client-&gt;get(
     $url,
     [
@@ -6066,6 +6063,7 @@ x-content-type-options: nosniff
 x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
+strict-transport-security: max-age=31536000; includeSubDomains
 x-ratelimit-limit: 60
 x-ratelimit-remaining: 54
 access-control-allow-origin: http://localhost:3000
@@ -6195,7 +6193,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/recherche/carte" \
+    --get "http://141.94.94.69/api/v1/recherche/carte" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -6203,7 +6201,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/recherche/carte"
+    "http://141.94.94.69/api/v1/recherche/carte"
 );
 
 const headers = {
@@ -6221,7 +6219,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/recherche/carte';
+$url = 'http://141.94.94.69/api/v1/recherche/carte';
 $response = $client-&gt;get(
     $url,
     [
@@ -6252,6 +6250,7 @@ x-content-type-options: nosniff
 x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
+strict-transport-security: max-age=31536000; includeSubDomains
 x-ratelimit-limit: 60
 x-ratelimit-remaining: 53
 access-control-allow-origin: http://localhost:3000
@@ -6367,7 +6366,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/quartiers" \
+    --get "http://141.94.94.69/api/v1/quartiers" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -6375,7 +6374,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/quartiers"
+    "http://141.94.94.69/api/v1/quartiers"
 );
 
 const headers = {
@@ -6393,7 +6392,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/quartiers';
+$url = 'http://141.94.94.69/api/v1/quartiers';
 $response = $client-&gt;get(
     $url,
     [
@@ -6424,6 +6423,7 @@ x-content-type-options: nosniff
 x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
+strict-transport-security: max-age=31536000; includeSubDomains
 x-ratelimit-limit: 60
 x-ratelimit-remaining: 52
 access-control-allow-origin: http://localhost:3000
@@ -6433,107 +6433,7 @@ access-control-allow-credentials: true
 <code class="language-json" style="max-height: 300px;">{
     &quot;success&quot;: true,
     &quot;message&quot;: &quot;Quartiers r&eacute;cup&eacute;r&eacute;s&quot;,
-    &quot;data&quot;: [
-        {
-            &quot;id&quot;: 1,
-            &quot;nom&quot;: &quot;Almadies&quot;,
-            &quot;slug&quot;: &quot;almadies&quot;,
-            &quot;ville&quot;: &quot;Dakar&quot;,
-            &quot;prix_moyen_location&quot;: &quot;750000.00&quot;,
-            &quot;prix_moyen_vente&quot;: &quot;120000000.00&quot;,
-            &quot;latitude&quot;: &quot;14.7450000&quot;,
-            &quot;longitude&quot;: &quot;-17.5220000&quot;,
-            &quot;nb_annonces&quot;: 0
-        },
-        {
-            &quot;id&quot;: 9,
-            &quot;nom&quot;: &quot;Libert&eacute; 6&quot;,
-            &quot;slug&quot;: &quot;liberte-6-dakar&quot;,
-            &quot;ville&quot;: &quot;Dakar&quot;,
-            &quot;prix_moyen_location&quot;: &quot;350000.00&quot;,
-            &quot;prix_moyen_vente&quot;: &quot;65000000.00&quot;,
-            &quot;latitude&quot;: &quot;14.7150000&quot;,
-            &quot;longitude&quot;: &quot;-17.4750000&quot;,
-            &quot;nb_annonces&quot;: 0
-        },
-        {
-            &quot;id&quot;: 3,
-            &quot;nom&quot;: &quot;Mermoz&quot;,
-            &quot;slug&quot;: &quot;mermoz&quot;,
-            &quot;ville&quot;: &quot;Dakar&quot;,
-            &quot;prix_moyen_location&quot;: null,
-            &quot;prix_moyen_vente&quot;: null,
-            &quot;latitude&quot;: &quot;14.7180000&quot;,
-            &quot;longitude&quot;: &quot;-17.4720000&quot;,
-            &quot;nb_annonces&quot;: 0
-        },
-        {
-            &quot;id&quot;: 5,
-            &quot;nom&quot;: &quot;Ngor&quot;,
-            &quot;slug&quot;: &quot;ngor&quot;,
-            &quot;ville&quot;: &quot;Dakar&quot;,
-            &quot;prix_moyen_location&quot;: null,
-            &quot;prix_moyen_vente&quot;: null,
-            &quot;latitude&quot;: &quot;14.7520000&quot;,
-            &quot;longitude&quot;: &quot;-17.5140000&quot;,
-            &quot;nb_annonces&quot;: 0
-        },
-        {
-            &quot;id&quot;: 7,
-            &quot;nom&quot;: &quot;Ouakam&quot;,
-            &quot;slug&quot;: &quot;ouakam&quot;,
-            &quot;ville&quot;: &quot;Dakar&quot;,
-            &quot;prix_moyen_location&quot;: null,
-            &quot;prix_moyen_vente&quot;: null,
-            &quot;latitude&quot;: &quot;14.7390000&quot;,
-            &quot;longitude&quot;: &quot;-17.5040000&quot;,
-            &quot;nb_annonces&quot;: 0
-        },
-        {
-            &quot;id&quot;: 2,
-            &quot;nom&quot;: &quot;Plateau&quot;,
-            &quot;slug&quot;: &quot;plateau&quot;,
-            &quot;ville&quot;: &quot;Dakar&quot;,
-            &quot;prix_moyen_location&quot;: null,
-            &quot;prix_moyen_vente&quot;: null,
-            &quot;latitude&quot;: &quot;14.6930000&quot;,
-            &quot;longitude&quot;: &quot;-17.4440000&quot;,
-            &quot;nb_annonces&quot;: 0
-        },
-        {
-            &quot;id&quot;: 6,
-            &quot;nom&quot;: &quot;Point E&quot;,
-            &quot;slug&quot;: &quot;point-e&quot;,
-            &quot;ville&quot;: &quot;Dakar&quot;,
-            &quot;prix_moyen_location&quot;: null,
-            &quot;prix_moyen_vente&quot;: null,
-            &quot;latitude&quot;: &quot;14.7100000&quot;,
-            &quot;longitude&quot;: &quot;-17.4680000&quot;,
-            &quot;nb_annonces&quot;: 0
-        },
-        {
-            &quot;id&quot;: 4,
-            &quot;nom&quot;: &quot;Sacr&eacute;-Coeur&quot;,
-            &quot;slug&quot;: &quot;sacre-coeur&quot;,
-            &quot;ville&quot;: &quot;Dakar&quot;,
-            &quot;prix_moyen_location&quot;: null,
-            &quot;prix_moyen_vente&quot;: null,
-            &quot;latitude&quot;: &quot;14.7280000&quot;,
-            &quot;longitude&quot;: &quot;-17.4590000&quot;,
-            &quot;nb_annonces&quot;: 0
-        },
-        {
-            &quot;id&quot;: 8,
-            &quot;nom&quot;: &quot;Yoff&quot;,
-            &quot;slug&quot;: &quot;yoff&quot;,
-            &quot;ville&quot;: &quot;Dakar&quot;,
-            &quot;prix_moyen_location&quot;: null,
-            &quot;prix_moyen_vente&quot;: null,
-            &quot;latitude&quot;: &quot;14.7600000&quot;,
-            &quot;longitude&quot;: &quot;-17.4920000&quot;,
-            &quot;nb_annonces&quot;: 0
-        }
-    ]
+    &quot;data&quot;: []
 }</code>
  </pre>
     </span>
@@ -6636,7 +6536,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/quartiers/populaires" \
+    --get "http://141.94.94.69/api/v1/quartiers/populaires" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -6644,7 +6544,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/quartiers/populaires"
+    "http://141.94.94.69/api/v1/quartiers/populaires"
 );
 
 const headers = {
@@ -6662,7 +6562,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/quartiers/populaires';
+$url = 'http://141.94.94.69/api/v1/quartiers/populaires';
 $response = $client-&gt;get(
     $url,
     [
@@ -6693,6 +6593,7 @@ x-content-type-options: nosniff
 x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
+strict-transport-security: max-age=31536000; includeSubDomains
 x-ratelimit-limit: 60
 x-ratelimit-remaining: 51
 access-control-allow-origin: http://localhost:3000
@@ -6702,96 +6603,7 @@ access-control-allow-credentials: true
 <code class="language-json" style="max-height: 300px;">{
     &quot;success&quot;: true,
     &quot;message&quot;: &quot;Quartiers populaires r&eacute;cup&eacute;r&eacute;s&quot;,
-    &quot;data&quot;: [
-        {
-            &quot;id&quot;: 1,
-            &quot;nom&quot;: &quot;Almadies&quot;,
-            &quot;slug&quot;: &quot;almadies&quot;,
-            &quot;ville&quot;: &quot;Dakar&quot;,
-            &quot;nb_annonces&quot;: 0,
-            &quot;prix_moyen_location&quot;: &quot;750000.00&quot;,
-            &quot;prix_moyen_vente&quot;: &quot;120000000.00&quot;,
-            &quot;latitude&quot;: &quot;14.7450000&quot;,
-            &quot;longitude&quot;: &quot;-17.5220000&quot;
-        },
-        {
-            &quot;id&quot;: 2,
-            &quot;nom&quot;: &quot;Plateau&quot;,
-            &quot;slug&quot;: &quot;plateau&quot;,
-            &quot;ville&quot;: &quot;Dakar&quot;,
-            &quot;nb_annonces&quot;: 0,
-            &quot;prix_moyen_location&quot;: null,
-            &quot;prix_moyen_vente&quot;: null,
-            &quot;latitude&quot;: &quot;14.6930000&quot;,
-            &quot;longitude&quot;: &quot;-17.4440000&quot;
-        },
-        {
-            &quot;id&quot;: 3,
-            &quot;nom&quot;: &quot;Mermoz&quot;,
-            &quot;slug&quot;: &quot;mermoz&quot;,
-            &quot;ville&quot;: &quot;Dakar&quot;,
-            &quot;nb_annonces&quot;: 0,
-            &quot;prix_moyen_location&quot;: null,
-            &quot;prix_moyen_vente&quot;: null,
-            &quot;latitude&quot;: &quot;14.7180000&quot;,
-            &quot;longitude&quot;: &quot;-17.4720000&quot;
-        },
-        {
-            &quot;id&quot;: 4,
-            &quot;nom&quot;: &quot;Sacr&eacute;-Coeur&quot;,
-            &quot;slug&quot;: &quot;sacre-coeur&quot;,
-            &quot;ville&quot;: &quot;Dakar&quot;,
-            &quot;nb_annonces&quot;: 0,
-            &quot;prix_moyen_location&quot;: null,
-            &quot;prix_moyen_vente&quot;: null,
-            &quot;latitude&quot;: &quot;14.7280000&quot;,
-            &quot;longitude&quot;: &quot;-17.4590000&quot;
-        },
-        {
-            &quot;id&quot;: 5,
-            &quot;nom&quot;: &quot;Ngor&quot;,
-            &quot;slug&quot;: &quot;ngor&quot;,
-            &quot;ville&quot;: &quot;Dakar&quot;,
-            &quot;nb_annonces&quot;: 0,
-            &quot;prix_moyen_location&quot;: null,
-            &quot;prix_moyen_vente&quot;: null,
-            &quot;latitude&quot;: &quot;14.7520000&quot;,
-            &quot;longitude&quot;: &quot;-17.5140000&quot;
-        },
-        {
-            &quot;id&quot;: 6,
-            &quot;nom&quot;: &quot;Point E&quot;,
-            &quot;slug&quot;: &quot;point-e&quot;,
-            &quot;ville&quot;: &quot;Dakar&quot;,
-            &quot;nb_annonces&quot;: 0,
-            &quot;prix_moyen_location&quot;: null,
-            &quot;prix_moyen_vente&quot;: null,
-            &quot;latitude&quot;: &quot;14.7100000&quot;,
-            &quot;longitude&quot;: &quot;-17.4680000&quot;
-        },
-        {
-            &quot;id&quot;: 7,
-            &quot;nom&quot;: &quot;Ouakam&quot;,
-            &quot;slug&quot;: &quot;ouakam&quot;,
-            &quot;ville&quot;: &quot;Dakar&quot;,
-            &quot;nb_annonces&quot;: 0,
-            &quot;prix_moyen_location&quot;: null,
-            &quot;prix_moyen_vente&quot;: null,
-            &quot;latitude&quot;: &quot;14.7390000&quot;,
-            &quot;longitude&quot;: &quot;-17.5040000&quot;
-        },
-        {
-            &quot;id&quot;: 8,
-            &quot;nom&quot;: &quot;Yoff&quot;,
-            &quot;slug&quot;: &quot;yoff&quot;,
-            &quot;ville&quot;: &quot;Dakar&quot;,
-            &quot;nb_annonces&quot;: 0,
-            &quot;prix_moyen_location&quot;: null,
-            &quot;prix_moyen_vente&quot;: null,
-            &quot;latitude&quot;: &quot;14.7600000&quot;,
-            &quot;longitude&quot;: &quot;-17.4920000&quot;
-        }
-    ]
+    &quot;data&quot;: []
 }</code>
  </pre>
     </span>
@@ -6894,7 +6706,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/quartiers/1" \
+    --get "http://141.94.94.69/api/v1/quartiers/16" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -6902,7 +6714,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/quartiers/1"
+    "http://141.94.94.69/api/v1/quartiers/16"
 );
 
 const headers = {
@@ -6920,7 +6732,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/quartiers/1';
+$url = 'http://141.94.94.69/api/v1/quartiers/16';
 $response = $client-&gt;get(
     $url,
     [
@@ -6938,7 +6750,7 @@ print_r(json_decode((string) $body));</code></pre></div>
 
 <span id="example-responses-GETapi-v1-quartiers--slug-">
             <blockquote>
-            <p>Example response (200):</p>
+            <p>Example response (404):</p>
         </blockquote>
                 <details class="annotation">
             <summary style="cursor: pointer;">
@@ -6951,6 +6763,7 @@ x-content-type-options: nosniff
 x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
+strict-transport-security: max-age=31536000; includeSubDomains
 x-ratelimit-limit: 60
 x-ratelimit-remaining: 50
 access-control-allow-origin: http://localhost:3000
@@ -6958,46 +6771,9 @@ access-control-allow-credentials: true
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;success&quot;: true,
-    &quot;message&quot;: &quot;Quartier r&eacute;cup&eacute;r&eacute;&quot;,
-    &quot;data&quot;: {
-        &quot;id&quot;: 1,
-        &quot;nom&quot;: &quot;Almadies&quot;,
-        &quot;slug&quot;: &quot;almadies&quot;,
-        &quot;ville&quot;: &quot;Dakar&quot;,
-        &quot;description&quot;: &quot;Quartier hupp&eacute; au bord de l&#039;Atlantique, pris&eacute; pour ses villas et r&eacute;sidences de standing.&quot;,
-        &quot;localisation&quot;: {
-            &quot;latitude&quot;: &quot;14.7450000&quot;,
-            &quot;longitude&quot;: &quot;-17.5220000&quot;
-        },
-        &quot;prix&quot;: {
-            &quot;location&quot;: {
-                &quot;moyen&quot;: &quot;750000.00&quot;,
-                &quot;min&quot;: null,
-                &quot;max&quot;: null
-            },
-            &quot;vente&quot;: {
-                &quot;moyen&quot;: &quot;120000000.00&quot;,
-                &quot;min&quot;: null,
-                &quot;max&quot;: null
-            }
-        },
-        &quot;annonces&quot;: {
-            &quot;total&quot;: 0,
-            &quot;location&quot;: 0,
-            &quot;vente&quot;: 0,
-            &quot;par_type&quot;: {
-                &quot;chambre&quot;: 0,
-                &quot;appartement&quot;: 0,
-                &quot;villa&quot;: 0,
-                &quot;studio&quot;: 0,
-                &quot;maison&quot;: 0,
-                &quot;bureau&quot;: 0
-            }
-        },
-        &quot;dernieres_annonces&quot;: [],
-        &quot;created_at&quot;: &quot;28/03/2026&quot;
-    }
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;Quartier introuvable&quot;,
+    &quot;errors&quot;: null
 }</code>
  </pre>
     </span>
@@ -7092,10 +6868,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="slug"                data-endpoint="GETapi-v1-quartiers--slug-"
-               value="1"
+               value="16"
                data-component="url">
     <br>
-<p>The slug of the quartier. Example: <code>1</code></p>
+<p>The slug of the quartier. Example: <code>16</code></p>
             </div>
                     </form>
 
@@ -7113,7 +6889,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/agences" \
+    --get "http://141.94.94.69/api/v1/agences" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -7121,7 +6897,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/agences"
+    "http://141.94.94.69/api/v1/agences"
 );
 
 const headers = {
@@ -7139,7 +6915,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/agences';
+$url = 'http://141.94.94.69/api/v1/agences';
 $response = $client-&gt;get(
     $url,
     [
@@ -7170,6 +6946,7 @@ x-content-type-options: nosniff
 x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
+strict-transport-security: max-age=31536000; includeSubDomains
 x-ratelimit-limit: 60
 x-ratelimit-remaining: 49
 access-control-allow-origin: http://localhost:3000
@@ -7179,26 +6956,9 @@ access-control-allow-credentials: true
 <code class="language-json" style="max-height: 300px;">{
     &quot;success&quot;: true,
     &quot;message&quot;: &quot;Agences r&eacute;cup&eacute;r&eacute;es&quot;,
-    &quot;data&quot;: [
-        {
-            &quot;id&quot;: 1,
-            &quot;nom&quot;: &quot;Agence Immobili&egrave;re Dakar Plus&quot;,
-            &quot;slug&quot;: &quot;agence-immobiliere-dakar-plus-69c7dd154f7ee&quot;,
-            &quot;logo&quot;: null,
-            &quot;telephone&quot;: &quot;+221338201234&quot;,
-            &quot;whatsapp&quot;: &quot;+221778201234&quot;,
-            &quot;ville&quot;: &quot;Dakar&quot;,
-            &quot;quartier&quot;: &quot;Almadies&quot;,
-            &quot;abonnement&quot;: &quot;pro&quot;,
-            &quot;verifie&quot;: false,
-            &quot;note_moyenne&quot;: &quot;5.00&quot;,
-            &quot;nb_avis&quot;: 1,
-            &quot;nb_annonces&quot;: 0,
-            &quot;created_at&quot;: &quot;28/03/2026&quot;
-        }
-    ],
+    &quot;data&quot;: [],
     &quot;pagination&quot;: {
-        &quot;total&quot;: 1,
+        &quot;total&quot;: 0,
         &quot;per_page&quot;: 15,
         &quot;current_page&quot;: 1,
         &quot;last_page&quot;: 1,
@@ -7306,7 +7066,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/agences/1" \
+    --get "http://141.94.94.69/api/v1/agences/16" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -7314,7 +7074,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/agences/1"
+    "http://141.94.94.69/api/v1/agences/16"
 );
 
 const headers = {
@@ -7332,7 +7092,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/agences/1';
+$url = 'http://141.94.94.69/api/v1/agences/16';
 $response = $client-&gt;get(
     $url,
     [
@@ -7350,7 +7110,7 @@ print_r(json_decode((string) $body));</code></pre></div>
 
 <span id="example-responses-GETapi-v1-agences--id-">
             <blockquote>
-            <p>Example response (200):</p>
+            <p>Example response (404):</p>
         </blockquote>
                 <details class="annotation">
             <summary style="cursor: pointer;">
@@ -7363,6 +7123,7 @@ x-content-type-options: nosniff
 x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
+strict-transport-security: max-age=31536000; includeSubDomains
 x-ratelimit-limit: 60
 x-ratelimit-remaining: 48
 access-control-allow-origin: http://localhost:3000
@@ -7370,49 +7131,9 @@ access-control-allow-credentials: true
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;success&quot;: true,
-    &quot;message&quot;: &quot;Agence r&eacute;cup&eacute;r&eacute;e&quot;,
-    &quot;data&quot;: {
-        &quot;id&quot;: 1,
-        &quot;nom&quot;: &quot;Agence Immobili&egrave;re Dakar Plus&quot;,
-        &quot;slug&quot;: &quot;agence-immobiliere-dakar-plus-69c7dd154f7ee&quot;,
-        &quot;description&quot;: &quot;Votre partenaire immobilier de confiance &agrave; Dakar depuis 2010.&quot;,
-        &quot;logo&quot;: null,
-        &quot;contact&quot;: {
-            &quot;telephone&quot;: &quot;+221338201234&quot;,
-            &quot;whatsapp&quot;: &quot;+221778201234&quot;,
-            &quot;email&quot;: &quot;contact@dakarplus.sn&quot;,
-            &quot;site_web&quot;: &quot;https://dakarplus.sn&quot;
-        },
-        &quot;localisation&quot;: {
-            &quot;adresse&quot;: &quot;Rue 10, Almadies&quot;,
-            &quot;ville&quot;: &quot;Dakar&quot;,
-            &quot;quartier&quot;: &quot;Almadies&quot;,
-            &quot;latitude&quot;: null,
-            &quot;longitude&quot;: null
-        },
-        &quot;abonnement&quot;: &quot;pro&quot;,
-        &quot;abonnement_expire_le&quot;: &quot;28/04/2026&quot;,
-        &quot;note_moyenne&quot;: &quot;5.00&quot;,
-        &quot;nb_avis&quot;: 1,
-        &quot;nb_annonces&quot;: 0,
-        &quot;verifie&quot;: false,
-        &quot;actif&quot;: true,
-        &quot;avis&quot;: [
-            {
-                &quot;id&quot;: 1,
-                &quot;note&quot;: 5,
-                &quot;commentaire&quot;: &quot;Excellente agence, tr&egrave;s professionnelle et r&eacute;active !&quot;,
-                &quot;user&quot;: {
-                    &quot;id&quot;: 2,
-                    &quot;nom&quot;: &quot;Fatou Ndiaye&quot;,
-                    &quot;avatar&quot;: null
-                },
-                &quot;created_at&quot;: &quot;28/03/2026&quot;
-            }
-        ],
-        &quot;created_at&quot;: &quot;28/03/2026&quot;
-    }
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;Agence introuvable&quot;,
+    &quot;errors&quot;: null
 }</code>
  </pre>
     </span>
@@ -7507,10 +7228,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="id"                data-endpoint="GETapi-v1-agences--id-"
-               value="1"
+               value="16"
                data-component="url">
     <br>
-<p>The ID of the agence. Example: <code>1</code></p>
+<p>The ID of the agence. Example: <code>16</code></p>
             </div>
                     </form>
 
@@ -7528,7 +7249,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/agences/1/annonces" \
+    --get "http://141.94.94.69/api/v1/agences/16/annonces" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -7536,7 +7257,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/agences/1/annonces"
+    "http://141.94.94.69/api/v1/agences/16/annonces"
 );
 
 const headers = {
@@ -7554,7 +7275,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/agences/1/annonces';
+$url = 'http://141.94.94.69/api/v1/agences/16/annonces';
 $response = $client-&gt;get(
     $url,
     [
@@ -7572,7 +7293,7 @@ print_r(json_decode((string) $body));</code></pre></div>
 
 <span id="example-responses-GETapi-v1-agences--id--annonces">
             <blockquote>
-            <p>Example response (200):</p>
+            <p>Example response (404):</p>
         </blockquote>
                 <details class="annotation">
             <summary style="cursor: pointer;">
@@ -7585,6 +7306,7 @@ x-content-type-options: nosniff
 x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
+strict-transport-security: max-age=31536000; includeSubDomains
 x-ratelimit-limit: 60
 x-ratelimit-remaining: 47
 access-control-allow-origin: http://localhost:3000
@@ -7592,16 +7314,9 @@ access-control-allow-credentials: true
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;success&quot;: true,
-    &quot;message&quot;: &quot;Annonces de l&#039;agence r&eacute;cup&eacute;r&eacute;es&quot;,
-    &quot;data&quot;: [],
-    &quot;pagination&quot;: {
-        &quot;total&quot;: 0,
-        &quot;per_page&quot;: 15,
-        &quot;current_page&quot;: 1,
-        &quot;last_page&quot;: 1,
-        &quot;has_more&quot;: false
-    }
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;Agence introuvable&quot;,
+    &quot;errors&quot;: null
 }</code>
  </pre>
     </span>
@@ -7696,10 +7411,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="id"                data-endpoint="GETapi-v1-agences--id--annonces"
-               value="1"
+               value="16"
                data-component="url">
     <br>
-<p>The ID of the agence. Example: <code>1</code></p>
+<p>The ID of the agence. Example: <code>16</code></p>
             </div>
                     </form>
 
@@ -7717,7 +7432,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/agences/1/avis" \
+    --get "http://141.94.94.69/api/v1/agences/16/avis" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -7725,7 +7440,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/agences/1/avis"
+    "http://141.94.94.69/api/v1/agences/16/avis"
 );
 
 const headers = {
@@ -7743,7 +7458,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/agences/1/avis';
+$url = 'http://141.94.94.69/api/v1/agences/16/avis';
 $response = $client-&gt;get(
     $url,
     [
@@ -7761,7 +7476,7 @@ print_r(json_decode((string) $body));</code></pre></div>
 
 <span id="example-responses-GETapi-v1-agences--id--avis">
             <blockquote>
-            <p>Example response (200):</p>
+            <p>Example response (404):</p>
         </blockquote>
                 <details class="annotation">
             <summary style="cursor: pointer;">
@@ -7774,6 +7489,7 @@ x-content-type-options: nosniff
 x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
+strict-transport-security: max-age=31536000; includeSubDomains
 x-ratelimit-limit: 60
 x-ratelimit-remaining: 46
 access-control-allow-origin: http://localhost:3000
@@ -7781,28 +7497,9 @@ access-control-allow-credentials: true
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;success&quot;: true,
-    &quot;message&quot;: &quot;Avis r&eacute;cup&eacute;r&eacute;s&quot;,
-    &quot;data&quot;: [
-        {
-            &quot;id&quot;: 1,
-            &quot;note&quot;: 5,
-            &quot;commentaire&quot;: &quot;Excellente agence, tr&egrave;s professionnelle et r&eacute;active !&quot;,
-            &quot;user&quot;: {
-                &quot;id&quot;: 2,
-                &quot;nom&quot;: &quot;Fatou Ndiaye&quot;,
-                &quot;avatar&quot;: null
-            },
-            &quot;created_at&quot;: &quot;28/03/2026&quot;
-        }
-    ],
-    &quot;pagination&quot;: {
-        &quot;total&quot;: 1,
-        &quot;per_page&quot;: 10,
-        &quot;current_page&quot;: 1,
-        &quot;last_page&quot;: 1,
-        &quot;has_more&quot;: false
-    }
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;Agence introuvable&quot;,
+    &quot;errors&quot;: null
 }</code>
  </pre>
     </span>
@@ -7897,10 +7594,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="id"                data-endpoint="GETapi-v1-agences--id--avis"
-               value="1"
+               value="16"
                data-component="url">
     <br>
-<p>The ID of the agence. Example: <code>1</code></p>
+<p>The ID of the agence. Example: <code>16</code></p>
             </div>
                     </form>
 
@@ -7918,7 +7615,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/avis/architecto" \
+    --get "http://141.94.94.69/api/v1/avis/architecto" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -7926,7 +7623,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/avis/architecto"
+    "http://141.94.94.69/api/v1/avis/architecto"
 );
 
 const headers = {
@@ -7944,7 +7641,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/avis/architecto';
+$url = 'http://141.94.94.69/api/v1/avis/architecto';
 $response = $client-&gt;get(
     $url,
     [
@@ -7975,6 +7672,7 @@ x-content-type-options: nosniff
 x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
+strict-transport-security: max-age=31536000; includeSubDomains
 x-ratelimit-limit: 60
 x-ratelimit-remaining: 45
 access-control-allow-origin: http://localhost:3000
@@ -8098,7 +7796,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/blog/articles" \
+    --get "http://141.94.94.69/api/v1/blog/articles" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -8106,7 +7804,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/blog/articles"
+    "http://141.94.94.69/api/v1/blog/articles"
 );
 
 const headers = {
@@ -8124,7 +7822,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/blog/articles';
+$url = 'http://141.94.94.69/api/v1/blog/articles';
 $response = $client-&gt;get(
     $url,
     [
@@ -8155,6 +7853,7 @@ x-content-type-options: nosniff
 x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
+strict-transport-security: max-age=31536000; includeSubDomains
 x-ratelimit-limit: 60
 x-ratelimit-remaining: 44
 access-control-allow-origin: http://localhost:3000
@@ -8164,59 +7863,9 @@ access-control-allow-credentials: true
 <code class="language-json" style="max-height: 300px;">{
     &quot;success&quot;: true,
     &quot;message&quot;: &quot;Articles r&eacute;cup&eacute;r&eacute;s&quot;,
-    &quot;data&quot;: [
-        {
-            &quot;id&quot;: 1,
-            &quot;user_id&quot;: 4,
-            &quot;categorie_id&quot;: 1,
-            &quot;titre&quot;: &quot;Comment trouver un logement &agrave; Dakar en 2025 - Guide mis &agrave; jour&quot;,
-            &quot;slug&quot;: &quot;comment-trouver-un-logement-a-dakar-en-2025-69c7e952239ac&quot;,
-            &quot;extrait&quot;: &quot;D&eacute;couvrez nos meilleurs conseils pour trouver rapidement un logement &agrave; Dakar.&quot;,
-            &quot;contenu&quot;: &quot;Trouver un logement &agrave; Dakar peut sembler difficile, mais avec les bonnes ressources...&quot;,
-            &quot;image_couverture&quot;: null,
-            &quot;meta_titre&quot;: &quot;Trouver un logement &agrave; Dakar - Guide complet 2025&quot;,
-            &quot;meta_description&quot;: &quot;Tous nos conseils pour trouver un logement &agrave; Dakar rapidement et en s&eacute;curit&eacute;.&quot;,
-            &quot;mots_cles&quot;: &quot;logement dakar, appartement dakar, location dakar&quot;,
-            &quot;statut&quot;: &quot;publie&quot;,
-            &quot;publie_le&quot;: &quot;2026-03-28T14:44:34.000000Z&quot;,
-            &quot;nb_vues&quot;: 0,
-            &quot;created_at&quot;: &quot;2026-03-28T14:44:34.000000Z&quot;,
-            &quot;updated_at&quot;: &quot;2026-03-28T14:47:28.000000Z&quot;,
-            &quot;deleted_at&quot;: null,
-            &quot;auteur&quot;: {
-                &quot;id&quot;: 4,
-                &quot;nom&quot;: &quot;Admin&quot;,
-                &quot;prenom&quot;: &quot;Louwass&quot;,
-                &quot;email&quot;: &quot;dixondidier17@gmail.com&quot;,
-                &quot;telephone&quot;: &quot;+221773812311&quot;,
-                &quot;role&quot;: &quot;admin&quot;,
-                &quot;avatar&quot;: null,
-                &quot;whatsapp&quot;: &quot;+221773812311&quot;,
-                &quot;telephone_verifie&quot;: true,
-                &quot;email_verifie&quot;: false,
-                &quot;actif&quot;: true,
-                &quot;kyc_verifie&quot;: false,
-                &quot;kyc_verifie_le&quot;: null,
-                &quot;score_fiabilite&quot;: 0,
-                &quot;preferences_notifications&quot;: null,
-                &quot;email_verified_at&quot;: null,
-                &quot;created_at&quot;: &quot;2026-03-28T13:18:26.000000Z&quot;,
-                &quot;updated_at&quot;: &quot;2026-03-29T14:07:10.000000Z&quot;,
-                &quot;deleted_at&quot;: null
-            },
-            &quot;categorie&quot;: {
-                &quot;id&quot;: 1,
-                &quot;nom&quot;: &quot;Conseils locataires&quot;,
-                &quot;slug&quot;: &quot;conseils-locataires&quot;,
-                &quot;description&quot;: &quot;Tous les conseils pour trouver votre logement &agrave; Dakar&quot;,
-                &quot;actif&quot;: true,
-                &quot;created_at&quot;: &quot;2026-03-28T14:43:59.000000Z&quot;,
-                &quot;updated_at&quot;: &quot;2026-03-28T14:43:59.000000Z&quot;
-            }
-        }
-    ],
+    &quot;data&quot;: [],
     &quot;pagination&quot;: {
-        &quot;total&quot;: 1,
+        &quot;total&quot;: 0,
         &quot;per_page&quot;: 10,
         &quot;current_page&quot;: 1,
         &quot;last_page&quot;: 1,
@@ -8324,7 +7973,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/blog/articles/architecto" \
+    --get "http://141.94.94.69/api/v1/blog/articles/architecto" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -8332,7 +7981,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/blog/articles/architecto"
+    "http://141.94.94.69/api/v1/blog/articles/architecto"
 );
 
 const headers = {
@@ -8350,7 +7999,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/blog/articles/architecto';
+$url = 'http://141.94.94.69/api/v1/blog/articles/architecto';
 $response = $client-&gt;get(
     $url,
     [
@@ -8381,6 +8030,7 @@ x-content-type-options: nosniff
 x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
+strict-transport-security: max-age=31536000; includeSubDomains
 x-ratelimit-limit: 60
 x-ratelimit-remaining: 43
 access-control-allow-origin: http://localhost:3000
@@ -8506,7 +8156,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/blog/categories" \
+    --get "http://141.94.94.69/api/v1/blog/categories" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -8514,7 +8164,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/blog/categories"
+    "http://141.94.94.69/api/v1/blog/categories"
 );
 
 const headers = {
@@ -8532,7 +8182,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/blog/categories';
+$url = 'http://141.94.94.69/api/v1/blog/categories';
 $response = $client-&gt;get(
     $url,
     [
@@ -8563,6 +8213,7 @@ x-content-type-options: nosniff
 x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
+strict-transport-security: max-age=31536000; includeSubDomains
 x-ratelimit-limit: 60
 x-ratelimit-remaining: 42
 access-control-allow-origin: http://localhost:3000
@@ -8572,15 +8223,7 @@ access-control-allow-credentials: true
 <code class="language-json" style="max-height: 300px;">{
     &quot;success&quot;: true,
     &quot;message&quot;: &quot;Cat&eacute;gories r&eacute;cup&eacute;r&eacute;es&quot;,
-    &quot;data&quot;: [
-        {
-            &quot;id&quot;: 1,
-            &quot;nom&quot;: &quot;Conseils locataires&quot;,
-            &quot;slug&quot;: &quot;conseils-locataires&quot;,
-            &quot;description&quot;: &quot;Tous les conseils pour trouver votre logement &agrave; Dakar&quot;,
-            &quot;nb_articles&quot;: 1
-        }
-    ]
+    &quot;data&quot;: []
 }</code>
  </pre>
     </span>
@@ -8683,7 +8326,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/blog/categories/architecto/articles" \
+    --get "http://141.94.94.69/api/v1/blog/categories/architecto/articles" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -8691,7 +8334,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/blog/categories/architecto/articles"
+    "http://141.94.94.69/api/v1/blog/categories/architecto/articles"
 );
 
 const headers = {
@@ -8709,7 +8352,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/blog/categories/architecto/articles';
+$url = 'http://141.94.94.69/api/v1/blog/categories/architecto/articles';
 $response = $client-&gt;get(
     $url,
     [
@@ -8740,6 +8383,7 @@ x-content-type-options: nosniff
 x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
+strict-transport-security: max-age=31536000; includeSubDomains
 x-ratelimit-limit: 60
 x-ratelimit-remaining: 41
 access-control-allow-origin: http://localhost:3000
@@ -8865,7 +8509,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/legal" \
+    --get "http://141.94.94.69/api/v1/legal" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -8873,7 +8517,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/legal"
+    "http://141.94.94.69/api/v1/legal"
 );
 
 const headers = {
@@ -8891,7 +8535,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/legal';
+$url = 'http://141.94.94.69/api/v1/legal';
 $response = $client-&gt;get(
     $url,
     [
@@ -8922,6 +8566,7 @@ x-content-type-options: nosniff
 x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
+strict-transport-security: max-age=31536000; includeSubDomains
 x-ratelimit-limit: 60
 x-ratelimit-remaining: 40
 access-control-allow-origin: http://localhost:3000
@@ -8931,36 +8576,7 @@ access-control-allow-credentials: true
 <code class="language-json" style="max-height: 300px;">{
     &quot;success&quot;: true,
     &quot;message&quot;: &quot;Pages l&eacute;gales r&eacute;cup&eacute;r&eacute;es&quot;,
-    &quot;data&quot;: [
-        {
-            &quot;id&quot;: 1,
-            &quot;type&quot;: &quot;cgu&quot;,
-            &quot;titre&quot;: &quot;Conditions G&eacute;n&eacute;rales d&#039;Utilisation&quot;,
-            &quot;version&quot;: &quot;1.1&quot;,
-            &quot;mise_a_jour_le&quot;: &quot;28/03/2026&quot;
-        },
-        {
-            &quot;id&quot;: 2,
-            &quot;type&quot;: &quot;confidentialite&quot;,
-            &quot;titre&quot;: &quot;Politique de Confidentialit&eacute;&quot;,
-            &quot;version&quot;: &quot;1.0&quot;,
-            &quot;mise_a_jour_le&quot;: &quot;28/03/2026&quot;
-        },
-        {
-            &quot;id&quot;: 3,
-            &quot;type&quot;: &quot;mentions_legales&quot;,
-            &quot;titre&quot;: &quot;Mentions L&eacute;gales&quot;,
-            &quot;version&quot;: &quot;1.0&quot;,
-            &quot;mise_a_jour_le&quot;: &quot;28/03/2026&quot;
-        },
-        {
-            &quot;id&quot;: 4,
-            &quot;type&quot;: &quot;a_propos&quot;,
-            &quot;titre&quot;: &quot;&Agrave; propos de Louwass&quot;,
-            &quot;version&quot;: &quot;1.0&quot;,
-            &quot;mise_a_jour_le&quot;: &quot;28/03/2026&quot;
-        }
-    ]
+    &quot;data&quot;: []
 }</code>
  </pre>
     </span>
@@ -9063,7 +8679,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/legal/architecto" \
+    --get "http://141.94.94.69/api/v1/legal/architecto" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -9071,7 +8687,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/legal/architecto"
+    "http://141.94.94.69/api/v1/legal/architecto"
 );
 
 const headers = {
@@ -9089,7 +8705,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/legal/architecto';
+$url = 'http://141.94.94.69/api/v1/legal/architecto';
 $response = $client-&gt;get(
     $url,
     [
@@ -9120,6 +8736,7 @@ x-content-type-options: nosniff
 x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
+strict-transport-security: max-age=31536000; includeSubDomains
 x-ratelimit-limit: 60
 x-ratelimit-remaining: 39
 access-control-allow-origin: http://localhost:3000
@@ -9245,7 +8862,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/geo/annonces" \
+    --get "http://141.94.94.69/api/v1/geo/annonces" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -9253,7 +8870,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"lat\": -89,
     \"lng\": -179,
     \"rayon\": 7,
-    \"transaction\": \"vente\",
+    \"transaction\": \"location\",
     \"type\": \"bureau\",
     \"prix_max\": 12
 }"
@@ -9262,7 +8879,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/geo/annonces"
+    "http://141.94.94.69/api/v1/geo/annonces"
 );
 
 const headers = {
@@ -9275,7 +8892,7 @@ let body = {
     "lat": -89,
     "lng": -179,
     "rayon": 7,
-    "transaction": "vente",
+    "transaction": "location",
     "type": "bureau",
     "prix_max": 12
 };
@@ -9289,7 +8906,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/geo/annonces';
+$url = 'http://141.94.94.69/api/v1/geo/annonces';
 $response = $client-&gt;get(
     $url,
     [
@@ -9302,7 +8919,7 @@ $response = $client-&gt;get(
             'lat' =&gt; -89,
             'lng' =&gt; -179,
             'rayon' =&gt; 7,
-            'transaction' =&gt; 'vente',
+            'transaction' =&gt; 'location',
             'type' =&gt; 'bureau',
             'prix_max' =&gt; 12,
         ],
@@ -9328,6 +8945,7 @@ x-content-type-options: nosniff
 x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
+strict-transport-security: max-age=31536000; includeSubDomains
 x-ratelimit-limit: 60
 x-ratelimit-remaining: 38
 access-control-allow-origin: http://localhost:3000
@@ -9482,10 +9100,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="transaction"                data-endpoint="GETapi-v1-geo-annonces"
-               value="vente"
+               value="location"
                data-component="body">
     <br>
-<p>Example: <code>vente</code></p>
+<p>Example: <code>location</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>location</code></li> <li><code>vente</code></li></ul>
         </div>
@@ -9531,7 +9149,7 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/geo/quartiers" \
+    --get "http://141.94.94.69/api/v1/geo/quartiers" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -9545,7 +9163,7 @@ Must be one of:
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/geo/quartiers"
+    "http://141.94.94.69/api/v1/geo/quartiers"
 );
 
 const headers = {
@@ -9569,7 +9187,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/geo/quartiers';
+$url = 'http://141.94.94.69/api/v1/geo/quartiers';
 $response = $client-&gt;get(
     $url,
     [
@@ -9605,6 +9223,7 @@ x-content-type-options: nosniff
 x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
+strict-transport-security: max-age=31536000; includeSubDomains
 x-ratelimit-limit: 60
 x-ratelimit-remaining: 37
 access-control-allow-origin: http://localhost:3000
@@ -9754,13 +9373,13 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/geo/carte" \
+    --get "http://141.94.94.69/api/v1/geo/carte" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"transaction\": \"location\",
-    \"type\": \"maison\",
+    \"transaction\": \"vente\",
+    \"type\": \"appartement\",
     \"prix_min\": 4326.41688,
     \"prix_max\": 4326.41688,
     \"lat_min\": 4326.41688,
@@ -9773,7 +9392,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/geo/carte"
+    "http://141.94.94.69/api/v1/geo/carte"
 );
 
 const headers = {
@@ -9783,8 +9402,8 @@ const headers = {
 };
 
 let body = {
-    "transaction": "location",
-    "type": "maison",
+    "transaction": "vente",
+    "type": "appartement",
     "prix_min": 4326.41688,
     "prix_max": 4326.41688,
     "lat_min": 4326.41688,
@@ -9802,7 +9421,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/geo/carte';
+$url = 'http://141.94.94.69/api/v1/geo/carte';
 $response = $client-&gt;get(
     $url,
     [
@@ -9812,8 +9431,8 @@ $response = $client-&gt;get(
             'Accept' =&gt; 'application/json',
         ],
         'json' =&gt; [
-            'transaction' =&gt; 'location',
-            'type' =&gt; 'maison',
+            'transaction' =&gt; 'vente',
+            'type' =&gt; 'appartement',
             'prix_min' =&gt; 4326.41688,
             'prix_max' =&gt; 4326.41688,
             'lat_min' =&gt; 4326.41688,
@@ -9843,6 +9462,7 @@ x-content-type-options: nosniff
 x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
+strict-transport-security: max-age=31536000; includeSubDomains
 x-ratelimit-limit: 60
 x-ratelimit-remaining: 36
 access-control-allow-origin: http://localhost:3000
@@ -9950,10 +9570,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="transaction"                data-endpoint="GETapi-v1-geo-carte"
-               value="location"
+               value="vente"
                data-component="body">
     <br>
-<p>Example: <code>location</code></p>
+<p>Example: <code>vente</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>location</code></li> <li><code>vente</code></li></ul>
         </div>
@@ -9964,10 +9584,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="type"                data-endpoint="GETapi-v1-geo-carte"
-               value="maison"
+               value="appartement"
                data-component="body">
     <br>
-<p>Example: <code>maison</code></p>
+<p>Example: <code>appartement</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>chambre</code></li> <li><code>appartement</code></li> <li><code>studio</code></li> <li><code>maison</code></li> <li><code>villa</code></li> <li><code>bureau</code></li> <li><code>terrain</code></li></ul>
         </div>
@@ -10059,7 +9679,7 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/recherche/global" \
+    --get "http://141.94.94.69/api/v1/recherche/global" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -10072,7 +9692,7 @@ Must be one of:
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/recherche/global"
+    "http://141.94.94.69/api/v1/recherche/global"
 );
 
 const headers = {
@@ -10095,7 +9715,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/recherche/global';
+$url = 'http://141.94.94.69/api/v1/recherche/global';
 $response = $client-&gt;get(
     $url,
     [
@@ -10130,6 +9750,7 @@ x-content-type-options: nosniff
 x-frame-options: DENY
 referrer-policy: strict-origin-when-cross-origin
 content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039;;
+strict-transport-security: max-age=31536000; includeSubDomains
 x-ratelimit-limit: 60
 x-ratelimit-remaining: 35
 access-control-allow-origin: http://localhost:3000
@@ -10270,16 +9891,16 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/annonces/2/photos" \
+    "http://141.94.94.69/api/v1/annonces/16/photos" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: multipart/form-data" \
     --header "Accept: application/json" \
-    --form "photos[]=@C:\Users\HP\AppData\Local\Temp\phpE48.tmp" </code></pre></div>
+    --form "photos[]=@/tmp/phpkhnbgpiqkg4gcUEcReJ" </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/annonces/2/photos"
+    "http://141.94.94.69/api/v1/annonces/16/photos"
 );
 
 const headers = {
@@ -10300,7 +9921,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/annonces/2/photos';
+$url = 'http://141.94.94.69/api/v1/annonces/16/photos';
 $response = $client-&gt;post(
     $url,
     [
@@ -10312,7 +9933,7 @@ $response = $client-&gt;post(
         'multipart' =&gt; [
             [
                 'name' =&gt; 'photos[]',
-                'contents' =&gt; fopen('C:\Users\HP\AppData\Local\Temp\phpE48.tmp', 'r')
+                'contents' =&gt; fopen('/tmp/phpkhnbgpiqkg4gcUEcReJ', 'r')
             ],
         ],
     ]
@@ -10415,10 +10036,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="id"                data-endpoint="POSTapi-v1-annonces--id--photos"
-               value="2"
+               value="16"
                data-component="url">
     <br>
-<p>The ID of the annonce. Example: <code>2</code></p>
+<p>The ID of the annonce. Example: <code>16</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
@@ -10451,7 +10072,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost:8000/api/v1/annonces/2/photos/architecto" \
+    "http://141.94.94.69/api/v1/annonces/16/photos/architecto" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -10459,7 +10080,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/annonces/2/photos/architecto"
+    "http://141.94.94.69/api/v1/annonces/16/photos/architecto"
 );
 
 const headers = {
@@ -10477,7 +10098,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/annonces/2/photos/architecto';
+$url = 'http://141.94.94.69/api/v1/annonces/16/photos/architecto';
 $response = $client-&gt;delete(
     $url,
     [
@@ -10586,10 +10207,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="id"                data-endpoint="DELETEapi-v1-annonces--id--photos--photo_id-"
-               value="2"
+               value="16"
                data-component="url">
     <br>
-<p>The ID of the annonce. Example: <code>2</code></p>
+<p>The ID of the annonce. Example: <code>16</code></p>
             </div>
                     <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>photo_id</code></b>&nbsp;&nbsp;
@@ -10619,7 +10240,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
-    "http://localhost:8000/api/v1/annonces/2/photos/architecto/principale" \
+    "http://141.94.94.69/api/v1/annonces/16/photos/architecto/principale" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -10627,7 +10248,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/annonces/2/photos/architecto/principale"
+    "http://141.94.94.69/api/v1/annonces/16/photos/architecto/principale"
 );
 
 const headers = {
@@ -10645,7 +10266,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/annonces/2/photos/architecto/principale';
+$url = 'http://141.94.94.69/api/v1/annonces/16/photos/architecto/principale';
 $response = $client-&gt;patch(
     $url,
     [
@@ -10754,10 +10375,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="id"                data-endpoint="PATCHapi-v1-annonces--id--photos--photo_id--principale"
-               value="2"
+               value="16"
                data-component="url">
     <br>
-<p>The ID of the annonce. Example: <code>2</code></p>
+<p>The ID of the annonce. Example: <code>16</code></p>
             </div>
                     <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>photo_id</code></b>&nbsp;&nbsp;
@@ -10787,7 +10408,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
-    "http://localhost:8000/api/v1/annonces/2/photos/reordonner" \
+    "http://141.94.94.69/api/v1/annonces/16/photos/reordonner" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -10801,7 +10422,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/annonces/2/photos/reordonner"
+    "http://141.94.94.69/api/v1/annonces/16/photos/reordonner"
 );
 
 const headers = {
@@ -10825,7 +10446,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/annonces/2/photos/reordonner';
+$url = 'http://141.94.94.69/api/v1/annonces/16/photos/reordonner';
 $response = $client-&gt;patch(
     $url,
     [
@@ -10939,10 +10560,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="id"                data-endpoint="PATCHapi-v1-annonces--id--photos-reordonner"
-               value="2"
+               value="16"
                data-component="url">
     <br>
-<p>The ID of the annonce. Example: <code>2</code></p>
+<p>The ID of the annonce. Example: <code>16</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
@@ -10975,7 +10596,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/favoris" \
+    --get "http://141.94.94.69/api/v1/favoris" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -10983,7 +10604,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/favoris"
+    "http://141.94.94.69/api/v1/favoris"
 );
 
 const headers = {
@@ -11001,7 +10622,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/favoris';
+$url = 'http://141.94.94.69/api/v1/favoris';
 $response = $client-&gt;get(
     $url,
     [
@@ -11135,7 +10756,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/favoris/architecto" \
+    "http://141.94.94.69/api/v1/favoris/architecto" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -11143,7 +10764,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/favoris/architecto"
+    "http://141.94.94.69/api/v1/favoris/architecto"
 );
 
 const headers = {
@@ -11161,7 +10782,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/favoris/architecto';
+$url = 'http://141.94.94.69/api/v1/favoris/architecto';
 $response = $client-&gt;post(
     $url,
     [
@@ -11291,7 +10912,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost:8000/api/v1/favoris/architecto" \
+    "http://141.94.94.69/api/v1/favoris/architecto" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -11299,7 +10920,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/favoris/architecto"
+    "http://141.94.94.69/api/v1/favoris/architecto"
 );
 
 const headers = {
@@ -11317,7 +10938,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/favoris/architecto';
+$url = 'http://141.94.94.69/api/v1/favoris/architecto';
 $response = $client-&gt;delete(
     $url,
     [
@@ -11447,7 +11068,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/favoris/check/architecto" \
+    --get "http://141.94.94.69/api/v1/favoris/check/architecto" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -11455,7 +11076,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/favoris/check/architecto"
+    "http://141.94.94.69/api/v1/favoris/check/architecto"
 );
 
 const headers = {
@@ -11473,7 +11094,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/favoris/check/architecto';
+$url = 'http://141.94.94.69/api/v1/favoris/check/architecto';
 $response = $client-&gt;get(
     $url,
     [
@@ -11620,14 +11241,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/visites" \
+    "http://141.94.94.69/api/v1/visites" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
     \"annonce_id\": \"architecto\",
     \"date_souhaitee\": \"2052-04-23\",
-    \"heure_souhaitee\": \"12:47\",
+    \"heure_souhaitee\": \"12:58\",
     \"message\": \"n\"
 }"
 </code></pre></div>
@@ -11635,7 +11256,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/visites"
+    "http://141.94.94.69/api/v1/visites"
 );
 
 const headers = {
@@ -11647,7 +11268,7 @@ const headers = {
 let body = {
     "annonce_id": "architecto",
     "date_souhaitee": "2052-04-23",
-    "heure_souhaitee": "12:47",
+    "heure_souhaitee": "12:58",
     "message": "n"
 };
 
@@ -11660,7 +11281,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/visites';
+$url = 'http://141.94.94.69/api/v1/visites';
 $response = $client-&gt;post(
     $url,
     [
@@ -11672,7 +11293,7 @@ $response = $client-&gt;post(
         'json' =&gt; [
             'annonce_id' =&gt; 'architecto',
             'date_souhaitee' =&gt; '2052-04-23',
-            'heure_souhaitee' =&gt; '12:47',
+            'heure_souhaitee' =&gt; '12:58',
             'message' =&gt; 'n',
         ],
     ]
@@ -11799,10 +11420,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="heure_souhaitee"                data-endpoint="POSTapi-v1-visites"
-               value="12:47"
+               value="12:58"
                data-component="body">
     <br>
-<p>Must be a valid date in the format <code>H:i</code>. Example: <code>12:47</code></p>
+<p>Must be a valid date in the format <code>H:i</code>. Example: <code>12:58</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>message</code></b>&nbsp;&nbsp;
@@ -11832,7 +11453,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/visites" \
+    --get "http://141.94.94.69/api/v1/visites" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -11840,7 +11461,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/visites"
+    "http://141.94.94.69/api/v1/visites"
 );
 
 const headers = {
@@ -11858,7 +11479,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/visites';
+$url = 'http://141.94.94.69/api/v1/visites';
 $response = $client-&gt;get(
     $url,
     [
@@ -11992,7 +11613,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/visites/recues" \
+    --get "http://141.94.94.69/api/v1/visites/recues" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -12000,7 +11621,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/visites/recues"
+    "http://141.94.94.69/api/v1/visites/recues"
 );
 
 const headers = {
@@ -12018,7 +11639,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/visites/recues';
+$url = 'http://141.94.94.69/api/v1/visites/recues';
 $response = $client-&gt;get(
     $url,
     [
@@ -12152,7 +11773,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
-    "http://localhost:8000/api/v1/visites/architecto/confirmer" \
+    "http://141.94.94.69/api/v1/visites/architecto/confirmer" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -12160,7 +11781,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/visites/architecto/confirmer"
+    "http://141.94.94.69/api/v1/visites/architecto/confirmer"
 );
 
 const headers = {
@@ -12178,7 +11799,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/visites/architecto/confirmer';
+$url = 'http://141.94.94.69/api/v1/visites/architecto/confirmer';
 $response = $client-&gt;patch(
     $url,
     [
@@ -12308,7 +11929,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
-    "http://localhost:8000/api/v1/visites/architecto/annuler" \
+    "http://141.94.94.69/api/v1/visites/architecto/annuler" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -12320,7 +11941,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/visites/architecto/annuler"
+    "http://141.94.94.69/api/v1/visites/architecto/annuler"
 );
 
 const headers = {
@@ -12342,7 +11963,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/visites/architecto/annuler';
+$url = 'http://141.94.94.69/api/v1/visites/architecto/annuler';
 $response = $client-&gt;patch(
     $url,
     [
@@ -12488,7 +12109,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
-    "http://localhost:8000/api/v1/visites/architecto/terminer" \
+    "http://141.94.94.69/api/v1/visites/architecto/terminer" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -12496,7 +12117,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/visites/architecto/terminer"
+    "http://141.94.94.69/api/v1/visites/architecto/terminer"
 );
 
 const headers = {
@@ -12514,7 +12135,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/visites/architecto/terminer';
+$url = 'http://141.94.94.69/api/v1/visites/architecto/terminer';
 $response = $client-&gt;patch(
     $url,
     [
@@ -12644,7 +12265,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/dashboard/locataire/stats" \
+    --get "http://141.94.94.69/api/v1/dashboard/locataire/stats" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -12652,7 +12273,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/dashboard/locataire/stats"
+    "http://141.94.94.69/api/v1/dashboard/locataire/stats"
 );
 
 const headers = {
@@ -12670,7 +12291,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/dashboard/locataire/stats';
+$url = 'http://141.94.94.69/api/v1/dashboard/locataire/stats';
 $response = $client-&gt;get(
     $url,
     [
@@ -12804,7 +12425,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/dashboard/locataire/favoris" \
+    --get "http://141.94.94.69/api/v1/dashboard/locataire/favoris" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -12812,7 +12433,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/dashboard/locataire/favoris"
+    "http://141.94.94.69/api/v1/dashboard/locataire/favoris"
 );
 
 const headers = {
@@ -12830,7 +12451,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/dashboard/locataire/favoris';
+$url = 'http://141.94.94.69/api/v1/dashboard/locataire/favoris';
 $response = $client-&gt;get(
     $url,
     [
@@ -12964,7 +12585,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/dashboard/locataire/visites" \
+    --get "http://141.94.94.69/api/v1/dashboard/locataire/visites" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -12972,7 +12593,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/dashboard/locataire/visites"
+    "http://141.94.94.69/api/v1/dashboard/locataire/visites"
 );
 
 const headers = {
@@ -12990,7 +12611,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/dashboard/locataire/visites';
+$url = 'http://141.94.94.69/api/v1/dashboard/locataire/visites';
 $response = $client-&gt;get(
     $url,
     [
@@ -13124,7 +12745,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost:8000/api/v1/dashboard/locataire/profil" \
+    "http://141.94.94.69/api/v1/dashboard/locataire/profil" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -13139,7 +12760,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/dashboard/locataire/profil"
+    "http://141.94.94.69/api/v1/dashboard/locataire/profil"
 );
 
 const headers = {
@@ -13164,7 +12785,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/dashboard/locataire/profil';
+$url = 'http://141.94.94.69/api/v1/dashboard/locataire/profil';
 $response = $client-&gt;put(
     $url,
     [
@@ -13336,7 +12957,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/dashboard/proprio/stats" \
+    --get "http://141.94.94.69/api/v1/dashboard/proprio/stats" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -13344,7 +12965,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/dashboard/proprio/stats"
+    "http://141.94.94.69/api/v1/dashboard/proprio/stats"
 );
 
 const headers = {
@@ -13362,7 +12983,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/dashboard/proprio/stats';
+$url = 'http://141.94.94.69/api/v1/dashboard/proprio/stats';
 $response = $client-&gt;get(
     $url,
     [
@@ -13496,7 +13117,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/dashboard/proprio/annonces" \
+    --get "http://141.94.94.69/api/v1/dashboard/proprio/annonces" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -13504,7 +13125,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/dashboard/proprio/annonces"
+    "http://141.94.94.69/api/v1/dashboard/proprio/annonces"
 );
 
 const headers = {
@@ -13522,7 +13143,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/dashboard/proprio/annonces';
+$url = 'http://141.94.94.69/api/v1/dashboard/proprio/annonces';
 $response = $client-&gt;get(
     $url,
     [
@@ -13656,7 +13277,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/dashboard/proprio/annonces/2/stats" \
+    --get "http://141.94.94.69/api/v1/dashboard/proprio/annonces/16/stats" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -13664,7 +13285,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/dashboard/proprio/annonces/2/stats"
+    "http://141.94.94.69/api/v1/dashboard/proprio/annonces/16/stats"
 );
 
 const headers = {
@@ -13682,7 +13303,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/dashboard/proprio/annonces/2/stats';
+$url = 'http://141.94.94.69/api/v1/dashboard/proprio/annonces/16/stats';
 $response = $client-&gt;get(
     $url,
     [
@@ -13808,10 +13429,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="id"                data-endpoint="GETapi-v1-dashboard-proprio-annonces--id--stats"
-               value="2"
+               value="16"
                data-component="url">
     <br>
-<p>The ID of the annonce. Example: <code>2</code></p>
+<p>The ID of the annonce. Example: <code>16</code></p>
             </div>
                     </form>
 
@@ -13829,7 +13450,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/dashboard/proprio/visites" \
+    --get "http://141.94.94.69/api/v1/dashboard/proprio/visites" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -13837,7 +13458,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/dashboard/proprio/visites"
+    "http://141.94.94.69/api/v1/dashboard/proprio/visites"
 );
 
 const headers = {
@@ -13855,7 +13476,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/dashboard/proprio/visites';
+$url = 'http://141.94.94.69/api/v1/dashboard/proprio/visites';
 $response = $client-&gt;get(
     $url,
     [
@@ -13989,7 +13610,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost:8000/api/v1/dashboard/proprio/profil" \
+    "http://141.94.94.69/api/v1/dashboard/proprio/profil" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: multipart/form-data" \
     --header "Accept: application/json" \
@@ -13997,12 +13618,12 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --form "prenom=n"\
     --form "telephone=architecto"\
     --form "whatsapp=architecto"\
-    --form "avatar=@C:\Users\HP\AppData\Local\Temp\php11C3.tmp" </code></pre></div>
+    --form "avatar=@/tmp/phplr296uemcsge1Bk1Uf3" </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/dashboard/proprio/profil"
+    "http://141.94.94.69/api/v1/dashboard/proprio/profil"
 );
 
 const headers = {
@@ -14027,7 +13648,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/dashboard/proprio/profil';
+$url = 'http://141.94.94.69/api/v1/dashboard/proprio/profil';
 $response = $client-&gt;put(
     $url,
     [
@@ -14055,7 +13676,7 @@ $response = $client-&gt;put(
             ],
             [
                 'name' =&gt; 'avatar',
-                'contents' =&gt; fopen('C:\Users\HP\AppData\Local\Temp\php11C3.tmp', 'r')
+                'contents' =&gt; fopen('/tmp/phplr296uemcsge1Bk1Uf3', 'r')
             ],
         ],
     ]
@@ -14209,7 +13830,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value=""
                data-component="body">
     <br>
-<p>Must be an image. Must not be greater than 2048 kilobytes. Example: <code>C:\Users\HP\AppData\Local\Temp\php11C3.tmp</code></p>
+<p>Must be an image. Must not be greater than 2048 kilobytes. Example: <code>/tmp/phplr296uemcsge1Bk1Uf3</code></p>
         </div>
         </form>
 
@@ -14227,7 +13848,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/dashboard/proprio/paiements" \
+    --get "http://141.94.94.69/api/v1/dashboard/proprio/paiements" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -14235,7 +13856,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/dashboard/proprio/paiements"
+    "http://141.94.94.69/api/v1/dashboard/proprio/paiements"
 );
 
 const headers = {
@@ -14253,7 +13874,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/dashboard/proprio/paiements';
+$url = 'http://141.94.94.69/api/v1/dashboard/proprio/paiements';
 $response = $client-&gt;get(
     $url,
     [
@@ -14387,7 +14008,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/messages/conversations" \
+    --get "http://141.94.94.69/api/v1/messages/conversations" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -14395,7 +14016,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/messages/conversations"
+    "http://141.94.94.69/api/v1/messages/conversations"
 );
 
 const headers = {
@@ -14413,7 +14034,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/messages/conversations';
+$url = 'http://141.94.94.69/api/v1/messages/conversations';
 $response = $client-&gt;get(
     $url,
     [
@@ -14547,7 +14168,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/messages/non-lus" \
+    --get "http://141.94.94.69/api/v1/messages/non-lus" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -14555,7 +14176,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/messages/non-lus"
+    "http://141.94.94.69/api/v1/messages/non-lus"
 );
 
 const headers = {
@@ -14573,7 +14194,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/messages/non-lus';
+$url = 'http://141.94.94.69/api/v1/messages/non-lus';
 $response = $client-&gt;get(
     $url,
     [
@@ -14707,7 +14328,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/messages/architecto" \
+    --get "http://141.94.94.69/api/v1/messages/architecto" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -14715,7 +14336,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/messages/architecto"
+    "http://141.94.94.69/api/v1/messages/architecto"
 );
 
 const headers = {
@@ -14733,7 +14354,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/messages/architecto';
+$url = 'http://141.94.94.69/api/v1/messages/architecto';
 $response = $client-&gt;get(
     $url,
     [
@@ -14880,19 +14501,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/messages" \
+    "http://141.94.94.69/api/v1/messages" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: multipart/form-data" \
     --header "Accept: application/json" \
     --form "annonce_id=architecto"\
     --form "contenu=n"\
-    --form "type=texte"\
-    --form "fichier=@C:\Users\HP\AppData\Local\Temp\php1290.tmp" </code></pre></div>
+    --form "type=image"\
+    --form "fichier=@/tmp/phpdj5ksf45fvc7ddBknTy" </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/messages"
+    "http://141.94.94.69/api/v1/messages"
 );
 
 const headers = {
@@ -14904,7 +14525,7 @@ const headers = {
 const body = new FormData();
 body.append('annonce_id', 'architecto');
 body.append('contenu', 'n');
-body.append('type', 'texte');
+body.append('type', 'image');
 body.append('fichier', document.querySelector('input[name="fichier"]').files[0]);
 
 fetch(url, {
@@ -14916,7 +14537,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/messages';
+$url = 'http://141.94.94.69/api/v1/messages';
 $response = $client-&gt;post(
     $url,
     [
@@ -14936,11 +14557,11 @@ $response = $client-&gt;post(
             ],
             [
                 'name' =&gt; 'type',
-                'contents' =&gt; 'texte'
+                'contents' =&gt; 'image'
             ],
             [
                 'name' =&gt; 'fichier',
-                'contents' =&gt; fopen('C:\Users\HP\AppData\Local\Temp\php1290.tmp', 'r')
+                'contents' =&gt; fopen('/tmp/phpdj5ksf45fvc7ddBknTy', 'r')
             ],
         ],
     ]
@@ -15070,7 +14691,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value=""
                data-component="body">
     <br>
-<p>This field is required when <code>contenu</code> is not present. Must be a file. Must not be greater than 5120 kilobytes. Example: <code>C:\Users\HP\AppData\Local\Temp\php1290.tmp</code></p>
+<p>This field is required when <code>contenu</code> is not present. Must be a file. Must not be greater than 5120 kilobytes. Example: <code>/tmp/phpdj5ksf45fvc7ddBknTy</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>type</code></b>&nbsp;&nbsp;
@@ -15079,10 +14700,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="type"                data-endpoint="POSTapi-v1-messages"
-               value="texte"
+               value="image"
                data-component="body">
     <br>
-<p>Example: <code>texte</code></p>
+<p>Example: <code>image</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>texte</code></li> <li><code>image</code></li> <li><code>document</code></li></ul>
         </div>
@@ -15102,7 +14723,7 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost:8000/api/v1/messages/architecto" \
+    "http://141.94.94.69/api/v1/messages/architecto" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -15110,7 +14731,7 @@ Must be one of:
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/messages/architecto"
+    "http://141.94.94.69/api/v1/messages/architecto"
 );
 
 const headers = {
@@ -15128,7 +14749,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/messages/architecto';
+$url = 'http://141.94.94.69/api/v1/messages/architecto';
 $response = $client-&gt;delete(
     $url,
     [
@@ -15258,7 +14879,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
-    "http://localhost:8000/api/v1/messages/architecto/lu" \
+    "http://141.94.94.69/api/v1/messages/architecto/lu" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -15266,7 +14887,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/messages/architecto/lu"
+    "http://141.94.94.69/api/v1/messages/architecto/lu"
 );
 
 const headers = {
@@ -15284,7 +14905,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/messages/architecto/lu';
+$url = 'http://141.94.94.69/api/v1/messages/architecto/lu';
 $response = $client-&gt;patch(
     $url,
     [
@@ -15414,7 +15035,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/recherche/alertes" \
+    "http://141.94.94.69/api/v1/recherche/alertes" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -15422,8 +15043,8 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"nom\": \"b\",
     \"ville\": \"architecto\",
     \"quartier\": \"architecto\",
-    \"type\": \"terrain\",
-    \"transaction\": \"location\",
+    \"type\": \"bureau\",
+    \"transaction\": \"vente\",
     \"prix_min\": 39,
     \"prix_max\": 84,
     \"chambres_min\": 12,
@@ -15434,7 +15055,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/recherche/alertes"
+    "http://141.94.94.69/api/v1/recherche/alertes"
 );
 
 const headers = {
@@ -15447,8 +15068,8 @@ let body = {
     "nom": "b",
     "ville": "architecto",
     "quartier": "architecto",
-    "type": "terrain",
-    "transaction": "location",
+    "type": "bureau",
+    "transaction": "vente",
     "prix_min": 39,
     "prix_max": 84,
     "chambres_min": 12,
@@ -15464,7 +15085,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/recherche/alertes';
+$url = 'http://141.94.94.69/api/v1/recherche/alertes';
 $response = $client-&gt;post(
     $url,
     [
@@ -15477,8 +15098,8 @@ $response = $client-&gt;post(
             'nom' =&gt; 'b',
             'ville' =&gt; 'architecto',
             'quartier' =&gt; 'architecto',
-            'type' =&gt; 'terrain',
-            'transaction' =&gt; 'location',
+            'type' =&gt; 'bureau',
+            'transaction' =&gt; 'vente',
             'prix_min' =&gt; 39,
             'prix_max' =&gt; 84,
             'chambres_min' =&gt; 12,
@@ -15620,10 +15241,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="type"                data-endpoint="POSTapi-v1-recherche-alertes"
-               value="terrain"
+               value="bureau"
                data-component="body">
     <br>
-<p>Example: <code>terrain</code></p>
+<p>Example: <code>bureau</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>chambre</code></li> <li><code>appartement</code></li> <li><code>studio</code></li> <li><code>maison</code></li> <li><code>villa</code></li> <li><code>bureau</code></li> <li><code>terrain</code></li></ul>
         </div>
@@ -15634,10 +15255,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="transaction"                data-endpoint="POSTapi-v1-recherche-alertes"
-               value="location"
+               value="vente"
                data-component="body">
     <br>
-<p>Example: <code>location</code></p>
+<p>Example: <code>vente</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>location</code></li> <li><code>vente</code></li></ul>
         </div>
@@ -15705,7 +15326,7 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/recherche/alertes" \
+    --get "http://141.94.94.69/api/v1/recherche/alertes" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -15713,7 +15334,7 @@ Must be one of:
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/recherche/alertes"
+    "http://141.94.94.69/api/v1/recherche/alertes"
 );
 
 const headers = {
@@ -15731,7 +15352,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/recherche/alertes';
+$url = 'http://141.94.94.69/api/v1/recherche/alertes';
 $response = $client-&gt;get(
     $url,
     [
@@ -15865,7 +15486,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost:8000/api/v1/recherche/alertes/architecto" \
+    "http://141.94.94.69/api/v1/recherche/alertes/architecto" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -15873,7 +15494,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/recherche/alertes/architecto"
+    "http://141.94.94.69/api/v1/recherche/alertes/architecto"
 );
 
 const headers = {
@@ -15891,7 +15512,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/recherche/alertes/architecto';
+$url = 'http://141.94.94.69/api/v1/recherche/alertes/architecto';
 $response = $client-&gt;delete(
     $url,
     [
@@ -16021,7 +15642,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/notifications" \
+    --get "http://141.94.94.69/api/v1/notifications" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -16029,7 +15650,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/notifications"
+    "http://141.94.94.69/api/v1/notifications"
 );
 
 const headers = {
@@ -16047,7 +15668,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/notifications';
+$url = 'http://141.94.94.69/api/v1/notifications';
 $response = $client-&gt;get(
     $url,
     [
@@ -16181,7 +15802,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/notifications/compteur" \
+    --get "http://141.94.94.69/api/v1/notifications/compteur" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -16189,7 +15810,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/notifications/compteur"
+    "http://141.94.94.69/api/v1/notifications/compteur"
 );
 
 const headers = {
@@ -16207,7 +15828,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/notifications/compteur';
+$url = 'http://141.94.94.69/api/v1/notifications/compteur';
 $response = $client-&gt;get(
     $url,
     [
@@ -16341,7 +15962,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
-    "http://localhost:8000/api/v1/notifications/architecto/lu" \
+    "http://141.94.94.69/api/v1/notifications/architecto/lu" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -16349,7 +15970,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/notifications/architecto/lu"
+    "http://141.94.94.69/api/v1/notifications/architecto/lu"
 );
 
 const headers = {
@@ -16367,7 +15988,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/notifications/architecto/lu';
+$url = 'http://141.94.94.69/api/v1/notifications/architecto/lu';
 $response = $client-&gt;patch(
     $url,
     [
@@ -16497,7 +16118,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
-    "http://localhost:8000/api/v1/notifications/tout-lire" \
+    "http://141.94.94.69/api/v1/notifications/tout-lire" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -16505,7 +16126,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/notifications/tout-lire"
+    "http://141.94.94.69/api/v1/notifications/tout-lire"
 );
 
 const headers = {
@@ -16523,7 +16144,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/notifications/tout-lire';
+$url = 'http://141.94.94.69/api/v1/notifications/tout-lire';
 $response = $client-&gt;patch(
     $url,
     [
@@ -16640,7 +16261,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost:8000/api/v1/notifications/architecto" \
+    "http://141.94.94.69/api/v1/notifications/architecto" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -16648,7 +16269,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/notifications/architecto"
+    "http://141.94.94.69/api/v1/notifications/architecto"
 );
 
 const headers = {
@@ -16666,7 +16287,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/notifications/architecto';
+$url = 'http://141.94.94.69/api/v1/notifications/architecto';
 $response = $client-&gt;delete(
     $url,
     [
@@ -16796,7 +16417,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost:8000/api/v1/notifications/tout-supprimer" \
+    "http://141.94.94.69/api/v1/notifications/tout-supprimer" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -16804,7 +16425,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/notifications/tout-supprimer"
+    "http://141.94.94.69/api/v1/notifications/tout-supprimer"
 );
 
 const headers = {
@@ -16822,7 +16443,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/notifications/tout-supprimer';
+$url = 'http://141.94.94.69/api/v1/notifications/tout-supprimer';
 $response = $client-&gt;delete(
     $url,
     [
@@ -16939,23 +16560,23 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/notifications/preferences" \
+    "http://141.94.94.69/api/v1/notifications/preferences" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"nouvelle_visite\": true,
+    \"nouvelle_visite\": false,
     \"visite_confirmee\": false,
     \"nouveau_message\": false,
     \"nouvelle_annonce\": false,
-    \"annonce_validee\": false
+    \"annonce_validee\": true
 }"
 </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/notifications/preferences"
+    "http://141.94.94.69/api/v1/notifications/preferences"
 );
 
 const headers = {
@@ -16965,11 +16586,11 @@ const headers = {
 };
 
 let body = {
-    "nouvelle_visite": true,
+    "nouvelle_visite": false,
     "visite_confirmee": false,
     "nouveau_message": false,
     "nouvelle_annonce": false,
-    "annonce_validee": false
+    "annonce_validee": true
 };
 
 fetch(url, {
@@ -16981,7 +16602,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/notifications/preferences';
+$url = 'http://141.94.94.69/api/v1/notifications/preferences';
 $response = $client-&gt;post(
     $url,
     [
@@ -16991,11 +16612,11 @@ $response = $client-&gt;post(
             'Accept' =&gt; 'application/json',
         ],
         'json' =&gt; [
-            'nouvelle_visite' =&gt; true,
+            'nouvelle_visite' =&gt; false,
             'visite_confirmee' =&gt; false,
             'nouveau_message' =&gt; false,
             'nouvelle_annonce' =&gt; false,
-            'annonce_validee' =&gt; false,
+            'annonce_validee' =&gt; true,
         ],
     ]
 );
@@ -17110,7 +16731,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>true</code></p>
+<p>Example: <code>false</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>visite_confirmee</code></b>&nbsp;&nbsp;
@@ -17198,7 +16819,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>false</code></p>
+<p>Example: <code>true</code></p>
         </div>
         </form>
 
@@ -17216,7 +16837,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost:8000/api/v1/agences/1" \
+    "http://141.94.94.69/api/v1/agences/16" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -17236,7 +16857,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/agences/1"
+    "http://141.94.94.69/api/v1/agences/16"
 );
 
 const headers = {
@@ -17266,7 +16887,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/agences/1';
+$url = 'http://141.94.94.69/api/v1/agences/16';
 $response = $client-&gt;put(
     $url,
     [
@@ -17386,10 +17007,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="id"                data-endpoint="PUTapi-v1-agences--id-"
-               value="1"
+               value="16"
                data-component="url">
     <br>
-<p>The ID of the agence. Example: <code>1</code></p>
+<p>The ID of the agence. Example: <code>16</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
@@ -17516,16 +17137,16 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/agences/1/logo" \
+    "http://141.94.94.69/api/v1/agences/16/logo" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: multipart/form-data" \
     --header "Accept: application/json" \
-    --form "logo=@C:\Users\HP\AppData\Local\Temp\php1494.tmp" </code></pre></div>
+    --form "logo=@/tmp/phpacmfkhr8od0p7iKeTJJ" </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/agences/1/logo"
+    "http://141.94.94.69/api/v1/agences/16/logo"
 );
 
 const headers = {
@@ -17546,7 +17167,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/agences/1/logo';
+$url = 'http://141.94.94.69/api/v1/agences/16/logo';
 $response = $client-&gt;post(
     $url,
     [
@@ -17558,7 +17179,7 @@ $response = $client-&gt;post(
         'multipart' =&gt; [
             [
                 'name' =&gt; 'logo',
-                'contents' =&gt; fopen('C:\Users\HP\AppData\Local\Temp\php1494.tmp', 'r')
+                'contents' =&gt; fopen('/tmp/phpacmfkhr8od0p7iKeTJJ', 'r')
             ],
         ],
     ]
@@ -17661,10 +17282,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="id"                data-endpoint="POSTapi-v1-agences--id--logo"
-               value="1"
+               value="16"
                data-component="url">
     <br>
-<p>The ID of the agence. Example: <code>1</code></p>
+<p>The ID of the agence. Example: <code>16</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
@@ -17677,7 +17298,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value=""
                data-component="body">
     <br>
-<p>Must be an image. Must not be greater than 2048 kilobytes. Example: <code>C:\Users\HP\AppData\Local\Temp\php1494.tmp</code></p>
+<p>Must be an image. Must not be greater than 2048 kilobytes. Example: <code>/tmp/phpacmfkhr8od0p7iKeTJJ</code></p>
         </div>
         </form>
 
@@ -17695,7 +17316,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/agences/1/avis" \
+    "http://141.94.94.69/api/v1/agences/16/avis" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -17708,7 +17329,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/agences/1/avis"
+    "http://141.94.94.69/api/v1/agences/16/avis"
 );
 
 const headers = {
@@ -17731,7 +17352,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/agences/1/avis';
+$url = 'http://141.94.94.69/api/v1/agences/16/avis';
 $response = $client-&gt;post(
     $url,
     [
@@ -17844,10 +17465,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="id"                data-endpoint="POSTapi-v1-agences--id--avis"
-               value="1"
+               value="16"
                data-component="url">
     <br>
-<p>The ID of the agence. Example: <code>1</code></p>
+<p>The ID of the agence. Example: <code>16</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
@@ -17890,19 +17511,19 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/agences/1/abonnement" \
+    "http://141.94.94.69/api/v1/agences/16/abonnement" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"abonnement\": \"starter\"
+    \"abonnement\": \"premium\"
 }"
 </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/agences/1/abonnement"
+    "http://141.94.94.69/api/v1/agences/16/abonnement"
 );
 
 const headers = {
@@ -17912,7 +17533,7 @@ const headers = {
 };
 
 let body = {
-    "abonnement": "starter"
+    "abonnement": "premium"
 };
 
 fetch(url, {
@@ -17924,7 +17545,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/agences/1/abonnement';
+$url = 'http://141.94.94.69/api/v1/agences/16/abonnement';
 $response = $client-&gt;post(
     $url,
     [
@@ -17934,7 +17555,7 @@ $response = $client-&gt;post(
             'Accept' =&gt; 'application/json',
         ],
         'json' =&gt; [
-            'abonnement' =&gt; 'starter',
+            'abonnement' =&gt; 'premium',
         ],
     ]
 );
@@ -18036,10 +17657,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="id"                data-endpoint="POSTapi-v1-agences--id--abonnement"
-               value="1"
+               value="16"
                data-component="url">
     <br>
-<p>The ID of the agence. Example: <code>1</code></p>
+<p>The ID of the agence. Example: <code>16</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
@@ -18049,10 +17670,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="abonnement"                data-endpoint="POSTapi-v1-agences--id--abonnement"
-               value="starter"
+               value="premium"
                data-component="body">
     <br>
-<p>Example: <code>starter</code></p>
+<p>Example: <code>premium</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>starter</code></li> <li><code>pro</code></li> <li><code>premium</code></li></ul>
         </div>
@@ -18072,14 +17693,14 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/signalements" \
+    "http://141.94.94.69/api/v1/signalements" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
     \"type_cible\": \"utilisateur\",
     \"cible_id\": 16,
-    \"motif\": \"contenu_inapproprie\",
+    \"motif\": \"autre\",
     \"description\": \"Et animi quos velit et fugiat.\"
 }"
 </code></pre></div>
@@ -18087,7 +17708,7 @@ Must be one of:
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/signalements"
+    "http://141.94.94.69/api/v1/signalements"
 );
 
 const headers = {
@@ -18099,7 +17720,7 @@ const headers = {
 let body = {
     "type_cible": "utilisateur",
     "cible_id": 16,
-    "motif": "contenu_inapproprie",
+    "motif": "autre",
     "description": "Et animi quos velit et fugiat."
 };
 
@@ -18112,7 +17733,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/signalements';
+$url = 'http://141.94.94.69/api/v1/signalements';
 $response = $client-&gt;post(
     $url,
     [
@@ -18124,7 +17745,7 @@ $response = $client-&gt;post(
         'json' =&gt; [
             'type_cible' =&gt; 'utilisateur',
             'cible_id' =&gt; 16,
-            'motif' =&gt; 'contenu_inapproprie',
+            'motif' =&gt; 'autre',
             'description' =&gt; 'Et animi quos velit et fugiat.',
         ],
     ]
@@ -18253,10 +17874,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="motif"                data-endpoint="POSTapi-v1-signalements"
-               value="contenu_inapproprie"
+               value="autre"
                data-component="body">
     <br>
-<p>Example: <code>contenu_inapproprie</code></p>
+<p>Example: <code>autre</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>arnaque</code></li> <li><code>contenu_inapproprie</code></li> <li><code>doublon</code></li> <li><code>fausses_informations</code></li> <li><code>prix_incorrect</code></li> <li><code>photos_incorrectes</code></li> <li><code>autre</code></li></ul>
         </div>
@@ -18288,7 +17909,7 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/avis" \
+    "http://141.94.94.69/api/v1/avis" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -18305,7 +17926,7 @@ Must be one of:
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/avis"
+    "http://141.94.94.69/api/v1/avis"
 );
 
 const headers = {
@@ -18332,7 +17953,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/avis';
+$url = 'http://141.94.94.69/api/v1/avis';
 $response = $client-&gt;post(
     $url,
     [
@@ -18542,7 +18163,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/geo/geocode" \
+    "http://141.94.94.69/api/v1/geo/geocode" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -18554,7 +18175,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/geo/geocode"
+    "http://141.94.94.69/api/v1/geo/geocode"
 );
 
 const headers = {
@@ -18576,7 +18197,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/geo/geocode';
+$url = 'http://141.94.94.69/api/v1/geo/geocode';
 $response = $client-&gt;post(
     $url,
     [
@@ -18709,7 +18330,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/geo/reverse" \
+    "http://141.94.94.69/api/v1/geo/reverse" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -18722,7 +18343,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/geo/reverse"
+    "http://141.94.94.69/api/v1/geo/reverse"
 );
 
 const headers = {
@@ -18745,7 +18366,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/geo/reverse';
+$url = 'http://141.94.94.69/api/v1/geo/reverse';
 $response = $client-&gt;post(
     $url,
     [
@@ -18891,7 +18512,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost:8000/api/v1/auth/password" \
+    "http://141.94.94.69/api/v1/auth/password" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -18904,7 +18525,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/auth/password"
+    "http://141.94.94.69/api/v1/auth/password"
 );
 
 const headers = {
@@ -18927,7 +18548,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/auth/password';
+$url = 'http://141.94.94.69/api/v1/auth/password';
 $response = $client-&gt;put(
     $url,
     [
@@ -19073,7 +18694,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/auth/otp/envoyer" \
+    "http://141.94.94.69/api/v1/auth/otp/envoyer" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -19081,7 +18702,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/auth/otp/envoyer"
+    "http://141.94.94.69/api/v1/auth/otp/envoyer"
 );
 
 const headers = {
@@ -19099,7 +18720,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/auth/otp/envoyer';
+$url = 'http://141.94.94.69/api/v1/auth/otp/envoyer';
 $response = $client-&gt;post(
     $url,
     [
@@ -19216,7 +18837,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/auth/otp/verifier" \
+    "http://141.94.94.69/api/v1/auth/otp/verifier" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -19228,7 +18849,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/auth/otp/verifier"
+    "http://141.94.94.69/api/v1/auth/otp/verifier"
 );
 
 const headers = {
@@ -19250,7 +18871,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/auth/otp/verifier';
+$url = 'http://141.94.94.69/api/v1/auth/otp/verifier';
 $response = $client-&gt;post(
     $url,
     [
@@ -19383,7 +19004,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/auth/otp/renvoyer" \
+    "http://141.94.94.69/api/v1/auth/otp/renvoyer" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -19391,7 +19012,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/auth/otp/renvoyer"
+    "http://141.94.94.69/api/v1/auth/otp/renvoyer"
 );
 
 const headers = {
@@ -19409,7 +19030,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/auth/otp/renvoyer';
+$url = 'http://141.94.94.69/api/v1/auth/otp/renvoyer';
 $response = $client-&gt;post(
     $url,
     [
@@ -19526,7 +19147,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost:8000/api/v1/auth/telephone" \
+    "http://141.94.94.69/api/v1/auth/telephone" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -19538,7 +19159,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/auth/telephone"
+    "http://141.94.94.69/api/v1/auth/telephone"
 );
 
 const headers = {
@@ -19560,7 +19181,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/auth/telephone';
+$url = 'http://141.94.94.69/api/v1/auth/telephone';
 $response = $client-&gt;put(
     $url,
     [
@@ -19693,7 +19314,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost:8000/api/v1/auth/compte" \
+    "http://141.94.94.69/api/v1/auth/compte" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -19706,7 +19327,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/auth/compte"
+    "http://141.94.94.69/api/v1/auth/compte"
 );
 
 const headers = {
@@ -19729,7 +19350,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/auth/compte';
+$url = 'http://141.94.94.69/api/v1/auth/compte';
 $response = $client-&gt;delete(
     $url,
     [
@@ -19877,7 +19498,7 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/auth/compte/export" \
+    --get "http://141.94.94.69/api/v1/auth/compte/export" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -19885,7 +19506,7 @@ Must be one of:
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/auth/compte/export"
+    "http://141.94.94.69/api/v1/auth/compte/export"
 );
 
 const headers = {
@@ -19903,7 +19524,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/auth/compte/export';
+$url = 'http://141.94.94.69/api/v1/auth/compte/export';
 $response = $client-&gt;get(
     $url,
     [
@@ -20037,7 +19658,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/dashboard/proprio/stats/evolution" \
+    --get "http://141.94.94.69/api/v1/dashboard/proprio/stats/evolution" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -20045,7 +19666,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/dashboard/proprio/stats/evolution"
+    "http://141.94.94.69/api/v1/dashboard/proprio/stats/evolution"
 );
 
 const headers = {
@@ -20063,7 +19684,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/dashboard/proprio/stats/evolution';
+$url = 'http://141.94.94.69/api/v1/dashboard/proprio/stats/evolution';
 $response = $client-&gt;get(
     $url,
     [
@@ -20197,21 +19818,21 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/sponsoring/initier" \
+    "http://141.94.94.69/api/v1/sponsoring/initier" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
     \"annonce_id\": \"architecto\",
-    \"formule\": \"premium\",
-    \"methode_paiement\": \"wave\"
+    \"formule\": \"starter\",
+    \"methode_paiement\": \"free_money\"
 }"
 </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/sponsoring/initier"
+    "http://141.94.94.69/api/v1/sponsoring/initier"
 );
 
 const headers = {
@@ -20222,8 +19843,8 @@ const headers = {
 
 let body = {
     "annonce_id": "architecto",
-    "formule": "premium",
-    "methode_paiement": "wave"
+    "formule": "starter",
+    "methode_paiement": "free_money"
 };
 
 fetch(url, {
@@ -20235,7 +19856,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/sponsoring/initier';
+$url = 'http://141.94.94.69/api/v1/sponsoring/initier';
 $response = $client-&gt;post(
     $url,
     [
@@ -20246,8 +19867,8 @@ $response = $client-&gt;post(
         ],
         'json' =&gt; [
             'annonce_id' =&gt; 'architecto',
-            'formule' =&gt; 'premium',
-            'methode_paiement' =&gt; 'wave',
+            'formule' =&gt; 'starter',
+            'methode_paiement' =&gt; 'free_money',
         ],
     ]
 );
@@ -20361,10 +19982,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="formule"                data-endpoint="POSTapi-v1-sponsoring-initier"
-               value="premium"
+               value="starter"
                data-component="body">
     <br>
-<p>Example: <code>premium</code></p>
+<p>Example: <code>starter</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>starter</code></li> <li><code>pro</code></li> <li><code>premium</code></li></ul>
         </div>
@@ -20375,10 +19996,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="methode_paiement"                data-endpoint="POSTapi-v1-sponsoring-initier"
-               value="wave"
+               value="free_money"
                data-component="body">
     <br>
-<p>Example: <code>wave</code></p>
+<p>Example: <code>free_money</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>orange_money</code></li> <li><code>wave</code></li> <li><code>free_money</code></li> <li><code>carte</code></li></ul>
         </div>
@@ -20398,7 +20019,7 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/sponsoring/architecto/confirmer" \
+    "http://141.94.94.69/api/v1/sponsoring/architecto/confirmer" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -20410,7 +20031,7 @@ Must be one of:
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/sponsoring/architecto/confirmer"
+    "http://141.94.94.69/api/v1/sponsoring/architecto/confirmer"
 );
 
 const headers = {
@@ -20432,7 +20053,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/sponsoring/architecto/confirmer';
+$url = 'http://141.94.94.69/api/v1/sponsoring/architecto/confirmer';
 $response = $client-&gt;post(
     $url,
     [
@@ -20578,7 +20199,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/sponsoring/mes-sponsorisations" \
+    --get "http://141.94.94.69/api/v1/sponsoring/mes-sponsorisations" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -20586,7 +20207,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/sponsoring/mes-sponsorisations"
+    "http://141.94.94.69/api/v1/sponsoring/mes-sponsorisations"
 );
 
 const headers = {
@@ -20604,7 +20225,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/sponsoring/mes-sponsorisations';
+$url = 'http://141.94.94.69/api/v1/sponsoring/mes-sponsorisations';
 $response = $client-&gt;get(
     $url,
     [
@@ -20738,7 +20359,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/admin/annonces" \
+    --get "http://141.94.94.69/api/v1/admin/annonces" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -20746,7 +20367,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/annonces"
+    "http://141.94.94.69/api/v1/admin/annonces"
 );
 
 const headers = {
@@ -20764,7 +20385,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/annonces';
+$url = 'http://141.94.94.69/api/v1/admin/annonces';
 $response = $client-&gt;get(
     $url,
     [
@@ -20898,7 +20519,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/admin/annonces/attente" \
+    --get "http://141.94.94.69/api/v1/admin/annonces/attente" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -20906,7 +20527,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/annonces/attente"
+    "http://141.94.94.69/api/v1/admin/annonces/attente"
 );
 
 const headers = {
@@ -20924,7 +20545,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/annonces/attente';
+$url = 'http://141.94.94.69/api/v1/admin/annonces/attente';
 $response = $client-&gt;get(
     $url,
     [
@@ -21058,7 +20679,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
-    "http://localhost:8000/api/v1/admin/annonces/2/valider" \
+    "http://141.94.94.69/api/v1/admin/annonces/16/valider" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -21066,7 +20687,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/annonces/2/valider"
+    "http://141.94.94.69/api/v1/admin/annonces/16/valider"
 );
 
 const headers = {
@@ -21084,7 +20705,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/annonces/2/valider';
+$url = 'http://141.94.94.69/api/v1/admin/annonces/16/valider';
 $response = $client-&gt;patch(
     $url,
     [
@@ -21193,10 +20814,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="id"                data-endpoint="PATCHapi-v1-admin-annonces--id--valider"
-               value="2"
+               value="16"
                data-component="url">
     <br>
-<p>The ID of the annonce. Example: <code>2</code></p>
+<p>The ID of the annonce. Example: <code>16</code></p>
             </div>
                     </form>
 
@@ -21214,7 +20835,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
-    "http://localhost:8000/api/v1/admin/annonces/2/rejeter" \
+    "http://141.94.94.69/api/v1/admin/annonces/16/rejeter" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -21226,7 +20847,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/annonces/2/rejeter"
+    "http://141.94.94.69/api/v1/admin/annonces/16/rejeter"
 );
 
 const headers = {
@@ -21248,7 +20869,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/annonces/2/rejeter';
+$url = 'http://141.94.94.69/api/v1/admin/annonces/16/rejeter';
 $response = $client-&gt;patch(
     $url,
     [
@@ -21360,10 +20981,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="id"                data-endpoint="PATCHapi-v1-admin-annonces--id--rejeter"
-               value="2"
+               value="16"
                data-component="url">
     <br>
-<p>The ID of the annonce. Example: <code>2</code></p>
+<p>The ID of the annonce. Example: <code>16</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
@@ -21394,7 +21015,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
-    "http://localhost:8000/api/v1/admin/annonces/2/suspendre" \
+    "http://141.94.94.69/api/v1/admin/annonces/16/suspendre" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -21406,7 +21027,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/annonces/2/suspendre"
+    "http://141.94.94.69/api/v1/admin/annonces/16/suspendre"
 );
 
 const headers = {
@@ -21428,7 +21049,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/annonces/2/suspendre';
+$url = 'http://141.94.94.69/api/v1/admin/annonces/16/suspendre';
 $response = $client-&gt;patch(
     $url,
     [
@@ -21540,10 +21161,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="id"                data-endpoint="PATCHapi-v1-admin-annonces--id--suspendre"
-               value="2"
+               value="16"
                data-component="url">
     <br>
-<p>The ID of the annonce. Example: <code>2</code></p>
+<p>The ID of the annonce. Example: <code>16</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
@@ -21574,7 +21195,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost:8000/api/v1/admin/annonces/2" \
+    "http://141.94.94.69/api/v1/admin/annonces/16" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -21582,7 +21203,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/annonces/2"
+    "http://141.94.94.69/api/v1/admin/annonces/16"
 );
 
 const headers = {
@@ -21600,7 +21221,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/annonces/2';
+$url = 'http://141.94.94.69/api/v1/admin/annonces/16';
 $response = $client-&gt;delete(
     $url,
     [
@@ -21709,10 +21330,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="id"                data-endpoint="DELETEapi-v1-admin-annonces--id-"
-               value="2"
+               value="16"
                data-component="url">
     <br>
-<p>The ID of the annonce. Example: <code>2</code></p>
+<p>The ID of the annonce. Example: <code>16</code></p>
             </div>
                     </form>
 
@@ -21730,7 +21351,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/admin/users" \
+    --get "http://141.94.94.69/api/v1/admin/users" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -21738,7 +21359,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/users"
+    "http://141.94.94.69/api/v1/admin/users"
 );
 
 const headers = {
@@ -21756,7 +21377,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/users';
+$url = 'http://141.94.94.69/api/v1/admin/users';
 $response = $client-&gt;get(
     $url,
     [
@@ -21890,7 +21511,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/admin/users/1" \
+    --get "http://141.94.94.69/api/v1/admin/users/architecto" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -21898,7 +21519,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/users/1"
+    "http://141.94.94.69/api/v1/admin/users/architecto"
 );
 
 const headers = {
@@ -21916,7 +21537,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/users/1';
+$url = 'http://141.94.94.69/api/v1/admin/users/architecto';
 $response = $client-&gt;get(
     $url,
     [
@@ -22037,15 +21658,15 @@ You can check the Dev Tools console for debugging information.</code></pre>
                         <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
                     <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>id</code></b>&nbsp;&nbsp;
-<small>integer</small>&nbsp;
+<small>string</small>&nbsp;
  &nbsp;
  &nbsp;
-                <input type="number" style="display: none"
-               step="any"               name="id"                data-endpoint="GETapi-v1-admin-users--id-"
-               value="1"
+                <input type="text" style="display: none"
+                              name="id"                data-endpoint="GETapi-v1-admin-users--id-"
+               value="architecto"
                data-component="url">
     <br>
-<p>The ID of the user. Example: <code>1</code></p>
+<p>The ID of the user. Example: <code>architecto</code></p>
             </div>
                     </form>
 
@@ -22063,7 +21684,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
-    "http://localhost:8000/api/v1/admin/users/1/ban" \
+    "http://141.94.94.69/api/v1/admin/users/architecto/ban" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -22075,7 +21696,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/users/1/ban"
+    "http://141.94.94.69/api/v1/admin/users/architecto/ban"
 );
 
 const headers = {
@@ -22097,7 +21718,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/users/1/ban';
+$url = 'http://141.94.94.69/api/v1/admin/users/architecto/ban';
 $response = $client-&gt;patch(
     $url,
     [
@@ -22204,15 +21825,15 @@ You can check the Dev Tools console for debugging information.</code></pre>
                         <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
                     <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>id</code></b>&nbsp;&nbsp;
-<small>integer</small>&nbsp;
+<small>string</small>&nbsp;
  &nbsp;
  &nbsp;
-                <input type="number" style="display: none"
-               step="any"               name="id"                data-endpoint="PATCHapi-v1-admin-users--id--ban"
-               value="1"
+                <input type="text" style="display: none"
+                              name="id"                data-endpoint="PATCHapi-v1-admin-users--id--ban"
+               value="architecto"
                data-component="url">
     <br>
-<p>The ID of the user. Example: <code>1</code></p>
+<p>The ID of the user. Example: <code>architecto</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
@@ -22243,7 +21864,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
-    "http://localhost:8000/api/v1/admin/users/1/unban" \
+    "http://141.94.94.69/api/v1/admin/users/architecto/unban" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -22251,7 +21872,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/users/1/unban"
+    "http://141.94.94.69/api/v1/admin/users/architecto/unban"
 );
 
 const headers = {
@@ -22269,7 +21890,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/users/1/unban';
+$url = 'http://141.94.94.69/api/v1/admin/users/architecto/unban';
 $response = $client-&gt;patch(
     $url,
     [
@@ -22373,15 +21994,15 @@ You can check the Dev Tools console for debugging information.</code></pre>
                         <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
                     <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>id</code></b>&nbsp;&nbsp;
-<small>integer</small>&nbsp;
+<small>string</small>&nbsp;
  &nbsp;
  &nbsp;
-                <input type="number" style="display: none"
-               step="any"               name="id"                data-endpoint="PATCHapi-v1-admin-users--id--unban"
-               value="1"
+                <input type="text" style="display: none"
+                              name="id"                data-endpoint="PATCHapi-v1-admin-users--id--unban"
+               value="architecto"
                data-component="url">
     <br>
-<p>The ID of the user. Example: <code>1</code></p>
+<p>The ID of the user. Example: <code>architecto</code></p>
             </div>
                     </form>
 
@@ -22399,7 +22020,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
-    "http://localhost:8000/api/v1/admin/users/1/role" \
+    "http://141.94.94.69/api/v1/admin/users/architecto/role" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -22411,7 +22032,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/users/1/role"
+    "http://141.94.94.69/api/v1/admin/users/architecto/role"
 );
 
 const headers = {
@@ -22433,7 +22054,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/users/1/role';
+$url = 'http://141.94.94.69/api/v1/admin/users/architecto/role';
 $response = $client-&gt;patch(
     $url,
     [
@@ -22540,15 +22161,15 @@ You can check the Dev Tools console for debugging information.</code></pre>
                         <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
                     <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>id</code></b>&nbsp;&nbsp;
-<small>integer</small>&nbsp;
+<small>string</small>&nbsp;
  &nbsp;
  &nbsp;
-                <input type="number" style="display: none"
-               step="any"               name="id"                data-endpoint="PATCHapi-v1-admin-users--id--role"
-               value="1"
+                <input type="text" style="display: none"
+                              name="id"                data-endpoint="PATCHapi-v1-admin-users--id--role"
+               value="architecto"
                data-component="url">
     <br>
-<p>The ID of the user. Example: <code>1</code></p>
+<p>The ID of the user. Example: <code>architecto</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
@@ -22581,7 +22202,7 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost:8000/api/v1/admin/users/1" \
+    "http://141.94.94.69/api/v1/admin/users/architecto" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -22589,7 +22210,7 @@ Must be one of:
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/users/1"
+    "http://141.94.94.69/api/v1/admin/users/architecto"
 );
 
 const headers = {
@@ -22607,7 +22228,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/users/1';
+$url = 'http://141.94.94.69/api/v1/admin/users/architecto';
 $response = $client-&gt;delete(
     $url,
     [
@@ -22711,15 +22332,15 @@ You can check the Dev Tools console for debugging information.</code></pre>
                         <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
                     <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>id</code></b>&nbsp;&nbsp;
-<small>integer</small>&nbsp;
+<small>string</small>&nbsp;
  &nbsp;
  &nbsp;
-                <input type="number" style="display: none"
-               step="any"               name="id"                data-endpoint="DELETEapi-v1-admin-users--id-"
-               value="1"
+                <input type="text" style="display: none"
+                              name="id"                data-endpoint="DELETEapi-v1-admin-users--id-"
+               value="architecto"
                data-component="url">
     <br>
-<p>The ID of the user. Example: <code>1</code></p>
+<p>The ID of the user. Example: <code>architecto</code></p>
             </div>
                     </form>
 
@@ -22737,7 +22358,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/admin/agences" \
+    "http://141.94.94.69/api/v1/admin/agences" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -22758,7 +22379,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/agences"
+    "http://141.94.94.69/api/v1/admin/agences"
 );
 
 const headers = {
@@ -22789,7 +22410,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/agences';
+$url = 'http://141.94.94.69/api/v1/admin/agences';
 $response = $client-&gt;post(
     $url,
     [
@@ -23039,7 +22660,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/admin/signalements" \
+    --get "http://141.94.94.69/api/v1/admin/signalements" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -23047,7 +22668,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/signalements"
+    "http://141.94.94.69/api/v1/admin/signalements"
 );
 
 const headers = {
@@ -23065,7 +22686,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/signalements';
+$url = 'http://141.94.94.69/api/v1/admin/signalements';
 $response = $client-&gt;get(
     $url,
     [
@@ -23199,7 +22820,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/admin/signalements/stats" \
+    --get "http://141.94.94.69/api/v1/admin/signalements/stats" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -23207,7 +22828,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/signalements/stats"
+    "http://141.94.94.69/api/v1/admin/signalements/stats"
 );
 
 const headers = {
@@ -23225,7 +22846,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/signalements/stats';
+$url = 'http://141.94.94.69/api/v1/admin/signalements/stats';
 $response = $client-&gt;get(
     $url,
     [
@@ -23359,21 +22980,21 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
-    "http://localhost:8000/api/v1/admin/signalements/architecto/traiter" \
+    "http://141.94.94.69/api/v1/admin/signalements/architecto/traiter" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"statut\": \"traite\",
+    \"statut\": \"en_cours\",
     \"note_admin\": \"b\",
-    \"action\": \"bannir_user\"
+    \"action\": \"suspendre_annonce\"
 }"
 </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/signalements/architecto/traiter"
+    "http://141.94.94.69/api/v1/admin/signalements/architecto/traiter"
 );
 
 const headers = {
@@ -23383,9 +23004,9 @@ const headers = {
 };
 
 let body = {
-    "statut": "traite",
+    "statut": "en_cours",
     "note_admin": "b",
-    "action": "bannir_user"
+    "action": "suspendre_annonce"
 };
 
 fetch(url, {
@@ -23397,7 +23018,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/signalements/architecto/traiter';
+$url = 'http://141.94.94.69/api/v1/admin/signalements/architecto/traiter';
 $response = $client-&gt;patch(
     $url,
     [
@@ -23407,9 +23028,9 @@ $response = $client-&gt;patch(
             'Accept' =&gt; 'application/json',
         ],
         'json' =&gt; [
-            'statut' =&gt; 'traite',
+            'statut' =&gt; 'en_cours',
             'note_admin' =&gt; 'b',
-            'action' =&gt; 'bannir_user',
+            'action' =&gt; 'suspendre_annonce',
         ],
     ]
 );
@@ -23524,10 +23145,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="statut"                data-endpoint="PATCHapi-v1-admin-signalements--id--traiter"
-               value="traite"
+               value="en_cours"
                data-component="body">
     <br>
-<p>Example: <code>traite</code></p>
+<p>Example: <code>en_cours</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>en_cours</code></li> <li><code>traite</code></li> <li><code>rejete</code></li></ul>
         </div>
@@ -23550,10 +23171,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="action"                data-endpoint="PATCHapi-v1-admin-signalements--id--traiter"
-               value="bannir_user"
+               value="suspendre_annonce"
                data-component="body">
     <br>
-<p>Example: <code>bannir_user</code></p>
+<p>Example: <code>suspendre_annonce</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>suspendre_annonce</code></li> <li><code>bannir_user</code></li> <li><code>aucune</code></li></ul>
         </div>
@@ -23573,7 +23194,7 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost:8000/api/v1/admin/signalements/architecto" \
+    "http://141.94.94.69/api/v1/admin/signalements/architecto" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -23581,7 +23202,7 @@ Must be one of:
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/signalements/architecto"
+    "http://141.94.94.69/api/v1/admin/signalements/architecto"
 );
 
 const headers = {
@@ -23599,7 +23220,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/signalements/architecto';
+$url = 'http://141.94.94.69/api/v1/admin/signalements/architecto';
 $response = $client-&gt;delete(
     $url,
     [
@@ -23729,7 +23350,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/admin/avis" \
+    --get "http://141.94.94.69/api/v1/admin/avis" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -23737,7 +23358,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/avis"
+    "http://141.94.94.69/api/v1/admin/avis"
 );
 
 const headers = {
@@ -23755,7 +23376,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/avis';
+$url = 'http://141.94.94.69/api/v1/admin/avis';
 $response = $client-&gt;get(
     $url,
     [
@@ -23889,7 +23510,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
-    "http://localhost:8000/api/v1/admin/avis/architecto/approuver" \
+    "http://141.94.94.69/api/v1/admin/avis/architecto/approuver" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -23897,7 +23518,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/avis/architecto/approuver"
+    "http://141.94.94.69/api/v1/admin/avis/architecto/approuver"
 );
 
 const headers = {
@@ -23915,7 +23536,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/avis/architecto/approuver';
+$url = 'http://141.94.94.69/api/v1/admin/avis/architecto/approuver';
 $response = $client-&gt;patch(
     $url,
     [
@@ -24045,7 +23666,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
-    "http://localhost:8000/api/v1/admin/avis/architecto/rejeter" \
+    "http://141.94.94.69/api/v1/admin/avis/architecto/rejeter" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -24053,7 +23674,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/avis/architecto/rejeter"
+    "http://141.94.94.69/api/v1/admin/avis/architecto/rejeter"
 );
 
 const headers = {
@@ -24071,7 +23692,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/avis/architecto/rejeter';
+$url = 'http://141.94.94.69/api/v1/admin/avis/architecto/rejeter';
 $response = $client-&gt;patch(
     $url,
     [
@@ -24201,7 +23822,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost:8000/api/v1/admin/avis/architecto" \
+    "http://141.94.94.69/api/v1/admin/avis/architecto" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -24209,7 +23830,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/avis/architecto"
+    "http://141.94.94.69/api/v1/admin/avis/architecto"
 );
 
 const headers = {
@@ -24227,7 +23848,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/avis/architecto';
+$url = 'http://141.94.94.69/api/v1/admin/avis/architecto';
 $response = $client-&gt;delete(
     $url,
     [
@@ -24357,7 +23978,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/admin/blog/categories" \
+    "http://141.94.94.69/api/v1/admin/blog/categories" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -24370,7 +23991,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/blog/categories"
+    "http://141.94.94.69/api/v1/admin/blog/categories"
 );
 
 const headers = {
@@ -24393,7 +24014,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/blog/categories';
+$url = 'http://141.94.94.69/api/v1/admin/blog/categories';
 $response = $client-&gt;post(
     $url,
     [
@@ -24539,7 +24160,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/admin/blog/articles" \
+    "http://141.94.94.69/api/v1/admin/blog/articles" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: multipart/form-data" \
     --header "Accept: application/json" \
@@ -24550,13 +24171,13 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --form "meta_description=g"\
     --form "mots_cles=architecto"\
     --form "statut=publie"\
-    --form "publie_le=2026-03-31T12:48:00"\
-    --form "image_couverture=@C:\Users\HP\AppData\Local\Temp\php1B16.tmp" </code></pre></div>
+    --form "publie_le=2026-03-31T12:58:17"\
+    --form "image_couverture=@/tmp/phpiaq1fvam56ho7u0LpZm" </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/blog/articles"
+    "http://141.94.94.69/api/v1/admin/blog/articles"
 );
 
 const headers = {
@@ -24573,7 +24194,7 @@ body.append('meta_titre', 'n');
 body.append('meta_description', 'g');
 body.append('mots_cles', 'architecto');
 body.append('statut', 'publie');
-body.append('publie_le', '2026-03-31T12:48:00');
+body.append('publie_le', '2026-03-31T12:58:17');
 body.append('image_couverture', document.querySelector('input[name="image_couverture"]').files[0]);
 
 fetch(url, {
@@ -24585,7 +24206,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/blog/articles';
+$url = 'http://141.94.94.69/api/v1/admin/blog/articles';
 $response = $client-&gt;post(
     $url,
     [
@@ -24625,11 +24246,11 @@ $response = $client-&gt;post(
             ],
             [
                 'name' =&gt; 'publie_le',
-                'contents' =&gt; '2026-03-31T12:48:00'
+                'contents' =&gt; '2026-03-31T12:58:17'
             ],
             [
                 'name' =&gt; 'image_couverture',
-                'contents' =&gt; fopen('C:\Users\HP\AppData\Local\Temp\php1B16.tmp', 'r')
+                'contents' =&gt; fopen('/tmp/phpiaq1fvam56ho7u0LpZm', 'r')
             ],
         ],
     ]
@@ -24783,7 +24404,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value=""
                data-component="body">
     <br>
-<p>Must be an image. Must not be greater than 5120 kilobytes. Example: <code>C:\Users\HP\AppData\Local\Temp\php1B16.tmp</code></p>
+<p>Must be an image. Must not be greater than 5120 kilobytes. Example: <code>/tmp/phpiaq1fvam56ho7u0LpZm</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>meta_titre</code></b>&nbsp;&nbsp;
@@ -24842,10 +24463,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="publie_le"                data-endpoint="POSTapi-v1-admin-blog-articles"
-               value="2026-03-31T12:48:00"
+               value="2026-03-31T12:58:17"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2026-03-31T12:48:00</code></p>
+<p>Must be a valid date. Example: <code>2026-03-31T12:58:17</code></p>
         </div>
         </form>
 
@@ -24863,7 +24484,7 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost:8000/api/v1/admin/blog/articles/architecto" \
+    "http://141.94.94.69/api/v1/admin/blog/articles/architecto" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: multipart/form-data" \
     --header "Accept: application/json" \
@@ -24874,13 +24495,13 @@ Must be one of:
     --form "meta_description=g"\
     --form "mots_cles=architecto"\
     --form "statut=publie"\
-    --form "publie_le=2026-03-31T12:48:00"\
-    --form "image_couverture=@C:\Users\HP\AppData\Local\Temp\php1B37.tmp" </code></pre></div>
+    --form "publie_le=2026-03-31T12:58:17"\
+    --form "image_couverture=@/tmp/phptl9h6g7rarhq9ZgGoJD" </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/blog/articles/architecto"
+    "http://141.94.94.69/api/v1/admin/blog/articles/architecto"
 );
 
 const headers = {
@@ -24897,7 +24518,7 @@ body.append('meta_titre', 'n');
 body.append('meta_description', 'g');
 body.append('mots_cles', 'architecto');
 body.append('statut', 'publie');
-body.append('publie_le', '2026-03-31T12:48:00');
+body.append('publie_le', '2026-03-31T12:58:17');
 body.append('image_couverture', document.querySelector('input[name="image_couverture"]').files[0]);
 
 fetch(url, {
@@ -24909,7 +24530,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/blog/articles/architecto';
+$url = 'http://141.94.94.69/api/v1/admin/blog/articles/architecto';
 $response = $client-&gt;put(
     $url,
     [
@@ -24949,11 +24570,11 @@ $response = $client-&gt;put(
             ],
             [
                 'name' =&gt; 'publie_le',
-                'contents' =&gt; '2026-03-31T12:48:00'
+                'contents' =&gt; '2026-03-31T12:58:17'
             ],
             [
                 'name' =&gt; 'image_couverture',
-                'contents' =&gt; fopen('C:\Users\HP\AppData\Local\Temp\php1B37.tmp', 'r')
+                'contents' =&gt; fopen('/tmp/phptl9h6g7rarhq9ZgGoJD', 'r')
             ],
         ],
     ]
@@ -25120,7 +24741,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value=""
                data-component="body">
     <br>
-<p>Must be an image. Must not be greater than 5120 kilobytes. Example: <code>C:\Users\HP\AppData\Local\Temp\php1B37.tmp</code></p>
+<p>Must be an image. Must not be greater than 5120 kilobytes. Example: <code>/tmp/phptl9h6g7rarhq9ZgGoJD</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>meta_titre</code></b>&nbsp;&nbsp;
@@ -25179,10 +24800,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="publie_le"                data-endpoint="PUTapi-v1-admin-blog-articles--id-"
-               value="2026-03-31T12:48:00"
+               value="2026-03-31T12:58:17"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2026-03-31T12:48:00</code></p>
+<p>Must be a valid date. Example: <code>2026-03-31T12:58:17</code></p>
         </div>
         </form>
 
@@ -25200,7 +24821,7 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost:8000/api/v1/admin/blog/articles/architecto" \
+    "http://141.94.94.69/api/v1/admin/blog/articles/architecto" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -25208,7 +24829,7 @@ Must be one of:
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/blog/articles/architecto"
+    "http://141.94.94.69/api/v1/admin/blog/articles/architecto"
 );
 
 const headers = {
@@ -25226,7 +24847,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/blog/articles/architecto';
+$url = 'http://141.94.94.69/api/v1/admin/blog/articles/architecto';
 $response = $client-&gt;delete(
     $url,
     [
@@ -25356,7 +24977,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/admin/quartiers" \
+    "http://141.94.94.69/api/v1/admin/quartiers" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -25374,7 +24995,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/quartiers"
+    "http://141.94.94.69/api/v1/admin/quartiers"
 );
 
 const headers = {
@@ -25402,7 +25023,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/quartiers';
+$url = 'http://141.94.94.69/api/v1/admin/quartiers';
 $response = $client-&gt;post(
     $url,
     [
@@ -25613,7 +25234,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost:8000/api/v1/admin/quartiers/1" \
+    "http://141.94.94.69/api/v1/admin/quartiers/16" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -25625,14 +25246,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"longitude\": 4326.41688,
     \"prix_moyen_location\": 4326.41688,
     \"prix_moyen_vente\": 4326.41688,
-    \"actif\": true
+    \"actif\": false
 }"
 </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/quartiers/1"
+    "http://141.94.94.69/api/v1/admin/quartiers/16"
 );
 
 const headers = {
@@ -25649,7 +25270,7 @@ let body = {
     "longitude": 4326.41688,
     "prix_moyen_location": 4326.41688,
     "prix_moyen_vente": 4326.41688,
-    "actif": true
+    "actif": false
 };
 
 fetch(url, {
@@ -25661,7 +25282,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/quartiers/1';
+$url = 'http://141.94.94.69/api/v1/admin/quartiers/16';
 $response = $client-&gt;put(
     $url,
     [
@@ -25678,7 +25299,7 @@ $response = $client-&gt;put(
             'longitude' =&gt; 4326.41688,
             'prix_moyen_location' =&gt; 4326.41688,
             'prix_moyen_vente' =&gt; 4326.41688,
-            'actif' =&gt; true,
+            'actif' =&gt; false,
         ],
     ]
 );
@@ -25780,10 +25401,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="id"                data-endpoint="PUTapi-v1-admin-quartiers--id-"
-               value="1"
+               value="16"
                data-component="url">
     <br>
-<p>The ID of the quartier. Example: <code>1</code></p>
+<p>The ID of the quartier. Example: <code>16</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
@@ -25890,7 +25511,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>true</code></p>
+<p>Example: <code>false</code></p>
         </div>
         </form>
 
@@ -25908,7 +25529,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/admin/quartiers/stats" \
+    --get "http://141.94.94.69/api/v1/admin/quartiers/stats" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -25916,7 +25537,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/quartiers/stats"
+    "http://141.94.94.69/api/v1/admin/quartiers/stats"
 );
 
 const headers = {
@@ -25934,7 +25555,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/quartiers/stats';
+$url = 'http://141.94.94.69/api/v1/admin/quartiers/stats';
 $response = $client-&gt;get(
     $url,
     [
@@ -26068,7 +25689,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
-    "http://localhost:8000/api/v1/admin/quartiers/1/recalculer" \
+    "http://141.94.94.69/api/v1/admin/quartiers/16/recalculer" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -26076,7 +25697,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/quartiers/1/recalculer"
+    "http://141.94.94.69/api/v1/admin/quartiers/16/recalculer"
 );
 
 const headers = {
@@ -26094,7 +25715,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/quartiers/1/recalculer';
+$url = 'http://141.94.94.69/api/v1/admin/quartiers/16/recalculer';
 $response = $client-&gt;patch(
     $url,
     [
@@ -26203,10 +25824,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="id"                data-endpoint="PATCHapi-v1-admin-quartiers--id--recalculer"
-               value="1"
+               value="16"
                data-component="url">
     <br>
-<p>The ID of the quartier. Example: <code>1</code></p>
+<p>The ID of the quartier. Example: <code>16</code></p>
             </div>
                     </form>
 
@@ -26224,12 +25845,12 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/admin/legal" \
+    "http://141.94.94.69/api/v1/admin/legal" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"type\": \"a_propos\",
+    \"type\": \"mentions_legales\",
     \"titre\": \"b\",
     \"contenu\": \"architecto\",
     \"version\": \"ngzmiy\"
@@ -26239,7 +25860,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/legal"
+    "http://141.94.94.69/api/v1/admin/legal"
 );
 
 const headers = {
@@ -26249,7 +25870,7 @@ const headers = {
 };
 
 let body = {
-    "type": "a_propos",
+    "type": "mentions_legales",
     "titre": "b",
     "contenu": "architecto",
     "version": "ngzmiy"
@@ -26264,7 +25885,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/legal';
+$url = 'http://141.94.94.69/api/v1/admin/legal';
 $response = $client-&gt;post(
     $url,
     [
@@ -26274,7 +25895,7 @@ $response = $client-&gt;post(
             'Accept' =&gt; 'application/json',
         ],
         'json' =&gt; [
-            'type' =&gt; 'a_propos',
+            'type' =&gt; 'mentions_legales',
             'titre' =&gt; 'b',
             'contenu' =&gt; 'architecto',
             'version' =&gt; 'ngzmiy',
@@ -26379,10 +26000,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="type"                data-endpoint="POSTapi-v1-admin-legal"
-               value="a_propos"
+               value="mentions_legales"
                data-component="body">
     <br>
-<p>Example: <code>a_propos</code></p>
+<p>Example: <code>mentions_legales</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>cgu</code></li> <li><code>confidentialite</code></li> <li><code>mentions_legales</code></li> <li><code>cookies</code></li> <li><code>a_propos</code></li></ul>
         </div>
@@ -26438,7 +26059,7 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost:8000/api/v1/admin/legal/architecto" \
+    "http://141.94.94.69/api/v1/admin/legal/architecto" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -26453,7 +26074,7 @@ Must be one of:
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/legal/architecto"
+    "http://141.94.94.69/api/v1/admin/legal/architecto"
 );
 
 const headers = {
@@ -26478,7 +26099,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/legal/architecto';
+$url = 'http://141.94.94.69/api/v1/admin/legal/architecto';
 $response = $client-&gt;put(
     $url,
     [
@@ -26673,7 +26294,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/admin/contacts" \
+    --get "http://141.94.94.69/api/v1/admin/contacts" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -26681,7 +26302,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/contacts"
+    "http://141.94.94.69/api/v1/admin/contacts"
 );
 
 const headers = {
@@ -26699,7 +26320,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/contacts';
+$url = 'http://141.94.94.69/api/v1/admin/contacts';
 $response = $client-&gt;get(
     $url,
     [
@@ -26833,7 +26454,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/admin/contacts/stats" \
+    --get "http://141.94.94.69/api/v1/admin/contacts/stats" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -26841,7 +26462,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/contacts/stats"
+    "http://141.94.94.69/api/v1/admin/contacts/stats"
 );
 
 const headers = {
@@ -26859,7 +26480,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/contacts/stats';
+$url = 'http://141.94.94.69/api/v1/admin/contacts/stats';
 $response = $client-&gt;get(
     $url,
     [
@@ -26993,7 +26614,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
-    "http://localhost:8000/api/v1/admin/contacts/architecto/traiter" \
+    "http://141.94.94.69/api/v1/admin/contacts/architecto/traiter" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -27006,7 +26627,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/contacts/architecto/traiter"
+    "http://141.94.94.69/api/v1/admin/contacts/architecto/traiter"
 );
 
 const headers = {
@@ -27029,7 +26650,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/contacts/architecto/traiter';
+$url = 'http://141.94.94.69/api/v1/admin/contacts/architecto/traiter';
 $response = $client-&gt;patch(
     $url,
     [
@@ -27190,7 +26811,7 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost:8000/api/v1/admin/contacts/architecto" \
+    "http://141.94.94.69/api/v1/admin/contacts/architecto" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -27198,7 +26819,7 @@ Must be one of:
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/contacts/architecto"
+    "http://141.94.94.69/api/v1/admin/contacts/architecto"
 );
 
 const headers = {
@@ -27216,7 +26837,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/contacts/architecto';
+$url = 'http://141.94.94.69/api/v1/admin/contacts/architecto';
 $response = $client-&gt;delete(
     $url,
     [
@@ -27346,21 +26967,21 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/admin/export/users" \
+    --get "http://141.94.94.69/api/v1/admin/export/users" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
     \"role\": \"locataire\",
-    \"actif\": false,
-    \"depuis\": \"2026-03-31T12:48:01\"
+    \"actif\": true,
+    \"depuis\": \"2026-03-31T12:58:17\"
 }"
 </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/export/users"
+    "http://141.94.94.69/api/v1/admin/export/users"
 );
 
 const headers = {
@@ -27371,8 +26992,8 @@ const headers = {
 
 let body = {
     "role": "locataire",
-    "actif": false,
-    "depuis": "2026-03-31T12:48:01"
+    "actif": true,
+    "depuis": "2026-03-31T12:58:17"
 };
 
 fetch(url, {
@@ -27384,7 +27005,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/export/users';
+$url = 'http://141.94.94.69/api/v1/admin/export/users';
 $response = $client-&gt;get(
     $url,
     [
@@ -27395,8 +27016,8 @@ $response = $client-&gt;get(
         ],
         'json' =&gt; [
             'role' =&gt; 'locataire',
-            'actif' =&gt; false,
-            'depuis' =&gt; '2026-03-31T12:48:01',
+            'actif' =&gt; true,
+            'depuis' =&gt; '2026-03-31T12:58:17',
         ],
     ]
 );
@@ -27542,7 +27163,7 @@ Must be one of:
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>false</code></p>
+<p>Example: <code>true</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>depuis</code></b>&nbsp;&nbsp;
@@ -27551,10 +27172,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="depuis"                data-endpoint="GETapi-v1-admin-export-users"
-               value="2026-03-31T12:48:01"
+               value="2026-03-31T12:58:17"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2026-03-31T12:48:01</code></p>
+<p>Must be a valid date. Example: <code>2026-03-31T12:58:17</code></p>
         </div>
         </form>
 
@@ -27572,22 +27193,22 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/admin/export/annonces" \
+    --get "http://141.94.94.69/api/v1/admin/export/annonces" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"statut\": \"suspendu\",
-    \"transaction\": \"location\",
+    \"statut\": \"vendu\",
+    \"transaction\": \"vente\",
     \"type\": \"architecto\",
-    \"depuis\": \"2026-03-31T12:48:01\"
+    \"depuis\": \"2026-03-31T12:58:17\"
 }"
 </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/export/annonces"
+    "http://141.94.94.69/api/v1/admin/export/annonces"
 );
 
 const headers = {
@@ -27597,10 +27218,10 @@ const headers = {
 };
 
 let body = {
-    "statut": "suspendu",
-    "transaction": "location",
+    "statut": "vendu",
+    "transaction": "vente",
     "type": "architecto",
-    "depuis": "2026-03-31T12:48:01"
+    "depuis": "2026-03-31T12:58:17"
 };
 
 fetch(url, {
@@ -27612,7 +27233,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/export/annonces';
+$url = 'http://141.94.94.69/api/v1/admin/export/annonces';
 $response = $client-&gt;get(
     $url,
     [
@@ -27622,10 +27243,10 @@ $response = $client-&gt;get(
             'Accept' =&gt; 'application/json',
         ],
         'json' =&gt; [
-            'statut' =&gt; 'suspendu',
-            'transaction' =&gt; 'location',
+            'statut' =&gt; 'vendu',
+            'transaction' =&gt; 'vente',
             'type' =&gt; 'architecto',
-            'depuis' =&gt; '2026-03-31T12:48:01',
+            'depuis' =&gt; '2026-03-31T12:58:17',
         ],
     ]
 );
@@ -27744,10 +27365,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="statut"                data-endpoint="GETapi-v1-admin-export-annonces"
-               value="suspendu"
+               value="vendu"
                data-component="body">
     <br>
-<p>Example: <code>suspendu</code></p>
+<p>Example: <code>vendu</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>actif</code></li> <li><code>en_attente</code></li> <li><code>loue</code></li> <li><code>vendu</code></li> <li><code>suspendu</code></li></ul>
         </div>
@@ -27758,10 +27379,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="transaction"                data-endpoint="GETapi-v1-admin-export-annonces"
-               value="location"
+               value="vente"
                data-component="body">
     <br>
-<p>Example: <code>location</code></p>
+<p>Example: <code>vente</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>location</code></li> <li><code>vente</code></li></ul>
         </div>
@@ -27784,10 +27405,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="depuis"                data-endpoint="GETapi-v1-admin-export-annonces"
-               value="2026-03-31T12:48:01"
+               value="2026-03-31T12:58:17"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2026-03-31T12:48:01</code></p>
+<p>Must be a valid date. Example: <code>2026-03-31T12:58:17</code></p>
         </div>
         </form>
 
@@ -27805,20 +27426,20 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/admin/export/visites" \
+    --get "http://141.94.94.69/api/v1/admin/export/visites" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"statut\": \"annulee\",
-    \"depuis\": \"2026-03-31T12:48:01\"
+    \"statut\": \"confirmee\",
+    \"depuis\": \"2026-03-31T12:58:17\"
 }"
 </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/export/visites"
+    "http://141.94.94.69/api/v1/admin/export/visites"
 );
 
 const headers = {
@@ -27828,8 +27449,8 @@ const headers = {
 };
 
 let body = {
-    "statut": "annulee",
-    "depuis": "2026-03-31T12:48:01"
+    "statut": "confirmee",
+    "depuis": "2026-03-31T12:58:17"
 };
 
 fetch(url, {
@@ -27841,7 +27462,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/export/visites';
+$url = 'http://141.94.94.69/api/v1/admin/export/visites';
 $response = $client-&gt;get(
     $url,
     [
@@ -27851,8 +27472,8 @@ $response = $client-&gt;get(
             'Accept' =&gt; 'application/json',
         ],
         'json' =&gt; [
-            'statut' =&gt; 'annulee',
-            'depuis' =&gt; '2026-03-31T12:48:01',
+            'statut' =&gt; 'confirmee',
+            'depuis' =&gt; '2026-03-31T12:58:17',
         ],
     ]
 );
@@ -27971,10 +27592,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="statut"                data-endpoint="GETapi-v1-admin-export-visites"
-               value="annulee"
+               value="confirmee"
                data-component="body">
     <br>
-<p>Example: <code>annulee</code></p>
+<p>Example: <code>confirmee</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>en_attente</code></li> <li><code>confirmee</code></li> <li><code>annulee</code></li> <li><code>terminee</code></li></ul>
         </div>
@@ -27985,10 +27606,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="depuis"                data-endpoint="GETapi-v1-admin-export-visites"
-               value="2026-03-31T12:48:01"
+               value="2026-03-31T12:58:17"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2026-03-31T12:48:01</code></p>
+<p>Must be a valid date. Example: <code>2026-03-31T12:58:17</code></p>
         </div>
         </form>
 
@@ -28006,20 +27627,20 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/admin/export/kyc" \
+    --get "http://141.94.94.69/api/v1/admin/export/kyc" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
     \"statut\": \"rejete\",
-    \"depuis\": \"2026-03-31T12:48:01\"
+    \"depuis\": \"2026-03-31T12:58:17\"
 }"
 </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/export/kyc"
+    "http://141.94.94.69/api/v1/admin/export/kyc"
 );
 
 const headers = {
@@ -28030,7 +27651,7 @@ const headers = {
 
 let body = {
     "statut": "rejete",
-    "depuis": "2026-03-31T12:48:01"
+    "depuis": "2026-03-31T12:58:17"
 };
 
 fetch(url, {
@@ -28042,7 +27663,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/export/kyc';
+$url = 'http://141.94.94.69/api/v1/admin/export/kyc';
 $response = $client-&gt;get(
     $url,
     [
@@ -28053,7 +27674,7 @@ $response = $client-&gt;get(
         ],
         'json' =&gt; [
             'statut' =&gt; 'rejete',
-            'depuis' =&gt; '2026-03-31T12:48:01',
+            'depuis' =&gt; '2026-03-31T12:58:17',
         ],
     ]
 );
@@ -28186,10 +27807,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="depuis"                data-endpoint="GETapi-v1-admin-export-kyc"
-               value="2026-03-31T12:48:01"
+               value="2026-03-31T12:58:17"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2026-03-31T12:48:01</code></p>
+<p>Must be a valid date. Example: <code>2026-03-31T12:58:17</code></p>
         </div>
         </form>
 
@@ -28207,20 +27828,20 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/admin/export/contacts" \
+    --get "http://141.94.94.69/api/v1/admin/export/contacts" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"statut\": \"traite\",
-    \"depuis\": \"2026-03-31T12:48:01\"
+    \"statut\": \"nouveau\",
+    \"depuis\": \"2026-03-31T12:58:17\"
 }"
 </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/export/contacts"
+    "http://141.94.94.69/api/v1/admin/export/contacts"
 );
 
 const headers = {
@@ -28230,8 +27851,8 @@ const headers = {
 };
 
 let body = {
-    "statut": "traite",
-    "depuis": "2026-03-31T12:48:01"
+    "statut": "nouveau",
+    "depuis": "2026-03-31T12:58:17"
 };
 
 fetch(url, {
@@ -28243,7 +27864,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/export/contacts';
+$url = 'http://141.94.94.69/api/v1/admin/export/contacts';
 $response = $client-&gt;get(
     $url,
     [
@@ -28253,8 +27874,8 @@ $response = $client-&gt;get(
             'Accept' =&gt; 'application/json',
         ],
         'json' =&gt; [
-            'statut' =&gt; 'traite',
-            'depuis' =&gt; '2026-03-31T12:48:01',
+            'statut' =&gt; 'nouveau',
+            'depuis' =&gt; '2026-03-31T12:58:17',
         ],
     ]
 );
@@ -28373,10 +27994,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="statut"                data-endpoint="GETapi-v1-admin-export-contacts"
-               value="traite"
+               value="nouveau"
                data-component="body">
     <br>
-<p>Example: <code>traite</code></p>
+<p>Example: <code>nouveau</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>nouveau</code></li> <li><code>en_cours</code></li> <li><code>traite</code></li></ul>
         </div>
@@ -28387,10 +28008,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="depuis"                data-endpoint="GETapi-v1-admin-export-contacts"
-               value="2026-03-31T12:48:01"
+               value="2026-03-31T12:58:17"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2026-03-31T12:48:01</code></p>
+<p>Must be a valid date. Example: <code>2026-03-31T12:58:17</code></p>
         </div>
         </form>
 
@@ -28408,7 +28029,7 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/admin/export/stats" \
+    --get "http://141.94.94.69/api/v1/admin/export/stats" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -28416,7 +28037,7 @@ Must be one of:
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/export/stats"
+    "http://141.94.94.69/api/v1/admin/export/stats"
 );
 
 const headers = {
@@ -28434,7 +28055,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/export/stats';
+$url = 'http://141.94.94.69/api/v1/admin/export/stats';
 $response = $client-&gt;get(
     $url,
     [
@@ -28568,7 +28189,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/admin/sponsoring" \
+    --get "http://141.94.94.69/api/v1/admin/sponsoring" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -28576,7 +28197,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/sponsoring"
+    "http://141.94.94.69/api/v1/admin/sponsoring"
 );
 
 const headers = {
@@ -28594,7 +28215,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/sponsoring';
+$url = 'http://141.94.94.69/api/v1/admin/sponsoring';
 $response = $client-&gt;get(
     $url,
     [
@@ -28728,7 +28349,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/admin/sponsoring/stats" \
+    --get "http://141.94.94.69/api/v1/admin/sponsoring/stats" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -28736,7 +28357,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/sponsoring/stats"
+    "http://141.94.94.69/api/v1/admin/sponsoring/stats"
 );
 
 const headers = {
@@ -28754,7 +28375,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/sponsoring/stats';
+$url = 'http://141.94.94.69/api/v1/admin/sponsoring/stats';
 $response = $client-&gt;get(
     $url,
     [
@@ -28888,7 +28509,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
-    "http://localhost:8000/api/v1/admin/sponsoring/architecto/offrir" \
+    "http://141.94.94.69/api/v1/admin/sponsoring/architecto/offrir" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -28900,7 +28521,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/sponsoring/architecto/offrir"
+    "http://141.94.94.69/api/v1/admin/sponsoring/architecto/offrir"
 );
 
 const headers = {
@@ -28922,7 +28543,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/sponsoring/architecto/offrir';
+$url = 'http://141.94.94.69/api/v1/admin/sponsoring/architecto/offrir';
 $response = $client-&gt;patch(
     $url,
     [
@@ -29070,7 +28691,7 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
-    "http://localhost:8000/api/v1/admin/sponsoring/architecto/annuler" \
+    "http://141.94.94.69/api/v1/admin/sponsoring/architecto/annuler" \
     --header "Authorization: Bearer {TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -29078,7 +28699,7 @@ Must be one of:
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/admin/sponsoring/architecto/annuler"
+    "http://141.94.94.69/api/v1/admin/sponsoring/architecto/annuler"
 );
 
 const headers = {
@@ -29096,7 +28717,7 @@ fetch(url, {
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://localhost:8000/api/v1/admin/sponsoring/architecto/annuler';
+$url = 'http://141.94.94.69/api/v1/admin/sponsoring/architecto/annuler';
 $response = $client-&gt;patch(
     $url,
     [

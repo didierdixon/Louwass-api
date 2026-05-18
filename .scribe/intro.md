@@ -3,7 +3,7 @@
 API REST plateforme immobilière Louwass — Dakar, Sénégal. 120+ routes, 19 modules.
 
 <aside>
-    <strong>Base URL</strong>: <code>http://localhost:8000</code>
+    <strong>Base URL</strong>: <code>https://141.94.94.69</code>
 </aside>
 
 Bienvenue sur la documentation de l'API Louwass.

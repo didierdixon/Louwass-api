@@ -2,6 +2,10 @@
 
 return [
     'theme'       => 'default',
+'type' => 'static',
+'static' => [
+    'output_path' => 'public/docs',
+],
     'title'       => 'Louwass API',
     'description' => 'API REST plateforme immobilière Louwass — Dakar, Sénégal. 120+ routes, 19 modules.',
     'base_url'    => env('APP_URL', 'http://localhost:8000'),

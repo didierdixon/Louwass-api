@@ -35,17 +35,29 @@ Route::prefix('v1')->group(function () {
     // ════════════════════════════════
     // ROUTES PUBLIQUES
     // ════════════════════════════════
+// ── Auth Google
+Route::get('/auth/google/redirect', [App\Http\Controllers\Api\GoogleAuthController::class, 'redirect']);
+Route::get('/auth/google/callback', [App\Http\Controllers\Api\GoogleAuthController::class, 'callback']);
+Route::post('/auth/google/mobile', [App\Http\Controllers\Api\GoogleAuthController::class, 'mobileCallback']);
+Route::get('/profil-public/{id}', [App\Http\Controllers\Api\ProfilPublicController::class, 'show']);
 
+// ── Plans (public)
+Route::get('/plans', [App\Http\Controllers\Api\AbonnementController::class, 'plans']);
     // ── Auth
     Route::prefix('auth')->group(function () {
         Route::post('register', [AuthController::class, 'register'])->middleware('throttle:register');
         Route::post('login',    [AuthController::class, 'login'])->middleware('throttle:login');
     });
 
+// ── Paiements (IPN PayTech - public)
+Route::post('/paiements/ipn', [App\Http\Controllers\Api\PaiementController::class, 'ipn']);
+Route::get('/paiements/statut', [App\Http\Controllers\Api\PaiementController::class, 'verifierStatut']);
+
     // ── Contact
     Route::post('contact', [ContactController::class, 'store'])->middleware('throttle:contact');
     Route::get('utilisateurs/{id}/badges', [KycController::class, 'badges']);
     Route::get('sponsoring/formules', [SponsoringController::class, 'formules']);
+    Route::get('/annonces/{id}/disponibilites', [App\Http\Controllers\Api\ReservationController::class, 'disponibilites']);
 
     // ── Publiques avec throttle
     Route::middleware('throttle:api')->group(function () {
@@ -86,6 +98,10 @@ Route::prefix('v1')->group(function () {
         Route::post('auth/logout', [AuthController::class, 'logout']);
         Route::get('auth/me',      [AuthController::class, 'me']);
 
+// ── Paiements
+    Route::post('/paiements/abonnement', [App\Http\Controllers\Api\PaiementController::class, 'initierPaiementAbonnement']);
+    Route::post('/paiements/sponsoring', [App\Http\Controllers\Api\PaiementController::class, 'initierPaiementSponsoring']);
+
         // ── Annonces
         Route::post('annonces',                   [AnnonceController::class, 'store'])->middleware('throttle:upload');
         Route::put('annonces/{annonce}',          [AnnonceController::class, 'update']);
@@ -104,6 +120,13 @@ Route::prefix('v1')->group(function () {
         Route::delete('favoris/{annonce_id}',    [FavoriController::class, 'destroy']);
         Route::get('favoris/check/{annonce_id}', [FavoriController::class, 'check']);
 
+// ── Alertes
+    Route::get('/alertes', [App\Http\Controllers\Api\AlerteController::class, 'index']);
+    Route::post('/alertes', [App\Http\Controllers\Api\AlerteController::class, 'store']);
+    Route::put('/alertes/{id}', [App\Http\Controllers\Api\AlerteController::class, 'update']);
+    Route::delete('/alertes/{id}', [App\Http\Controllers\Api\AlerteController::class, 'destroy']);
+    Route::patch('/alertes/{id}/toggle', [App\Http\Controllers\Api\AlerteController::class, 'toggle']);
+
         // ── Visites
         Route::post('visites',                 [VisiteController::class, 'store']);
         Route::get('visites',                  [VisiteController::class, 'index']);
@@ -111,6 +134,26 @@ Route::prefix('v1')->group(function () {
         Route::patch('visites/{id}/confirmer', [VisiteController::class, 'confirmer']);
         Route::patch('visites/{id}/annuler',   [VisiteController::class, 'annuler']);
         Route::patch('visites/{id}/terminer',  [VisiteController::class, 'terminer']);
+// ntifications push firebase
+Route::post('/auth/fcm-token', [App\Http\Controllers\Api\Auth\CompteController::class, 'storeFcmToken']);
+
+// ── Abonnements
+    Route::get('/abonnement', [App\Http\Controllers\Api\AbonnementController::class, 'monAbonnement']);
+    Route::post('/abonnement/souscrire', [App\Http\Controllers\Api\AbonnementController::class, 'souscrire']);
+    Route::patch('/abonnement/annuler', [App\Http\Controllers\Api\AbonnementController::class, 'annuler']);
+    Route::post('/abonnement/offrir-essai', [App\Http\Controllers\Api\AbonnementController::class, 'offrirEssai']);
+
+// ── Réservations
+    Route::post('/reservations', [App\Http\Controllers\Api\ReservationController::class, 'store']);
+    Route::get('/reservations', [App\Http\Controllers\Api\ReservationController::class, 'mesReservations']);
+    Route::get('/reservations/recues', [App\Http\Controllers\Api\ReservationController::class, 'reservationsRecues']);
+    Route::patch('/reservations/{id}/confirmer', [App\Http\Controllers\Api\ReservationController::class, 'confirmer']);
+    Route::patch('/reservations/{id}/refuser', [App\Http\Controllers\Api\ReservationController::class, 'refuser']);
+    Route::patch('/reservations/{id}/annuler', [App\Http\Controllers\Api\ReservationController::class, 'annuler']);
+    Route::post('/indisponibilites', [App\Http\Controllers\Api\ReservationController::class, 'ajouterIndisponibilite']);
+    Route::delete('/indisponibilites/{id}', [App\Http\Controllers\Api\ReservationController::class, 'supprimerIndisponibilite']);
+
+
 
         // ── Dashboard Locataire
         Route::prefix('dashboard/locataire')->group(function () {
@@ -236,6 +279,10 @@ Route::prefix('v1')->group(function () {
         Route::patch('users/{id}/unban',   [AdminUserController::class, 'unban']);
         Route::patch('users/{id}/role',    [AdminUserController::class, 'changerRole']);
         Route::delete('users/{id}',        [AdminUserController::class, 'destroy']);
+        Route::get('admins', [App\Http\Controllers\Api\Admin\AdminUserController::class, 'admins']);
+Route::post('admins', [App\Http\Controllers\Api\Admin\AdminUserController::class, 'createAdmin']);
+Route::put('admins/{id}/permissions', [App\Http\Controllers\Api\Admin\AdminUserController::class, 'updatePermissions']);
+Route::delete('admins/{id}', [App\Http\Controllers\Api\Admin\AdminUserController::class, 'revokeAdmin']);
 
         // Agences
         Route::post('agences', [AgenceController::class, 'store']);

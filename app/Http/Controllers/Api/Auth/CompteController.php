@@ -144,4 +144,14 @@ class CompteController extends Controller
             'avis_donnes' => $user->avisDonnes->count(),
         ], 'Export de vos données personnelles');
     }
+// ── POST /api/v1/auth/fcm-token
+    public function storeFcmToken(Request $request)
+    {
+        $request->validate(['fcm_token' => 'required|string']);
+
+        $user = auth()->user();
+        $user->update(['fcm_token' => $request->fcm_token]);
+
+        return response()->json(['success' => true, 'message' => 'Token FCM enregistré']);
+    }
 }

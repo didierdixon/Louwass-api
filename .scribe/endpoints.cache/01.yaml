@@ -65,7 +65,7 @@ endpoints:
         name: sujet
         description: ''
         required: true
-        example: presse
+        example: autre
         type: string
         enumValues:
           - question_generale
@@ -92,7 +92,7 @@ endpoints:
       nom: b
       email: zbailey@example.net
       telephone: architecto
-      sujet: presse
+      sujet: autre
       message: 'n'
     fileParameters: []
     responses: []
@@ -143,6 +143,7 @@ endpoints:
           x-frame-options: DENY
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
+          strict-transport-security: 'max-age=31536000; includeSubDomains'
           x-ratelimit-limit: '60'
           x-ratelimit-remaining: '58'
           access-control-allow-origin: 'http://localhost:3000'
@@ -210,6 +211,7 @@ endpoints:
           x-frame-options: DENY
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
+          strict-transport-security: 'max-age=31536000; includeSubDomains'
           x-ratelimit-limit: '60'
           x-ratelimit-remaining: '57'
           access-control-allow-origin: 'http://localhost:3000'
@@ -262,6 +264,7 @@ endpoints:
           x-frame-options: DENY
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
+          strict-transport-security: 'max-age=31536000; includeSubDomains'
           x-ratelimit-limit: '60'
           x-ratelimit-remaining: '55'
           access-control-allow-origin: 'http://localhost:3000'
@@ -326,6 +329,7 @@ endpoints:
           x-frame-options: DENY
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
+          strict-transport-security: 'max-age=31536000; includeSubDomains'
           x-ratelimit-limit: '60'
           x-ratelimit-remaining: '54'
           access-control-allow-origin: 'http://localhost:3000'
@@ -378,6 +382,7 @@ endpoints:
           x-frame-options: DENY
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
+          strict-transport-security: 'max-age=31536000; includeSubDomains'
           x-ratelimit-limit: '60'
           x-ratelimit-remaining: '53'
           access-control-allow-origin: 'http://localhost:3000'
@@ -421,7 +426,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"success":true,"message":"Quartiers r\u00e9cup\u00e9r\u00e9s","data":[{"id":1,"nom":"Almadies","slug":"almadies","ville":"Dakar","prix_moyen_location":"750000.00","prix_moyen_vente":"120000000.00","latitude":"14.7450000","longitude":"-17.5220000","nb_annonces":0},{"id":9,"nom":"Libert\u00e9 6","slug":"liberte-6-dakar","ville":"Dakar","prix_moyen_location":"350000.00","prix_moyen_vente":"65000000.00","latitude":"14.7150000","longitude":"-17.4750000","nb_annonces":0},{"id":3,"nom":"Mermoz","slug":"mermoz","ville":"Dakar","prix_moyen_location":null,"prix_moyen_vente":null,"latitude":"14.7180000","longitude":"-17.4720000","nb_annonces":0},{"id":5,"nom":"Ngor","slug":"ngor","ville":"Dakar","prix_moyen_location":null,"prix_moyen_vente":null,"latitude":"14.7520000","longitude":"-17.5140000","nb_annonces":0},{"id":7,"nom":"Ouakam","slug":"ouakam","ville":"Dakar","prix_moyen_location":null,"prix_moyen_vente":null,"latitude":"14.7390000","longitude":"-17.5040000","nb_annonces":0},{"id":2,"nom":"Plateau","slug":"plateau","ville":"Dakar","prix_moyen_location":null,"prix_moyen_vente":null,"latitude":"14.6930000","longitude":"-17.4440000","nb_annonces":0},{"id":6,"nom":"Point E","slug":"point-e","ville":"Dakar","prix_moyen_location":null,"prix_moyen_vente":null,"latitude":"14.7100000","longitude":"-17.4680000","nb_annonces":0},{"id":4,"nom":"Sacr\u00e9-Coeur","slug":"sacre-coeur","ville":"Dakar","prix_moyen_location":null,"prix_moyen_vente":null,"latitude":"14.7280000","longitude":"-17.4590000","nb_annonces":0},{"id":8,"nom":"Yoff","slug":"yoff","ville":"Dakar","prix_moyen_location":null,"prix_moyen_vente":null,"latitude":"14.7600000","longitude":"-17.4920000","nb_annonces":0}]}'
+        content: '{"success":true,"message":"Quartiers r\u00e9cup\u00e9r\u00e9s","data":[]}'
         headers:
           cache-control: 'no-cache, private'
           content-type: application/json
@@ -430,6 +435,7 @@ endpoints:
           x-frame-options: DENY
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
+          strict-transport-security: 'max-age=31536000; includeSubDomains'
           x-ratelimit-limit: '60'
           x-ratelimit-remaining: '52'
           access-control-allow-origin: 'http://localhost:3000'
@@ -473,7 +479,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"success":true,"message":"Quartiers populaires r\u00e9cup\u00e9r\u00e9s","data":[{"id":1,"nom":"Almadies","slug":"almadies","ville":"Dakar","nb_annonces":0,"prix_moyen_location":"750000.00","prix_moyen_vente":"120000000.00","latitude":"14.7450000","longitude":"-17.5220000"},{"id":2,"nom":"Plateau","slug":"plateau","ville":"Dakar","nb_annonces":0,"prix_moyen_location":null,"prix_moyen_vente":null,"latitude":"14.6930000","longitude":"-17.4440000"},{"id":3,"nom":"Mermoz","slug":"mermoz","ville":"Dakar","nb_annonces":0,"prix_moyen_location":null,"prix_moyen_vente":null,"latitude":"14.7180000","longitude":"-17.4720000"},{"id":4,"nom":"Sacr\u00e9-Coeur","slug":"sacre-coeur","ville":"Dakar","nb_annonces":0,"prix_moyen_location":null,"prix_moyen_vente":null,"latitude":"14.7280000","longitude":"-17.4590000"},{"id":5,"nom":"Ngor","slug":"ngor","ville":"Dakar","nb_annonces":0,"prix_moyen_location":null,"prix_moyen_vente":null,"latitude":"14.7520000","longitude":"-17.5140000"},{"id":6,"nom":"Point E","slug":"point-e","ville":"Dakar","nb_annonces":0,"prix_moyen_location":null,"prix_moyen_vente":null,"latitude":"14.7100000","longitude":"-17.4680000"},{"id":7,"nom":"Ouakam","slug":"ouakam","ville":"Dakar","nb_annonces":0,"prix_moyen_location":null,"prix_moyen_vente":null,"latitude":"14.7390000","longitude":"-17.5040000"},{"id":8,"nom":"Yoff","slug":"yoff","ville":"Dakar","nb_annonces":0,"prix_moyen_location":null,"prix_moyen_vente":null,"latitude":"14.7600000","longitude":"-17.4920000"}]}'
+        content: '{"success":true,"message":"Quartiers populaires r\u00e9cup\u00e9r\u00e9s","data":[]}'
         headers:
           cache-control: 'no-cache, private'
           content-type: application/json
@@ -482,6 +488,7 @@ endpoints:
           x-frame-options: DENY
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
+          strict-transport-security: 'max-age=31536000; includeSubDomains'
           x-ratelimit-limit: '60'
           x-ratelimit-remaining: '51'
           access-control-allow-origin: 'http://localhost:3000'
@@ -520,14 +527,14 @@ endpoints:
         name: slug
         description: 'The slug of the quartier.'
         required: true
-        example: 1
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      slug: 1
+      slug: 16
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -536,8 +543,8 @@ endpoints:
     responses:
       -
         custom: []
-        status: 200
-        content: '{"success":true,"message":"Quartier r\u00e9cup\u00e9r\u00e9","data":{"id":1,"nom":"Almadies","slug":"almadies","ville":"Dakar","description":"Quartier hupp\u00e9 au bord de l''Atlantique, pris\u00e9 pour ses villas et r\u00e9sidences de standing.","localisation":{"latitude":"14.7450000","longitude":"-17.5220000"},"prix":{"location":{"moyen":"750000.00","min":null,"max":null},"vente":{"moyen":"120000000.00","min":null,"max":null}},"annonces":{"total":0,"location":0,"vente":0,"par_type":{"chambre":0,"appartement":0,"villa":0,"studio":0,"maison":0,"bureau":0}},"dernieres_annonces":[],"created_at":"28\/03\/2026"}}'
+        status: 404
+        content: '{"success":false,"message":"Quartier introuvable","errors":null}'
         headers:
           cache-control: 'no-cache, private'
           content-type: application/json
@@ -546,6 +553,7 @@ endpoints:
           x-frame-options: DENY
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
+          strict-transport-security: 'max-age=31536000; includeSubDomains'
           x-ratelimit-limit: '60'
           x-ratelimit-remaining: '50'
           access-control-allow-origin: 'http://localhost:3000'
@@ -589,7 +597,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"success":true,"message":"Agences r\u00e9cup\u00e9r\u00e9es","data":[{"id":1,"nom":"Agence Immobili\u00e8re Dakar Plus","slug":"agence-immobiliere-dakar-plus-69c7dd154f7ee","logo":null,"telephone":"+221338201234","whatsapp":"+221778201234","ville":"Dakar","quartier":"Almadies","abonnement":"pro","verifie":false,"note_moyenne":"5.00","nb_avis":1,"nb_annonces":0,"created_at":"28\/03\/2026"}],"pagination":{"total":1,"per_page":15,"current_page":1,"last_page":1,"has_more":false}}'
+        content: '{"success":true,"message":"Agences r\u00e9cup\u00e9r\u00e9es","data":[],"pagination":{"total":0,"per_page":15,"current_page":1,"last_page":1,"has_more":false}}'
         headers:
           cache-control: 'no-cache, private'
           content-type: application/json
@@ -598,6 +606,7 @@ endpoints:
           x-frame-options: DENY
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
+          strict-transport-security: 'max-age=31536000; includeSubDomains'
           x-ratelimit-limit: '60'
           x-ratelimit-remaining: '49'
           access-control-allow-origin: 'http://localhost:3000'
@@ -636,14 +645,14 @@ endpoints:
         name: id
         description: 'The ID of the agence.'
         required: true
-        example: 1
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      id: 1
+      id: 16
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -652,8 +661,8 @@ endpoints:
     responses:
       -
         custom: []
-        status: 200
-        content: '{"success":true,"message":"Agence r\u00e9cup\u00e9r\u00e9e","data":{"id":1,"nom":"Agence Immobili\u00e8re Dakar Plus","slug":"agence-immobiliere-dakar-plus-69c7dd154f7ee","description":"Votre partenaire immobilier de confiance \u00e0 Dakar depuis 2010.","logo":null,"contact":{"telephone":"+221338201234","whatsapp":"+221778201234","email":"contact@dakarplus.sn","site_web":"https:\/\/dakarplus.sn"},"localisation":{"adresse":"Rue 10, Almadies","ville":"Dakar","quartier":"Almadies","latitude":null,"longitude":null},"abonnement":"pro","abonnement_expire_le":"28\/04\/2026","note_moyenne":"5.00","nb_avis":1,"nb_annonces":0,"verifie":false,"actif":true,"avis":[{"id":1,"note":5,"commentaire":"Excellente agence, tr\u00e8s professionnelle et r\u00e9active !","user":{"id":2,"nom":"Fatou Ndiaye","avatar":null},"created_at":"28\/03\/2026"}],"created_at":"28\/03\/2026"}}'
+        status: 404
+        content: '{"success":false,"message":"Agence introuvable","errors":null}'
         headers:
           cache-control: 'no-cache, private'
           content-type: application/json
@@ -662,6 +671,7 @@ endpoints:
           x-frame-options: DENY
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
+          strict-transport-security: 'max-age=31536000; includeSubDomains'
           x-ratelimit-limit: '60'
           x-ratelimit-remaining: '48'
           access-control-allow-origin: 'http://localhost:3000'
@@ -700,14 +710,14 @@ endpoints:
         name: id
         description: 'The ID of the agence.'
         required: true
-        example: 1
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      id: 1
+      id: 16
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -716,8 +726,8 @@ endpoints:
     responses:
       -
         custom: []
-        status: 200
-        content: '{"success":true,"message":"Annonces de l''agence r\u00e9cup\u00e9r\u00e9es","data":[],"pagination":{"total":0,"per_page":15,"current_page":1,"last_page":1,"has_more":false}}'
+        status: 404
+        content: '{"success":false,"message":"Agence introuvable","errors":null}'
         headers:
           cache-control: 'no-cache, private'
           content-type: application/json
@@ -726,6 +736,7 @@ endpoints:
           x-frame-options: DENY
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
+          strict-transport-security: 'max-age=31536000; includeSubDomains'
           x-ratelimit-limit: '60'
           x-ratelimit-remaining: '47'
           access-control-allow-origin: 'http://localhost:3000'
@@ -764,14 +775,14 @@ endpoints:
         name: id
         description: 'The ID of the agence.'
         required: true
-        example: 1
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      id: 1
+      id: 16
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -780,8 +791,8 @@ endpoints:
     responses:
       -
         custom: []
-        status: 200
-        content: '{"success":true,"message":"Avis r\u00e9cup\u00e9r\u00e9s","data":[{"id":1,"note":5,"commentaire":"Excellente agence, tr\u00e8s professionnelle et r\u00e9active !","user":{"id":2,"nom":"Fatou Ndiaye","avatar":null},"created_at":"28\/03\/2026"}],"pagination":{"total":1,"per_page":10,"current_page":1,"last_page":1,"has_more":false}}'
+        status: 404
+        content: '{"success":false,"message":"Agence introuvable","errors":null}'
         headers:
           cache-control: 'no-cache, private'
           content-type: application/json
@@ -790,6 +801,7 @@ endpoints:
           x-frame-options: DENY
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
+          strict-transport-security: 'max-age=31536000; includeSubDomains'
           x-ratelimit-limit: '60'
           x-ratelimit-remaining: '46'
           access-control-allow-origin: 'http://localhost:3000'
@@ -857,6 +869,7 @@ endpoints:
           x-frame-options: DENY
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
+          strict-transport-security: 'max-age=31536000; includeSubDomains'
           x-ratelimit-limit: '60'
           x-ratelimit-remaining: '45'
           access-control-allow-origin: 'http://localhost:3000'
@@ -900,7 +913,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"success":true,"message":"Articles r\u00e9cup\u00e9r\u00e9s","data":[{"id":1,"user_id":4,"categorie_id":1,"titre":"Comment trouver un logement \u00e0 Dakar en 2025 - Guide mis \u00e0 jour","slug":"comment-trouver-un-logement-a-dakar-en-2025-69c7e952239ac","extrait":"D\u00e9couvrez nos meilleurs conseils pour trouver rapidement un logement \u00e0 Dakar.","contenu":"Trouver un logement \u00e0 Dakar peut sembler difficile, mais avec les bonnes ressources...","image_couverture":null,"meta_titre":"Trouver un logement \u00e0 Dakar - Guide complet 2025","meta_description":"Tous nos conseils pour trouver un logement \u00e0 Dakar rapidement et en s\u00e9curit\u00e9.","mots_cles":"logement dakar, appartement dakar, location dakar","statut":"publie","publie_le":"2026-03-28T14:44:34.000000Z","nb_vues":0,"created_at":"2026-03-28T14:44:34.000000Z","updated_at":"2026-03-28T14:47:28.000000Z","deleted_at":null,"auteur":{"id":4,"nom":"Admin","prenom":"Louwass","email":"dixondidier17@gmail.com","telephone":"+221773812311","role":"admin","avatar":null,"whatsapp":"+221773812311","telephone_verifie":true,"email_verifie":false,"actif":true,"kyc_verifie":false,"kyc_verifie_le":null,"score_fiabilite":0,"preferences_notifications":null,"email_verified_at":null,"created_at":"2026-03-28T13:18:26.000000Z","updated_at":"2026-03-29T14:07:10.000000Z","deleted_at":null},"categorie":{"id":1,"nom":"Conseils locataires","slug":"conseils-locataires","description":"Tous les conseils pour trouver votre logement \u00e0 Dakar","actif":true,"created_at":"2026-03-28T14:43:59.000000Z","updated_at":"2026-03-28T14:43:59.000000Z"}}],"pagination":{"total":1,"per_page":10,"current_page":1,"last_page":1,"has_more":false}}'
+        content: '{"success":true,"message":"Articles r\u00e9cup\u00e9r\u00e9s","data":[],"pagination":{"total":0,"per_page":10,"current_page":1,"last_page":1,"has_more":false}}'
         headers:
           cache-control: 'no-cache, private'
           content-type: application/json
@@ -909,6 +922,7 @@ endpoints:
           x-frame-options: DENY
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
+          strict-transport-security: 'max-age=31536000; includeSubDomains'
           x-ratelimit-limit: '60'
           x-ratelimit-remaining: '44'
           access-control-allow-origin: 'http://localhost:3000'
@@ -973,6 +987,7 @@ endpoints:
           x-frame-options: DENY
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
+          strict-transport-security: 'max-age=31536000; includeSubDomains'
           x-ratelimit-limit: '60'
           x-ratelimit-remaining: '43'
           access-control-allow-origin: 'http://localhost:3000'
@@ -1016,7 +1031,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"success":true,"message":"Cat\u00e9gories r\u00e9cup\u00e9r\u00e9es","data":[{"id":1,"nom":"Conseils locataires","slug":"conseils-locataires","description":"Tous les conseils pour trouver votre logement \u00e0 Dakar","nb_articles":1}]}'
+        content: '{"success":true,"message":"Cat\u00e9gories r\u00e9cup\u00e9r\u00e9es","data":[]}'
         headers:
           cache-control: 'no-cache, private'
           content-type: application/json
@@ -1025,6 +1040,7 @@ endpoints:
           x-frame-options: DENY
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
+          strict-transport-security: 'max-age=31536000; includeSubDomains'
           x-ratelimit-limit: '60'
           x-ratelimit-remaining: '42'
           access-control-allow-origin: 'http://localhost:3000'
@@ -1089,6 +1105,7 @@ endpoints:
           x-frame-options: DENY
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
+          strict-transport-security: 'max-age=31536000; includeSubDomains'
           x-ratelimit-limit: '60'
           x-ratelimit-remaining: '41'
           access-control-allow-origin: 'http://localhost:3000'
@@ -1132,7 +1149,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"success":true,"message":"Pages l\u00e9gales r\u00e9cup\u00e9r\u00e9es","data":[{"id":1,"type":"cgu","titre":"Conditions G\u00e9n\u00e9rales d''Utilisation","version":"1.1","mise_a_jour_le":"28\/03\/2026"},{"id":2,"type":"confidentialite","titre":"Politique de Confidentialit\u00e9","version":"1.0","mise_a_jour_le":"28\/03\/2026"},{"id":3,"type":"mentions_legales","titre":"Mentions L\u00e9gales","version":"1.0","mise_a_jour_le":"28\/03\/2026"},{"id":4,"type":"a_propos","titre":"\u00c0 propos de Louwass","version":"1.0","mise_a_jour_le":"28\/03\/2026"}]}'
+        content: '{"success":true,"message":"Pages l\u00e9gales r\u00e9cup\u00e9r\u00e9es","data":[]}'
         headers:
           cache-control: 'no-cache, private'
           content-type: application/json
@@ -1141,6 +1158,7 @@ endpoints:
           x-frame-options: DENY
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
+          strict-transport-security: 'max-age=31536000; includeSubDomains'
           x-ratelimit-limit: '60'
           x-ratelimit-remaining: '40'
           access-control-allow-origin: 'http://localhost:3000'
@@ -1205,6 +1223,7 @@ endpoints:
           x-frame-options: DENY
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
+          strict-transport-security: 'max-age=31536000; includeSubDomains'
           x-ratelimit-limit: '60'
           x-ratelimit-remaining: '39'
           access-control-allow-origin: 'http://localhost:3000'
@@ -1293,7 +1312,7 @@ endpoints:
         name: type
         description: ''
         required: false
-        example: bureau
+        example: chambre
         type: string
         enumValues:
           - chambre
@@ -1322,7 +1341,7 @@ endpoints:
       lng: -179
       rayon: 7
       transaction: vente
-      type: bureau
+      type: chambre
       prix_max: 12
     fileParameters: []
     responses:
@@ -1338,6 +1357,7 @@ endpoints:
           x-frame-options: DENY
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
+          strict-transport-security: 'max-age=31536000; includeSubDomains'
           x-ratelimit-limit: '60'
           x-ratelimit-remaining: '38'
           access-control-allow-origin: 'http://localhost:3000'
@@ -1426,6 +1446,7 @@ endpoints:
           x-frame-options: DENY
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
+          strict-transport-security: 'max-age=31536000; includeSubDomains'
           x-ratelimit-limit: '60'
           x-ratelimit-remaining: '37'
           access-control-allow-origin: 'http://localhost:3000'
@@ -1481,7 +1502,7 @@ endpoints:
         name: type
         description: ''
         required: false
-        example: maison
+        example: terrain
         type: string
         enumValues:
           - chambre
@@ -1562,7 +1583,7 @@ endpoints:
         deprecated: false
     cleanBodyParameters:
       transaction: location
-      type: maison
+      type: terrain
       prix_min: 4326.41688
       prix_max: 4326.41688
       lat_min: 4326.41688
@@ -1583,6 +1604,7 @@ endpoints:
           x-frame-options: DENY
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
+          strict-transport-security: 'max-age=31536000; includeSubDomains'
           x-ratelimit-limit: '60'
           x-ratelimit-remaining: '36'
           access-control-allow-origin: 'http://localhost:3000'
@@ -1659,6 +1681,7 @@ endpoints:
           x-frame-options: DENY
           referrer-policy: strict-origin-when-cross-origin
           content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
+          strict-transport-security: 'max-age=31536000; includeSubDomains'
           x-ratelimit-limit: '60'
           x-ratelimit-remaining: '35'
           access-control-allow-origin: 'http://localhost:3000'
@@ -1697,14 +1720,14 @@ endpoints:
         name: id
         description: 'The ID of the annonce.'
         required: true
-        example: 2
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      id: 2
+      id: 16
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -1758,7 +1781,7 @@ endpoints:
         name: id
         description: 'The ID of the annonce.'
         required: true
-        example: 2
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -1776,7 +1799,7 @@ endpoints:
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      id: 2
+      id: 16
       photo_id: architecto
     queryParameters: []
     cleanQueryParameters: []
@@ -1817,7 +1840,7 @@ endpoints:
         name: id
         description: 'The ID of the annonce.'
         required: true
-        example: 2
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -1835,7 +1858,7 @@ endpoints:
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      id: 2
+      id: 16
       photo_id: architecto
     queryParameters: []
     cleanQueryParameters: []
@@ -1876,14 +1899,14 @@ endpoints:
         name: id
         description: 'The ID of the annonce.'
         required: true
-        example: 2
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      id: 2
+      id: 16
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -2159,7 +2182,7 @@ endpoints:
         name: heure_souhaitee
         description: 'Must be a valid date in the format <code>H:i</code>.'
         required: true
-        example: '12:47'
+        example: '13:22'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2179,7 +2202,7 @@ endpoints:
     cleanBodyParameters:
       annonce_id: architecto
       date_souhaitee: '2052-04-23'
-      heure_souhaitee: '12:47'
+      heure_souhaitee: '13:22'
       message: 'n'
     fileParameters: []
     responses: []
@@ -2767,14 +2790,14 @@ endpoints:
         name: id
         description: 'The ID of the annonce.'
         required: true
-        example: 2
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      id: 2
+      id: 16
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -3193,7 +3216,7 @@ endpoints:
         name: type
         description: ''
         required: false
-        example: texte
+        example: image
         type: string
         enumValues:
           - texte
@@ -3205,7 +3228,7 @@ endpoints:
     cleanBodyParameters:
       annonce_id: architecto
       contenu: 'n'
-      type: texte
+      type: image
     fileParameters:
       fichier: null
     responses: []
@@ -3373,7 +3396,7 @@ endpoints:
         name: type
         description: ''
         required: false
-        example: terrain
+        example: studio
         type: string
         enumValues:
           - chambre
@@ -3391,7 +3414,7 @@ endpoints:
         name: transaction
         description: ''
         required: false
-        example: location
+        example: vente
         type: string
         enumValues:
           - location
@@ -3447,8 +3470,8 @@ endpoints:
       nom: b
       ville: architecto
       quartier: architecto
-      type: terrain
-      transaction: location
+      type: studio
+      transaction: vente
       prix_min: 39
       prix_max: 84
       chambres_min: 12
@@ -3860,7 +3883,7 @@ endpoints:
         name: nouveau_message
         description: ''
         required: false
-        example: false
+        example: true
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -3871,7 +3894,7 @@ endpoints:
         name: nouvelle_annonce
         description: ''
         required: false
-        example: false
+        example: true
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -3882,7 +3905,7 @@ endpoints:
         name: annonce_validee
         description: ''
         required: false
-        example: false
+        example: true
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -3891,9 +3914,9 @@ endpoints:
     cleanBodyParameters:
       nouvelle_visite: true
       visite_confirmee: false
-      nouveau_message: false
-      nouvelle_annonce: false
-      annonce_validee: false
+      nouveau_message: true
+      nouvelle_annonce: true
+      annonce_validee: true
     fileParameters: []
     responses: []
     responseFields: []
@@ -3929,14 +3952,14 @@ endpoints:
         name: id
         description: 'The ID of the agence.'
         required: true
-        example: 1
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      id: 1
+      id: 16
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -4084,14 +4107,14 @@ endpoints:
         name: id
         description: 'The ID of the agence.'
         required: true
-        example: 1
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      id: 1
+      id: 16
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -4143,14 +4166,14 @@ endpoints:
         name: id
         description: 'The ID of the agence.'
         required: true
-        example: 1
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      id: 1
+      id: 16
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -4214,14 +4237,14 @@ endpoints:
         name: id
         description: 'The ID of the agence.'
         required: true
-        example: 1
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      id: 1
+      id: 16
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -4230,7 +4253,7 @@ endpoints:
         name: abonnement
         description: ''
         required: true
-        example: starter
+        example: pro
         type: string
         enumValues:
           - starter
@@ -4240,7 +4263,7 @@ endpoints:
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      abonnement: starter
+      abonnement: pro
     fileParameters: []
     responses: []
     responseFields: []
@@ -4305,7 +4328,7 @@ endpoints:
         name: motif
         description: ''
         required: true
-        example: contenu_inapproprie
+        example: doublon
         type: string
         enumValues:
           - arnaque
@@ -4332,7 +4355,7 @@ endpoints:
     cleanBodyParameters:
       type_cible: utilisateur
       cible_id: 16
-      motif: contenu_inapproprie
+      motif: doublon
       description: 'Et animi quos velit et fugiat.'
     fileParameters: []
     responses: []
@@ -4995,7 +5018,7 @@ endpoints:
         name: methode_paiement
         description: ''
         required: true
-        example: wave
+        example: orange_money
         type: string
         enumValues:
           - orange_money
@@ -5008,7 +5031,7 @@ endpoints:
     cleanBodyParameters:
       annonce_id: architecto
       formule: premium
-      methode_paiement: wave
+      methode_paiement: orange_money
     fileParameters: []
     responses: []
     responseFields: []
@@ -5238,14 +5261,14 @@ endpoints:
         name: id
         description: 'The ID of the annonce.'
         required: true
-        example: 2
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      id: 2
+      id: 16
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -5285,14 +5308,14 @@ endpoints:
         name: id
         description: 'The ID of the annonce.'
         required: true
-        example: 2
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      id: 2
+      id: 16
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -5344,14 +5367,14 @@ endpoints:
         name: id
         description: 'The ID of the annonce.'
         required: true
-        example: 2
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      id: 2
+      id: 16
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -5403,14 +5426,14 @@ endpoints:
         name: id
         description: 'The ID of the annonce.'
         required: true
-        example: 2
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      id: 2
+      id: 16
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -5495,14 +5518,14 @@ endpoints:
         name: id
         description: 'The ID of the user.'
         required: true
-        example: 1
-        type: integer
+        example: architecto
+        type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      id: 1
+      id: architecto
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -5552,14 +5575,14 @@ endpoints:
         name: id
         description: 'The ID of the user.'
         required: true
-        example: 1
-        type: integer
+        example: architecto
+        type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      id: 1
+      id: architecto
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -5611,14 +5634,14 @@ endpoints:
         name: id
         description: 'The ID of the user.'
         required: true
-        example: 1
-        type: integer
+        example: architecto
+        type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      id: 1
+      id: architecto
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -5658,14 +5681,14 @@ endpoints:
         name: id
         description: 'The ID of the user.'
         required: true
-        example: 1
-        type: integer
+        example: architecto
+        type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      id: 1
+      id: architecto
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -5674,7 +5697,7 @@ endpoints:
         name: role
         description: ''
         required: true
-        example: admin
+        example: proprietaire
         type: string
         enumValues:
           - locataire
@@ -5685,7 +5708,7 @@ endpoints:
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      role: admin
+      role: proprietaire
     fileParameters: []
     responses: []
     responseFields: []
@@ -5721,14 +5744,14 @@ endpoints:
         name: id
         description: 'The ID of the user.'
         required: true
-        example: 1
-        type: integer
+        example: architecto
+        type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      id: 1
+      id: architecto
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -6029,7 +6052,7 @@ endpoints:
         name: statut
         description: ''
         required: true
-        example: traite
+        example: en_cours
         type: string
         enumValues:
           - en_cours
@@ -6054,7 +6077,7 @@ endpoints:
         name: action
         description: ''
         required: false
-        example: bannir_user
+        example: aucune
         type: string
         enumValues:
           - suspendre_annonce
@@ -6064,9 +6087,9 @@ endpoints:
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      statut: traite
+      statut: en_cours
       note_admin: b
-      action: bannir_user
+      action: aucune
     fileParameters: []
     responses: []
     responseFields: []
@@ -6486,7 +6509,7 @@ endpoints:
         name: statut
         description: ''
         required: false
-        example: publie
+        example: brouillon
         type: string
         enumValues:
           - brouillon
@@ -6499,7 +6522,7 @@ endpoints:
         name: publie_le
         description: 'Must be a valid date.'
         required: false
-        example: '2026-03-31T12:48:00'
+        example: '2026-03-31T13:22:16'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -6512,8 +6535,8 @@ endpoints:
       meta_titre: 'n'
       meta_description: g
       mots_cles: architecto
-      statut: publie
-      publie_le: '2026-03-31T12:48:00'
+      statut: brouillon
+      publie_le: '2026-03-31T13:22:16'
     fileParameters:
       image_couverture: null
     responses: []
@@ -6654,7 +6677,7 @@ endpoints:
         name: statut
         description: ''
         required: false
-        example: publie
+        example: brouillon
         type: string
         enumValues:
           - brouillon
@@ -6668,7 +6691,7 @@ endpoints:
         name: publie_le
         description: 'Must be a valid date.'
         required: false
-        example: '2026-03-31T12:48:00'
+        example: '2026-03-31T13:22:16'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -6681,8 +6704,8 @@ endpoints:
       meta_titre: 'n'
       meta_description: g
       mots_cles: architecto
-      statut: publie
-      publie_le: '2026-03-31T12:48:00'
+      statut: brouillon
+      publie_le: '2026-03-31T13:22:16'
     fileParameters:
       image_couverture: null
     responses: []
@@ -6885,14 +6908,14 @@ endpoints:
         name: id
         description: 'The ID of the quartier.'
         required: true
-        example: 1
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      id: 1
+      id: 16
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -6978,7 +7001,7 @@ endpoints:
         name: actif
         description: ''
         required: false
-        example: true
+        example: false
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -6992,7 +7015,7 @@ endpoints:
       longitude: 4326.41688
       prix_moyen_location: 4326.41688
       prix_moyen_vente: 4326.41688
-      actif: true
+      actif: false
     fileParameters: []
     responses: []
     responseFields: []
@@ -7073,14 +7096,14 @@ endpoints:
         name: id
         description: 'The ID of the quartier.'
         required: true
-        example: 1
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      id: 1
+      id: 16
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -7124,7 +7147,7 @@ endpoints:
         name: type
         description: ''
         required: true
-        example: a_propos
+        example: cgu
         type: string
         enumValues:
           - cgu
@@ -7169,7 +7192,7 @@ endpoints:
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      type: a_propos
+      type: cgu
       titre: b
       contenu: architecto
       version: ngzmiy
@@ -7517,7 +7540,7 @@ endpoints:
         name: role
         description: ''
         required: false
-        example: locataire
+        example: agence
         type: string
         enumValues:
           - locataire
@@ -7532,7 +7555,7 @@ endpoints:
         name: actif
         description: ''
         required: false
-        example: false
+        example: true
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -7543,16 +7566,16 @@ endpoints:
         name: depuis
         description: 'Must be a valid date.'
         required: false
-        example: '2026-03-31T12:48:01'
+        example: '2026-03-31T13:22:16'
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      role: locataire
-      actif: false
-      depuis: '2026-03-31T12:48:01'
+      role: agence
+      actif: true
+      depuis: '2026-03-31T13:22:16'
     fileParameters: []
     responses:
       -
@@ -7602,7 +7625,7 @@ endpoints:
         name: statut
         description: ''
         required: false
-        example: suspendu
+        example: en_attente
         type: string
         enumValues:
           - actif
@@ -7618,7 +7641,7 @@ endpoints:
         name: transaction
         description: ''
         required: false
-        example: location
+        example: vente
         type: string
         enumValues:
           - location
@@ -7642,17 +7665,17 @@ endpoints:
         name: depuis
         description: 'Must be a valid date.'
         required: false
-        example: '2026-03-31T12:48:01'
+        example: '2026-03-31T13:22:16'
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      statut: suspendu
-      transaction: location
+      statut: en_attente
+      transaction: vente
       type: architecto
-      depuis: '2026-03-31T12:48:01'
+      depuis: '2026-03-31T13:22:16'
     fileParameters: []
     responses:
       -
@@ -7702,7 +7725,7 @@ endpoints:
         name: statut
         description: ''
         required: false
-        example: annulee
+        example: terminee
         type: string
         enumValues:
           - en_attente
@@ -7717,15 +7740,15 @@ endpoints:
         name: depuis
         description: 'Must be a valid date.'
         required: false
-        example: '2026-03-31T12:48:01'
+        example: '2026-03-31T13:22:16'
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      statut: annulee
-      depuis: '2026-03-31T12:48:01'
+      statut: terminee
+      depuis: '2026-03-31T13:22:16'
     fileParameters: []
     responses:
       -
@@ -7775,7 +7798,7 @@ endpoints:
         name: statut
         description: ''
         required: false
-        example: rejete
+        example: en_cours
         type: string
         enumValues:
           - en_attente
@@ -7790,15 +7813,15 @@ endpoints:
         name: depuis
         description: 'Must be a valid date.'
         required: false
-        example: '2026-03-31T12:48:01'
+        example: '2026-03-31T13:22:17'
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      statut: rejete
-      depuis: '2026-03-31T12:48:01'
+      statut: en_cours
+      depuis: '2026-03-31T13:22:17'
     fileParameters: []
     responses:
       -
@@ -7862,7 +7885,7 @@ endpoints:
         name: depuis
         description: 'Must be a valid date.'
         required: false
-        example: '2026-03-31T12:48:01'
+        example: '2026-03-31T13:22:17'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -7870,7 +7893,7 @@ endpoints:
         deprecated: false
     cleanBodyParameters:
       statut: traite
-      depuis: '2026-03-31T12:48:01'
+      depuis: '2026-03-31T13:22:17'
     fileParameters: []
     responses:
       -
@@ -8067,7 +8090,7 @@ endpoints:
         name: formule
         description: ''
         required: true
-        example: pro
+        example: starter
         type: string
         enumValues:
           - starter
@@ -8077,7 +8100,7 @@ endpoints:
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      formule: pro
+      formule: starter
     fileParameters: []
     responses: []
     responseFields: []

@@ -239,14 +239,14 @@ endpoints:
         name: annonce_id
         description: 'The ID of the annonce.'
         required: true
-        example: 2
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      annonce_id: 2
+      annonce_id: 16
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -255,16 +255,14 @@ endpoints:
     responses:
       -
         custom: []
-        status: 200
-        content: '{"success":true,"message":"Annonces similaires","data":[]}'
+        status: 404
+        content: |-
+          {
+              "message": "No query results for model [App\\Models\\Annonce] 16"
+          }
         headers:
           cache-control: 'no-cache, private'
           content-type: application/json
-          x-xss-protection: '1; mode=block'
-          x-content-type-options: nosniff
-          x-frame-options: DENY
-          referrer-policy: strict-origin-when-cross-origin
-          content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
           x-ratelimit-limit: '60'
           x-ratelimit-remaining: '56'
           access-control-allow-origin: 'http://localhost:3000'
@@ -496,7 +494,7 @@ endpoints:
         name: climatisation
         description: ''
         required: false
-        example: false
+        example: true
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -507,7 +505,7 @@ endpoints:
         name: gardien
         description: ''
         required: false
-        example: false
+        example: true
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -518,7 +516,7 @@ endpoints:
         name: wifi
         description: ''
         required: false
-        example: true
+        example: false
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -529,7 +527,7 @@ endpoints:
         name: terrasse
         description: ''
         required: false
-        example: true
+        example: false
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -551,7 +549,7 @@ endpoints:
         name: cuisine_equipee
         description: ''
         required: false
-        example: false
+        example: true
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -562,7 +560,7 @@ endpoints:
         name: balcon
         description: ''
         required: false
-        example: false
+        example: true
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -641,13 +639,13 @@ endpoints:
       meuble: true
       parking: true
       piscine: true
-      climatisation: false
-      gardien: false
-      wifi: true
-      terrasse: true
+      climatisation: true
+      gardien: true
+      wifi: false
+      terrasse: false
       ascenseur: true
-      cuisine_equipee: false
-      balcon: false
+      cuisine_equipee: true
+      balcon: true
       telephone_contact: architecto
       whatsapp_contact: architecto
       email_contact: zbailey@example.net
@@ -703,7 +701,7 @@ endpoints:
         name: annonce_id
         description: 'The ID of the annonce.'
         required: true
-        example: 2
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -721,7 +719,7 @@ endpoints:
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      annonce_id: 2
+      annonce_id: 16
       annonce: 1
     queryParameters: []
     cleanQueryParameters: []
@@ -776,7 +774,7 @@ endpoints:
         name: annonce_id
         description: 'The ID of the annonce.'
         required: true
-        example: 2
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -794,7 +792,7 @@ endpoints:
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      annonce_id: 2
+      annonce_id: 16
       annonce: 1
     queryParameters: []
     cleanQueryParameters: []
@@ -849,14 +847,14 @@ endpoints:
         name: annonce_id
         description: 'The ID of the annonce.'
         required: true
-        example: 2
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      annonce_id: 2
+      annonce_id: 16
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -865,7 +863,7 @@ endpoints:
         name: statut
         description: ''
         required: true
-        example: vendu
+        example: loue
         type: string
         enumValues:
           - actif
@@ -877,7 +875,7 @@ endpoints:
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      statut: vendu
+      statut: loue
     fileParameters: []
     responses: []
     responseFields: []

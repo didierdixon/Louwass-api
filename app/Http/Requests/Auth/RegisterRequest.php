@@ -24,6 +24,12 @@ class RegisterRequest extends FormRequest
             'password'  => ['required', 'string', 'min:8', 'confirmed'],
             'role'      => ['required', 'in:locataire,proprietaire,agence'],
             'whatsapp'  => ['nullable', 'string'],
+// Champs agence (requis si role = agence)
+'nom_agence'         => ['nullable', 'string', 'max:150'],
+'adresse_agence'     => ['nullable', 'string', 'max:255'],
+'ville_agence'       => ['nullable', 'string', 'max:100'],
+'description_agence' => ['nullable', 'string', 'max:1000'],
+'site_web'           => ['nullable', 'url', 'max:255'],
         ];
     }
 

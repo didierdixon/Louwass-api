@@ -64,14 +64,44 @@ class OtpService
     // ── Envoyer le SMS via AfricasTalking
     private static function envoyerSms(string $telephone, string $code): bool
 {
-    // ── MODE TEST — afficher dans les logs
-    Log::info("OTP TEST", [
-        'telephone' => $telephone,
-        'code'      => $code,
-        'message'   => "Code de vérification : {$code}"
-    ]);
+    $username = config('services.africastalking.username');
+    $apiKey   = config('services.africastalking.api_key');
+    $senderId = config('services.africastalking.sender_id');
 
-    return true; // ← Simuler l'envoi réussi
+    $message = "Votre code Louwass : {$code}\nValide 10 minutes.";
+
+    try {
+        $url = $username === 'sandbox'
+            ? 'https://api.sandbox.africastalking.com/version1/messaging'
+            : 'https://api.africastalking.com/version1/messaging';
+
+        $payload = [
+    'username' => $username,
+    'to'       => $telephone,
+    'message'  => $message,
+];
+
+// En production seulement, ajouter le sender_id
+if ($username !== 'sandbox' && $senderId) {
+    $payload['from'] = $senderId;
+}
+
+$response = \Illuminate\Support\Facades\Http::withHeaders([
+    'apiKey'       => $apiKey,
+    'Content-Type' => 'application/x-www-form-urlencoded',
+    'Accept'       => 'application/json',
+])->asForm()->post($url, $payload);
+
+        Log::info('OTP SMS', [
+            'to'       => $telephone,
+            'response' => $response->json(),
+        ]);
+
+        return $response->successful();
+    } catch (\Exception $e) {
+        Log::error('OTP SMS ERROR', ['message' => $e->getMessage()]);
+        return false;
+    }
 }
 
     // ── Masquer le numéro de téléphone (ex: +221 77****567)

@@ -148,4 +148,99 @@ class AdminUserController extends Controller
             'Rôle mis à jour avec succès'
         );
     }
+
+// ── GET /api/v1/admin/admins
+    // Lister les administrateurs
+    public function admins(): JsonResponse
+    {
+        $admins = User::whereIn('role', ['admin', 'super_admin'])
+            ->where('actif', true)
+            ->get(['id', 'nom', 'prenom', 'email', 'telephone', 'role', 'permissions', 'created_at']);
+
+        return $this->success($admins, 'Liste des administrateurs');
+    }
+
+    // ── POST /api/v1/admin/admins
+    // Créer un nouvel admin
+    public function createAdmin(Request $request): JsonResponse
+    {
+        if (auth()->user()->role !== 'super_admin') {
+            return $this->forbidden('Seul le super admin peut créer des administrateurs');
+        }
+
+        $request->validate([
+            'nom'           => ['required', 'string', 'max:100'],
+            'prenom'        => ['required', 'string', 'max:100'],
+            'email'         => ['required', 'email', 'unique:users,email'],
+            'telephone'   => ['required', 'string', 'max:20', 'unique:users,telephone'],
+            'password'      => ['required', 'string', 'min:8'],
+            'permissions'   => ['required', 'array'],
+            'permissions.*' => ['in:valider_annonces,gerer_utilisateurs,gerer_kyc,gerer_signalements,gerer_sponsoring,gerer_contacts,voir_stats,gerer_avis'],
+        ]);
+
+        $admin = User::create([
+            'nom'         => $request->nom,
+            'prenom'      => $request->prenom,
+            'email'       => $request->email,
+            'telephone'   => $request->telephone,
+            'password'    => $request->password,
+            'role'        => 'admin',
+            'permissions' => $request->permissions,
+            'actif'       => true,
+        ]);
+
+        return $this->created([
+            'id'          => $admin->id,
+            'nom'         => $admin->nom,
+            'prenom'      => $admin->prenom,
+            'email'       => $admin->email,
+            'role'        => $admin->role,
+            'permissions' => $admin->permissions,
+        ], 'Administrateur créé avec succès');
+    }
+
+    // ── PUT /api/v1/admin/admins/{id}/permissions
+    // Modifier les permissions d'un admin
+    public function updatePermissions(Request $request, int $id): JsonResponse
+    {
+        if (auth()->user()->role !== 'super_admin') {
+            return $this->forbidden('Seul le super admin peut modifier les permissions');
+        }
+
+        $admin = User::find($id);
+        if (!$admin || $admin->role !== 'admin') {
+            return $this->notFound('Administrateur introuvable');
+        }
+
+        $request->validate([
+            'permissions'   => ['required', 'array'],
+            'permissions.*' => ['in:valider_annonces,gerer_utilisateurs,gerer_kyc,gerer_signalements,gerer_sponsoring,gerer_contacts,voir_stats,gerer_avis'],
+        ]);
+
+        $admin->update(['permissions' => $request->permissions]);
+
+        return $this->success([
+            'id'          => $admin->id,
+            'nom'         => $admin->prenom . ' ' . $admin->nom,
+            'permissions' => $admin->permissions,
+        ], 'Permissions mises à jour');
+    }
+
+    // ── DELETE /api/v1/admin/admins/{id}
+    // Révoquer un admin
+    public function revokeAdmin(int $id): JsonResponse
+    {
+        if (auth()->user()->role !== 'super_admin') {
+            return $this->forbidden('Seul le super admin peut révoquer un administrateur');
+        }
+
+        $admin = User::find($id);
+        if (!$admin || $admin->role === 'super_admin') {
+            return $this->error('Impossible de révoquer ce compte', 400);
+        }
+
+        $admin->update(['role' => 'locataire', 'permissions' => null]);
+
+        return $this->success(null, 'Administrateur révoqué');
+    }
 }

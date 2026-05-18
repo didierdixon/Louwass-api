@@ -19,6 +19,7 @@ class User extends Authenticatable
         'nom', 'prenom', 'email', 'telephone',
         'password', 'role', 'avatar', 'whatsapp',
         'telephone_verifie', 'email_verifie', 'actif',
+        'kyc_verifie', 'kyc_verifie_le', 'score_fiabilite','permissions','google_id','fcm_token',
     ];
 
     protected $hidden = [
@@ -35,6 +36,7 @@ class User extends Authenticatable
         'kyc_verifie_le'            => 'datetime',   // ← nouveau
         'preferences_notifications' => 'array',      // ← nouveau
         'password'                  => 'hashed',
+         'permissions'              => 'array'
     ];
 
     // ── Helpers rôle
@@ -44,9 +46,25 @@ class User extends Authenticatable
     }
 
     public function isAdmin(): bool
-    {
-        return $this->role === 'admin';
-    }
+{
+    return in_array($this->role, ['admin', 'super_admin']);
+}
+
+public function isSuperAdmin(): bool
+{
+    return $this->role === 'super_admin';
+}
+
+public function hasPermission(string $permission): bool
+{
+    // Super admin a tous les droits
+    if ($this->isSuperAdmin()) return true;
+
+    // Admin normal : vérifier les permissions
+    if ($this->role !== 'admin') return false;
+
+    return in_array($permission, $this->permissions ?? []);
+}
 
     public function isLocataire(): bool
     {
@@ -186,6 +204,33 @@ public function calculerScore(): int
     elseif ($note >= 3.0) $score += 5;
 
     return min($score, 100);
+
 }
 
+public function abonnements()
+    {
+        return $this->hasMany(Abonnement::class);
+    }
+
+    public function abonnementActif()
+    {
+        return $this->hasOne(Abonnement::class)
+            ->whereIn('statut', ['actif', 'essai'])
+            ->where('fin', '>=', now()->toDateString())
+            ->latest();
+    }
+
+    public function getPlanActif()
+    {
+        $abonnement = $this->abonnementActif;
+        if ($abonnement) {
+            return $abonnement->plan;
+        }
+        return Plan::where('slug', 'essentiel')->first();
+    }
+
+public function alertes()
+    {
+        return $this->hasMany(Alerte::class);
+    }
 }
