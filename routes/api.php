@@ -41,6 +41,9 @@ Route::get('/auth/google/callback', [App\Http\Controllers\Api\GoogleAuthControll
 Route::post('/auth/google/mobile', [App\Http\Controllers\Api\GoogleAuthController::class, 'mobileCallback']);
 Route::get('/profil-public/{id}', [App\Http\Controllers\Api\ProfilPublicController::class, 'show']);
 
+Route::post('/auth/password/forgot', [App\Http\Controllers\Api\Auth\PasswordController::class, 'forgot']);
+Route::post('/auth/password/reset', [App\Http\Controllers\Api\Auth\PasswordController::class, 'reset']);
+
 // ── Plans (public)
 Route::get('/plans', [App\Http\Controllers\Api\AbonnementController::class, 'plans']);
     // ── Auth
