@@ -50,7 +50,12 @@ Route::get('/plans', [App\Http\Controllers\Api\AbonnementController::class, 'pla
     Route::prefix('auth')->group(function () {
         Route::post('register', [AuthController::class, 'register'])->middleware('throttle:register');
         Route::post('login',    [AuthController::class, 'login'])->middleware('throttle:login');
+
     });
+
+// Pubs
+Route::get('/pubs', [App\Http\Controllers\Api\Pub\EspacePubController::class, 'index']);
+Route::post('/pubs/{id}/clic', [App\Http\Controllers\Api\Pub\EspacePubController::class, 'clic']);
 
 // ── Paiements (IPN PayTech - public)
 Route::post('/paiements/ipn', [App\Http\Controllers\Api\PaiementController::class, 'ipn']);
@@ -286,7 +291,12 @@ Route::post('/auth/fcm-token', [App\Http\Controllers\Api\Auth\CompteController::
 Route::post('admins', [App\Http\Controllers\Api\Admin\AdminUserController::class, 'createAdmin']);
 Route::put('admins/{id}/permissions', [App\Http\Controllers\Api\Admin\AdminUserController::class, 'updatePermissions']);
 Route::delete('admins/{id}', [App\Http\Controllers\Api\Admin\AdminUserController::class, 'revokeAdmin']);
-
+// Admin Pubs
+Route::get('/admin/pubs', [App\Http\Controllers\Api\Pub\EspacePubController::class, 'adminIndex']);
+Route::post('/admin/pubs', [App\Http\Controllers\Api\Pub\EspacePubController::class, 'store']);
+Route::put('/admin/pubs/{id}', [App\Http\Controllers\Api\Pub\EspacePubController::class, 'update']);
+Route::delete('/admin/pubs/{id}', [App\Http\Controllers\Api\Pub\EspacePubController::class, 'destroy']);
+Route::get('/admin/pubs/stats', [App\Http\Controllers\Api\Pub\EspacePubController::class, 'stats']);
         // Agences
         Route::post('agences', [AgenceController::class, 'store']);
 
