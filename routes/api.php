@@ -292,11 +292,11 @@ Route::post('admins', [App\Http\Controllers\Api\Admin\AdminUserController::class
 Route::put('admins/{id}/permissions', [App\Http\Controllers\Api\Admin\AdminUserController::class, 'updatePermissions']);
 Route::delete('admins/{id}', [App\Http\Controllers\Api\Admin\AdminUserController::class, 'revokeAdmin']);
 // Admin Pubs
-Route::get('/admin/pubs', [App\Http\Controllers\Api\Pub\EspacePubController::class, 'adminIndex']);
-Route::post('/admin/pubs', [App\Http\Controllers\Api\Pub\EspacePubController::class, 'store']);
-Route::put('/admin/pubs/{id}', [App\Http\Controllers\Api\Pub\EspacePubController::class, 'update']);
-Route::delete('/admin/pubs/{id}', [App\Http\Controllers\Api\Pub\EspacePubController::class, 'destroy']);
-Route::get('/admin/pubs/stats', [App\Http\Controllers\Api\Pub\EspacePubController::class, 'stats']);
+Route::get('/pubs', [App\Http\Controllers\Api\Pub\EspacePubController::class, 'adminIndex']);
+Route::post('/pubs', [App\Http\Controllers\Api\Pub\EspacePubController::class, 'store']);
+Route::put('/pubs/{id}', [App\Http\Controllers\Api\Pub\EspacePubController::class, 'update']);
+Route::delete('/pubs/{id}', [App\Http\Controllers\Api\Pub\EspacePubController::class, 'destroy']);
+Route::get('/pubs/stats', [App\Http\Controllers\Api\Pub\EspacePubController::class, 'stats']);
         // Agences
         Route::post('agences', [AgenceController::class, 'store']);
 
