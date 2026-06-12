@@ -4,5 +4,4 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 WORKDIR /app
 COPY . .
 RUN composer install --no-dev --optimize-autoloader --no-interaction
-ENV PORT=8080
-CMD php -S 0.0.0.0:8080 -t public
+CMD bash -c 'unset PORT && php -S 0.0.0.0:8080 -t public'
