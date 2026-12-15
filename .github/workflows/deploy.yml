@@ -1,0 +1,31 @@
+name: Deploy API to VPS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy to production
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 🚀 Déploiement SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          script: |
+            cd /var/www/louwass-api
+            ./deploy.sh
+
+      - name: ✅ Déploiement réussi
+        if: success()
+        run: echo "🎉 Louwass API déployée avec succès sur api.louwass.com"
+
+      - name: ❌ Déploiement échoué
+        if: failure()
+        run: echo "❌ Le déploiement a échoué, vérifier les logs"
